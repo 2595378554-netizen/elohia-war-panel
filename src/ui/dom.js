@@ -10,10 +10,20 @@ export function el(tag,attrs={},...children) {
   return node;
 }
 export const btn=(name,action,attrs={})=>el('button',{type:'button',onclick:action,...attrs},name);
+export const sbtn=(name,action,primary=false,disabled=false)=>btn(name,action,{class:primary?'primary sm':'sm',disabled});
 export const box=(...children)=>el('div',{class:'box'},...children);
-export const row=(...children)=>el('div',{class:'row'},...children);
+export function row(...children) {
+  const last=children.at(-1);
+  if (last && typeof last==='object' && !(last instanceof Node) && !Array.isArray(last)) {
+    children.pop();
+    return el('div',{class:'row',...last},...children);
+  }
+  return el('div',{class:'row'},...children);
+}
+export const rowB=(...children)=>el('div',{class:'row between'},...children);
 export const section=(title,...children)=>el('section',{class:'section'},el('h3',{},title),...children);
 export const note=text=>el('p',{class:'note'},text);
+export const badge=(text,tone='')=>el('span',{class:'badge'+(tone?' '+tone:'')},text);
 export const field=(name,input)=>el('label',{class:'field'},el('span',{},name),input);
 export function select(items,value,change) {
   const input=el('select',{});
@@ -30,4 +40,39 @@ export const input=(value,attrs={})=>el('input',{type:'text',value,...attrs});
 export const tierName=t=>({village:'村',town:'镇',city:'城',metropolis:'都会'})[t] || t;
 export const tierChoices=['poor','mediocre','good','excellent','legendary','mythic'];
 export const tierLabel=t=>['拙劣','平庸','良好','卓越','传奇','神话'][tierChoices.indexOf(t)] || t;
-export const statsText=s=>'攻 '+s.atk+'　防 '+s.def+'　速 '+s.spd+'　掩 '+s.cov;
+export const statsText=s=>'攻 '+s.atk+' · 防 '+s.def+' · 速 '+s.spd+' · 掩 '+s.cov;
+
+export const THEME_KEY='elohia_theme_v2';
+export const getTheme=()=>{try{return localStorage.getItem(THEME_KEY)==='dark'?'dark':'light';}catch{return 'light';}};
+export const setTheme=m=>{const n=m==='dark'?'dark':'light';try{localStorage.setItem(THEME_KEY,n);}catch{}return n;};
+export const applyHostTheme=(h,m=getTheme())=>{if(h)h.classList.toggle('dark',m==='dark');};
+
+const IC={
+  crown:'M3 18h18l-2-10-4 4-3-6-3 6-4-4zM4 21h16',
+  sword:'M15 4h5v5L9 20l-5-5zM3 21l4-4',
+  heart:'M12 20S4 15 4 9a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z',
+  map:'M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14',
+  globe:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3a13 13 0 0 1 0 18M12 3a13 13 0 0 0 0 18',
+  sun:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5',
+  moon:'M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z',
+  gear:'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2',
+  close:'M6 6l12 12M18 6L6 18',
+  castle:'M4 21V9h3V6h3v3h4V6h3v3h3v12zM10 21v-5h4v5',
+  flask:'M9 3h6M10 3v5l-5 10a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3L14 8V3',
+  shield:'M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z',
+  med:'M4 5h16v14H4zM12 8v8M8 12h8',
+  scale:'M12 4v16M5 8h14M7 8l-3 6h6zM17 8l-3 6h6zM8 20h8',
+  quill:'M20 4c-5 1-10 5-13 11l-3 5 5-3c6-3 10-8 11-13z'
+};
+export function icon(name,cls='ic') {
+  const w=document.createElement('span');w.className=cls;w.setAttribute('aria-hidden','true');
+  w.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="'+(IC[name]||IC.crown)+'"/></svg>';
+  return w;
+}
+export const pills=(items,active,onPick)=>el('div',{class:'pills',role:'tablist'},items.map(([id,label,count])=>
+  btn(count!=null?[label,el('span',{class:'pill-n'},String(count))]:label,()=>onPick(id),{'aria-pressed':id===active})));
+export function meterBar(value,max=100,tone='gold') {
+  const fill=el('i',{});fill.style.width=Math.max(0,Math.min(100,Math.round((Number(value)||0)/(max||1)*100)))+'%';
+  return el('span',{class:'bar-track tone-'+tone},fill);
+}
+export const statsPills=s=>el('div',{class:'stat-pills'},[['攻',s.atk],['防',s.def],['速',s.spd],['掩',s.cov]].map(([k,v])=>el('span',{class:'st-chip'},el('em',{},k),String(v))));

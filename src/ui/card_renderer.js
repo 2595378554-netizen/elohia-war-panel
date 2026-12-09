@@ -1,50 +1,51 @@
-import { el,btn,row,note } from './dom.js';
+import { el,btn,row,note,getTheme,applyHostTheme } from './dom.js';
 import { parseCard } from '../core/parser.js';
 import { hash,uid } from '../core/model.js';
 import { COUNTIES_BY_ID, PROVINCES_BY_ID, FACTIONS_BY_ID } from '../core/static_data.js';
 import { ORIGINS, displayTitle } from '../core/schema.js';
-import { createWizard } from './wizard.js';
+import { createWizard,flagSvg } from './wizard.js';
 import theme from './theme.css';
 
-const epicStyles={英雄:['♜','#d2ab64'],领地:['⚑','#92ad71'],进化:['✦','#ab88e3'],装备:['⚒','#bd9c82'],科技:['✧','#6aa2bc'],
-  外交:['⚖','#83b6ab'],陨落:['†','#bb6459'],天下:['◎','#b9a15f'],季报:['◷','#cfa975']};
-const cardCss=':host{display:block;margin:8px 0}.story{background:linear-gradient(110deg,#30271d,#1e1915);border:1px solid #786444;border-left:4px solid var(--accent,#b8934c);border-radius:5px;padding:12px 15px}.story summary{cursor:pointer;color:var(--gold);font-weight:bold}.story blockquote{margin:8px 0;color:#d6c4a4;font-style:italic}.story .row{justify-content:space-between}';
+const epicStyles={英雄:['♜','#b9852b'],领地:['⚑','#2d8a5e'],进化:['✦','#7d4bc4'],装备:['⚒','#9e6d43'],科技:['✧','#3576a8'],
+  外交:['⚖','#2c8a7e'],陨落:['†','#b83b36'],天下:['◎','#a6832d'],季报:['◷','#b37c2e']};
+const cardCss=':host{display:block;margin:8px 0}.story{background:var(--paper);border:1px solid var(--line-strong);border-left:4px solid var(--accent,var(--gold-bright));border-radius:14px;padding:13px 15px;box-shadow:var(--shadow)}.story summary{cursor:pointer;color:var(--gold);font-weight:700}.story blockquote{margin:8px 0;padding:8px 11px;background:var(--paper-alt);border-left:3px solid var(--gold-bright);border-radius:8px;color:var(--muted);font-style:italic}.story .row{justify-content:space-between}.critical{box-shadow:inset 0 0 18px rgba(212,164,78,.22),var(--shadow)}.critical .badge{color:var(--gold);border-color:var(--gold-bright)}';
 function textOf(node) {
   if (node.nodeType===3) return node.data;
   if (node.nodeName==='BR') return '\n';
   return [...node.childNodes].map(textOf).join('')+(['DIV','P'].includes(node.nodeName)?'\n':'');
 }
-function upgrade(mount,kind,raw,openTab,hooks) {
+function upgrade(mount,kind,raw,openTab,hooks,hosts) {
   if (mount.dataset.eloUpgraded==='1') return;
   const data=parseCard(kind,raw);
-  // Custom HTML tags cannot all host shadow roots. A neutral child works on either markup.
   const wrapper=el('div',{}), root=wrapper.attachShadow({mode:'open'});
+  applyHostTheme(wrapper,getTheme());
+  hosts.add(wrapper);
   const card=el('article',{class:'story'}), message=el('p',{role:'status'});
   const details=(title,...nodes)=>el('details',{},el('summary',{},title),...nodes);
   if (kind==='裁决') {
     const outcome=data.结果 || '待裁决', good=/成功/.test(outcome);
-    card.style.setProperty('--accent',/大成功/.test(outcome)?'#e2c078':good?'#2e7d5b':/大败|大失败/.test(outcome)?'#b83232':'#ae7044');
+    card.style.setProperty('--accent',/大成功/.test(outcome)?'#c69237':good?'#247a56':/大败|大失败/.test(outcome)?'#b83232':'#b56a36');
     if (/大成功/.test(outcome)) card.classList.add('critical');
     const [die,total]=(data.骰值 || '').match(/[+-]?\d+/g) || [];
     const mod=(data.修正 || '').match(/[+-]?\d+/g)?.at(-1) || '0';
-    card.append(row(el('h3',{},data.行动 || '裁决'),el('span',{class:'badge'},outcome)),
-      el('p',{},'骰值 '+(die || '—')+'　+　修正 '+mod+'　=　'+(total ?? (data.终值 || (Number(die||0)+Number(mod))))+'　vs DC '+(data.DC || '—')),
+    card.append(row(el('h3',{},data.行动 || '裁决'),el('span',{class:'badge'+(good?' ok':' warn')},outcome)),
+      el('p',{},'骰值 '+(die || '—')+' + 修正 '+mod+' = '+(total ?? (data.终值 || (Number(die||0)+Number(mod))))+' vs DC '+(data.DC || '—')),
       details('裁决详情',note(data.修正 || ''),el('p',{},data.详情 || raw)));
   } else if (kind==='史诗播报') {
     const [symbol,color]=epicStyles[data.类型] || epicStyles.天下;
     card.style.setProperty('--accent',color);
-    const header=row(el('h3',{},symbol+'　'+(data.标题 || data.类型 || '史诗播报')));
+    const header=row(el('h3',{},symbol+' '+(data.标题 || data.类型 || '史诗播报')));
     const [category,...target]=(data.跳转 || '').split(':');
     const tab={hero:'heroes',county:'land',army:'armies',item:'armory',tech:'tech',faction:'diplomacy',diplo:'diplomacy',world:'livingWorld'}[category];
-    if (tab) header.append(btn('查看详情 ↗',()=>openTab(tab,target.join(':'))));
-    card.append(header,el('p',{},data.摘要 || ''),details('铭文',el('blockquote',{},data.铭文 || data.标题 || '—')));
+    if (tab) header.append(btn('查看详情 ↗',()=>openTab(tab,target.join(':')),{class:'sm'}));
+    card.append(header,el('p',{},data.摘要 || ''),details('史诗铭文',el('blockquote',{},data.铭文 || data.标题 || '—')));
   } else {
     const battle=kind==='BATTLE_DATA';
-    card.append(el('h3',{},battle?'军团会战':'阵前斗将'));
+    card.append(el('h3',{},battle?'⚔️ 军团会战':'🗡️ 阵前斗将'));
     if (battle) for (const [side,entries] of Object.entries(data.armies)) {
       const names=entries.filter(x=>/^(HERO|NAME|FACTION)$/i.test(x.key)).map(x=>x.value);
-      card.append(el('p',{},(side==='PLAYER'?'我方':'敌方')+'　'+(names.join(' · ') || '待部署')));
-    } else card.append(note(data.场景 || ''),el('p',{},'我方　'+(data.我方 || '—')),el('p',{},'敌方　'+(data.敌方 || '—')),note(data.赌注 || ''));
+      card.append(el('p',{},(side==='PLAYER'?'我方':'敌方')+'：'+(names.join(' · ') || '待部署')));
+    } else card.append(note(data.场景 || ''),el('p',{},'我方：'+(data.我方 || '—')),el('p',{},'敌方：'+(data.敌方 || '—')),note(data.赌注 || ''));
     const localId=uid();
     const open=mode=>{
       const owner=mount.closest('[mesid],[data-message-id]'), floor=owner?.getAttribute('mesid') ?? owner?.dataset.messageId;
@@ -52,11 +53,12 @@ function upgrade(mount,kind,raw,openTab,hooks) {
       const sourceKey=floor==null?localId:floor+'-'+index+'-'+hash(data.raw);
       hooks[battle?'openBattle':'openDuel']({...data,sourceKey},mode);
     };
-    card.append(row(btn(battle?'进入崩心沙盘':'进入斗将',()=>open('play')),battle?btn('自动速算',()=>open('auto')):null,
+    card.append(row(btn(battle?'进入崩心沙盘':'进入斗将',()=>open('play'),{class:'primary sm'}),
+      battle?btn('自动速算',()=>open('auto'),{class:'sm'}):null,
       btn('复制摘要',async()=>{try {await navigator.clipboard.writeText(raw);message.textContent='摘要已复制';}
-        catch { message.replaceChildren(el('textarea',{readOnly:true,value:raw,'aria-label':'可手动复制的摘要'})); }})),message);
+        catch { message.replaceChildren(el('textarea',{readOnly:true,value:raw,'aria-label':'可手动复制的摘要'})); }},{class:'sm'})),message);
   }
-  root.append(el('style',{},theme+cardCss+'.critical{box-shadow:inset 0 0 18px #b8934c30}.critical .badge{color:#ffdb93;border-color:#e2c078}'),card);
+  root.append(el('style',{},theme+cardCss),card);
   mount.replaceChildren(wrapper); mount.dataset.eloUpgraded='1';
 }
 const mountSelector='.elo-card-mount[data-elo-kind],[data-elo-card]';
@@ -70,23 +72,25 @@ function renderInlineWizard(box,save,wizardHost) {
     const season='春夏秋冬'[save.time.season-1];
     box.className='inline-charter';
     box.replaceChildren(
-      row(el('h3',{},'⚔️ 艾洛希亚 2.0 · 启程铭牌'),btn('打开帝国沙盘 ↗',()=>wizardHost.openPanel(),{class:'primary'})),
+      row(el('h3',{},'⚔️ 艾洛希亚 2.0 · 启程铭牌'),btn('打开帝国沙盘 ↗',()=>wizardHost.openPanel(),{class:'primary sm'})),
       el('p',{},p.name+' · '+displayTitle(p)+'（'+origin+'出身 · '+p.heroClass+' · '+p.seedTier+'精元）'),
-      note('千后 '+save.time.year+' 年 · '+season+'季　｜　起兵地：'+faction+' · '+(prov?.name || '')+' · '+(c?.name || '')+' · '+p.location.holdingName)
+      note('千后 '+save.time.year+' 年 · '+season+'季 ｜ 起兵地：'+faction+' · '+(prov?.name || '')+' · '+(c?.name || '')+' · '+p.location.holdingName)
     );
     return;
   }
   box.className='inline-wizard';
-  const mast=el('div',{class:'mast'},el('strong',{class:'brand'},'⚔️ 艾洛希亚 · 自定义开局'),wizardHost.backupControls(false));
-  const toast=el('div',{class:'toast',role:'status',hidden:true});
+  const top=el('div',{class:'topbar'},el('div',{class:'mast'},
+    el('div',{class:'mast-id'},el('div',{class:'crest-dot'},flagSvg('crown','#c39b58')),
+      el('div',{class:'mast-title'},el('strong',{class:'brand'},'艾洛希亚 2.0'),el('small',{},'自定义开局向导'))),
+    el('div',{class:'mast-ops'},wizardHost.backupControls(false))));
+  const toast=el('p',{class:'alert',role:'alert',hidden:true});
   const nodes=createWizard(async(options,send)=>{
     try {await wizardHost.initialize(options,send);}
     catch(error){toast.textContent=error.message;toast.hidden=false;}
   });
-  box.replaceChildren(mast,toast,...nodes);
+  box.replaceChildren(top,toast,...nodes);
 }
-function scanRaw(area,openTab,hooks,upgradeWizard) {
-  // Map rendered text offsets back to DOM ranges; ST may split one block over paragraphs or <br>.
+function scanRaw(area,openTab,hooks,upgradeWizard,hosts) {
   let text='', spans=[];
   function walk(node) {
     if (node.nodeType===3) {spans.push([text.length,text.length+node.length,node]);text+=node.data;return;}
@@ -105,14 +109,20 @@ function scanRaw(area,openTab,hooks,upgradeWizard) {
     const mount=el('div',{});
     range.deleteContents();range.insertNode(mount);
     if (m[0]==='【自定义开局】') upgradeWizard(mount);
-    else upgrade(mount,m[1].toUpperCase(),m[2],openTab,hooks);
+    else upgrade(mount,m[1].toUpperCase(),m[2],openTab,hooks,hosts);
   }
 }
 export function watchCards(doc,openTab,hooks,wizardHost=null) {
-  const wizards=new Set();
+  const wizards=new Set(), hosts=new Set();
+  doc.addEventListener('elohia-theme-change',e=>{
+    const mode=e.detail || getTheme();
+    for (const h of hosts) if (h.isConnected) applyHostTheme(h,mode); else hosts.delete(h);
+  });
   function upgradeWizard(mount) {
     if (!wizardHost || mount.dataset.eloUpgraded==='1') return;
     const wrapper=el('div',{}), root=wrapper.attachShadow({mode:'open'});
+    applyHostTheme(wrapper,getTheme());
+    hosts.add(wrapper);
     const box=el('div',{});
     root.append(el('style',{},theme+':host{display:block;margin:8px 0}'),box);
     mount.replaceChildren(wrapper);mount.dataset.eloUpgraded='1';
@@ -122,42 +132,32 @@ export function watchCards(doc,openTab,hooks,wizardHost=null) {
     record.initialized=!!save?.meta?.initialized;
     renderInlineWizard(box,save,wizardHost);
   }
-  function syncWizards(save,force=false) {
-    const initialized=!!save?.meta?.initialized;
-    for (const record of [...wizards]) {
-      if (!record.mount.isConnected) {wizards.delete(record);continue;}
-      if (force || initialized || record.initialized!==initialized) {
-        record.initialized=initialized;
-        renderInlineWizard(record.box,save,wizardHost);
+  const scan=()=>{
+    for (const mount of doc.querySelectorAll(mountSelector)) {
+      if (mount.dataset.eloUpgraded==='1') continue;
+      upgrade(mount,mount.dataset.eloKind || mount.dataset.eloCard,textOf(mount),openTab,hooks,hosts);
+    }
+    if (wizardHost) for (const mount of doc.querySelectorAll(wizardSelector)) upgradeWizard(mount);
+    for (const area of doc.querySelectorAll('.mes_text')) scanRaw(area,openTab,hooks,upgradeWizard,hosts);
+  };
+  let timer=null;
+  const schedule=()=>{if (!timer) timer=setTimeout(()=>{timer=null;scan();},80);};
+  const observer=new MutationObserver(schedule);
+  observer.observe(doc.body,{childList:true,subtree:true});
+  scan();
+  return {
+    stop:()=>{clearTimeout(timer);observer.disconnect();},
+    syncWizards:(save,force=false)=>{
+      if (!wizardHost) return;
+      const initialized=!!save?.meta?.initialized;
+      for (const rec of wizards) {
+        if (!rec.mount.isConnected) {wizards.delete(rec);continue;}
+        if (force || rec.initialized!==initialized || initialized) {
+          rec.initialized=initialized;
+          renderInlineWizard(rec.box,save,wizardHost);
+        }
       }
+      schedule();
     }
-  }
-  function scan(scope) {
-    const find=selector=>[...(scope.matches?.(selector)?[scope]:[]),...scope.querySelectorAll(selector)];
-    for (const w of find(wizardSelector)) upgradeWizard(w);
-    for (const m of find(mountSelector+',battle_data,duel_data')) {
-      if (m.dataset.eloUpgraded) continue;
-      const kind=(m.dataset.eloKind || m.dataset.eloCard || m.tagName).toUpperCase();
-      upgrade(m,kind,textOf(m).replace(/^✦[^✦]*✦\s*/,''),openTab,hooks);
-    }
-    const messages=find('.mes_text,[data-elo-message]');
-    const parent=scope.closest?.('.mes_text,[data-elo-message]');
-    if (parent && !messages.includes(parent)) messages.push(parent);
-    messages.forEach(m=>scanRaw(m,openTab,hooks,upgradeWizard));
-  }
-  scan(doc);
-  const observer=new MutationObserver(records=>{
-    const roots=new Set();
-    for (const r of records) {
-      if (r.target.parentElement?.closest('[data-elo-upgraded]')) continue;
-      for (const n of r.addedNodes) if (n.nodeType===1 && !n.closest('[data-elo-upgraded]')) roots.add(n);
-      const msg=r.target.parentElement?.closest('.mes_text,[data-elo-message]') || r.target.closest?.('.mes_text,[data-elo-message]');
-      if (msg) roots.add(msg);
-    }
-    roots.forEach(scan);
-  });
-  observer.observe(doc.body,{childList:true,characterData:true,subtree:true});
-  const stop=()=>observer.disconnect();
-  stop.syncWizards=syncWizards;
-  return stop;
+  };
 }
