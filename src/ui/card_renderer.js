@@ -6,9 +6,9 @@ import { ORIGINS, displayTitle } from '../core/schema.js';
 import { createWizard,flagSvg } from './wizard.js';
 import theme from './theme.css';
 
-const epicStyles={英雄:['♜','#b9852b'],领地:['⚑','#2d8a5e'],进化:['✦','#7d4bc4'],装备:['⚒','#9e6d43'],科技:['✧','#3576a8'],
-  外交:['⚖','#2c8a7e'],陨落:['†','#b83b36'],天下:['◎','#a6832d'],季报:['◷','#b37c2e']};
-const cardCss=':host{display:block;margin:8px 0}.story{background:var(--paper);border:1px solid var(--line-strong);border-left:4px solid var(--accent,var(--gold-bright));border-radius:14px;padding:13px 15px;box-shadow:var(--shadow)}.story summary{cursor:pointer;color:var(--gold);font-weight:700}.story blockquote{margin:8px 0;padding:8px 11px;background:var(--paper-alt);border-left:3px solid var(--gold-bright);border-radius:8px;color:var(--muted);font-style:italic}.story .row{justify-content:space-between}.critical{box-shadow:inset 0 0 18px rgba(212,164,78,.22),var(--shadow)}.critical .badge{color:var(--gold);border-color:var(--gold-bright)}';
+const epicStyles={英雄:['♜','#b9852b'],领地:['⚑','#236d4a'],进化:['✦','#9a2228'],装备:['⚒','#8f5d24'],科技:['✧','#b88228'],
+  外交:['⚖','#9a2228'],陨落:['†','#a92429'],天下:['◎','#a67924'],季报:['◷','#b37c2e']};
+const cardCss=':host{display:block;margin:8px 0}.story{background:var(--pp);border:1px solid var(--ln);border-left:4px solid var(--accent,var(--cr));border-radius:16px;padding:14px 16px;box-shadow:var(--sh)}.story summary{cursor:pointer;color:var(--gd);font-weight:700}.story blockquote{margin:8px 0;padding:9px 12px;background:var(--pa);border-left:3.5px solid var(--gb);border-radius:10px;color:var(--mu);font-style:italic}.story .row{justify-content:space-between}.critical{box-shadow:inset 0 0 22px rgba(212,164,78,.24),var(--sh);border-color:var(--gb)}.critical .badge{color:var(--gd);border-color:var(--gb)}';
 function textOf(node) {
   if (node.nodeType===3) return node.data;
   if (node.nodeName==='BR') return '\n';

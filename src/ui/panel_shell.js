@@ -89,21 +89,18 @@ function homePage(s,ctx,seasonFn) {
     btn([el('span',{},txt),el('small',{},actLabel+' ›')],()=>ctx.openTab(target),{class:'todo-item'+(urgent?' urgent':'')}))):null;
 
   const tiles=[
-    ['内阁','cabinet','crown','#faf0d8','#9b6c1e',!u.cabinet],
-    ['领地','land','castle','#e8f6ef','#1f7a54',!u.land],
-    ['军团','armies','sword','#fdeeed','#9c2a2f',false],
-    ['科技','tech','flask','#eaf2fc','#2d62a3',!u.tech],
-    ['伤俘','captives','med','#fdf0f6','#a33468',!u.captives],
-    ['武器库','armory','shield','#f3ecfc','#6c3fb0',false],
-    ['外交','diplomacy','scale','#ebf6f5','#1d7671',!u.diplomacyAct],
-    ['活世界','livingWorld','quill','#fff4e4','#b05b16',false]
+    ['内阁','cabinet','crown','seal-gd',!u.cabinet],
+    ['领地','land','castle','seal-cr',!u.land],
+    ['军团','armies','sword','seal-cr',false],
+    ['科技','tech','flask','seal-gd',!u.tech],
+    ['伤俘','captives','med','seal-cr',!u.captives],
+    ['武器库','armory','shield','seal-gd',false],
+    ['外交','diplomacy','scale','seal-gd',!u.diplomacyAct],
+    ['活世界','livingWorld','quill','seal-cr',false]
   ];
-  const appGrid=el('div',{class:'app-grid'},tiles.map(([label,target,ic,bg,fg,locked])=>{
-    const wrap=el('span',{class:'app-ico'},icon(ic));
-    wrap.style.setProperty('--tile-bg',bg);wrap.style.setProperty('--tile-fg',fg);
-    return btn([locked?el('span',{class:'app-lock'},'🔒'):null,wrap,el('span',{},label)],
-      ()=>ctx.openTab(target),{class:'app-tile'+(locked?' locked':'')});
-  }));
+  const appGrid=el('div',{class:'app-grid'},tiles.map(([label,target,ic,seal,locked])=>
+    btn([locked?el('span',{class:'app-lock'},'🔒'):null,el('span',{class:'app-ico'},icon(ic)),el('span',{},label)],
+      ()=>ctx.openTab(target),{class:'app-tile '+seal+(locked?' locked':'')})));
 
   const recent=s.chronicle.slice(-3).reverse();
   const chronicleSec=section('近期帝国纪事',
@@ -124,7 +121,7 @@ export function mountPanel(doc,adapter,hooks,sendOpening,sendReport) {
   const panel=el('div',{class:'panel',role:'region','aria-label':'艾洛希亚领主管理'}), view=el('div',{class:'content'});
   const toast=el('div',{class:'toast',role:'status',hidden:true});
   shadow.append(style,ball,panel,toast);doc.body.append(host);
-  let tab='home', opened=false, wizard=null, wasInitialized=null, current=null, dragged=false, scroll=0, toastTimer=null;
+  let tab='home', lastTab='', opened=false, wizard=null, wasInitialized=null, current=null, dragged=false, scroll=0, toastTimer=null;
   const state={};
   const lastGroupTab={gov:'home',mil:'armies',her:'heroes',map:'map',wld:'livingWorld'};
 
@@ -140,8 +137,19 @@ export function mountPanel(doc,adapter,hooks,sendOpening,sendReport) {
     toast.hidden=!text;
     if (text) toastTimer=setTimeout(()=>{toast.hidden=true;},3000);
   }
-  function close() {opened=false;panel.hidden=true;ball.hidden=false;ball.focus();}
-  function openPanel() {opened=true;render();panel.querySelector('button')?.focus({preventScroll:true});}
+  function showStamp(text) {
+    if (!text) return;
+    const s=el('div',{class:'seal-stamp','aria-hidden':'true'},text);
+    shadow.append(s);
+    setTimeout(()=>s.remove(),960);
+  }
+  function close() {opened=false;panel.classList.remove('opening');panel.hidden=true;ball.hidden=false;ball.focus();}
+  function openPanel() {
+    const fresh=!opened;
+    opened=true;render();
+    if (fresh) {panel.classList.remove('opening');void panel.offsetWidth;panel.classList.add('opening');}
+    panel.querySelector('button')?.focus({preventScroll:true});
+  }
   function toggleTheme() {
     currentTheme=setTheme(currentTheme==='dark'?'light':'dark');
     applyHostTheme(host,currentTheme);
@@ -219,13 +227,16 @@ export function mountPanel(doc,adapter,hooks,sendOpening,sendReport) {
   }
   async function season() {
     const report=await act(d=>advanceSeason(d));
-    if(report) modal('千后'+report.year+'年 · '+'春夏秋冬'[report.season-1]+'季报',[
+    if(report) {
+      showStamp('千后'+report.year+' · '+'春夏秋冬'[report.season-1]+'季');
+      modal('千后'+report.year+'年 · '+'春夏秋冬'[report.season-1]+'季报',[
       '金库变动　'+report.goldDelta.toLocaleString()+' 辉银','本季营收净额　'+report.operatingIncome.toLocaleString(),
       '竣工　'+(report.completedBuildings.join('、') || '无'),'结训　'+(report.completedTraining.join('、') || '无'),
       ...report.arrivals,...report.rebellionEvents,...report.exhaustionWarnings.map(u=>u+' · 精元衰竭预警'),
       '伤员归队　'+(report.captives?.returned || 0)+' 人',...(report.captives?.returnedHeroes || []).map(n=>n+' 已康复'),
       '商路入账　'+(report.trade?.income || 0)+' 辉银',...(report.trade?.routes || []).map(r=>r.name+'　d20 '+r.check.rawRoll+' / DC '+r.check.dc+'　+'+r.income),
       ...(report.trade?.expired || []).map(n=>n+' 到期')]);
+    }
     return report;
   }
   function context() {
@@ -302,6 +313,8 @@ export function mountPanel(doc,adapter,hooks,sendOpening,sendReport) {
       box(el('h4',{},'当前聊天存档'),note('版本 '+s.meta.schemaVersion+' · 已保留 '+Object.keys(s.snapshots.checkpoints).length+' 个楼层快照'),backupControls()),
       subApiSettings(s,ctx),
       box(el('h4',{},'月度收支明细'),note(ledger)));
+    if (page && tab!==lastTab && tab!=='map') page.classList.add('page-enter');
+    lastTab=tab;
     view.replaceChildren(page);
 
     const milDot=(state.battle && !state.battle.settled?1:0)+(state.duel && !state.duel.settled?1:0)+s.captives.vipHeroes.length;
@@ -336,7 +349,7 @@ export function mountPanel(doc,adapter,hooks,sendOpening,sendReport) {
   return {openPanel,openTab,advanceSeason:season,notify,backupControls,
     clearEncounters:()=>{delete state.battle;delete state.duel;},
     update:s=>{scroll=view.scrollTop;current=s;render();},resetView:()=>{
-      wasInitialized=null;wizard=null;tab='home';toast.hidden=true;view.scrollTop=0;
+      wasInitialized=null;wizard=null;tab='home';lastTab='';toast.hidden=true;view.scrollTop=0;
       for (const dialog of shadow.querySelectorAll('dialog')) dialog.close();
       Object.keys(state).forEach(k=>delete state[k]);
     }};
