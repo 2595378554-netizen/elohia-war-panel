@@ -1,6 +1,7 @@
-import { access, copyFile, mkdir, readFile } from 'node:fs/promises';
+import { access, copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { build, transform } from 'esbuild';
+import { bundleChecksum } from './src/core/panel_update.js';
 
 const root = new URL('./', import.meta.url);
 const source = new URL('../docs/specs/data/', root);
@@ -51,11 +52,17 @@ if (!process.argv.includes('--sync-only')) {
       });
     }
   };
-  await build({
+  const {version}=JSON.parse(await readFile(new URL('package.json',root),'utf8'));
+  const marker='ELOHIA_RELEASE/'+version+'/________';
+  const result=await build({
     absWorkingDir: fileURLToPath(root), entryPoints: ['src/index.js'],
     outfile: 'dist/elohia_panel.bundle.js', bundle: true, format: 'iife',
     globalName: 'ElohiaPanelBundle', charset: 'utf8', target: 'es2022',
     loader: { '.json': 'json' }, plugins: [optimizeAssets], logLevel: 'info',
-    minify: true
+    minify: true,write:false,define:{__ELOHIA_PANEL_RELEASE__:JSON.stringify(marker)}
   });
+  const output=result.outputFiles[0],code=output.text.replace(/\r\n/g,'\n');
+  if(code.split(marker).length!==2) throw Error('构建标识必须唯一');
+  await mkdir(new URL('dist/',root),{recursive:true});
+  await writeFile(output.path,code.replace(marker,marker.replace('________',bundleChecksum(code))));
 }

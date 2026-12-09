@@ -13,6 +13,7 @@ import { locateMap,mapPage } from '../map/map_view.js';
 import { locateTech,techPage } from '../tech/tech_view.js';
 import { battlePage,duelPage,enterEncounter } from '../battle/battle_view.js';
 import { livingWorldPage,subApiSettings } from '../subapi/living_world_view.js';
+import { panelUpdateCard } from './panel_update_view.js';
 
 export const ticket2BTabs={captives:captivesPage,holyPact:holyPactPage,armory:armoryPage,diplomacy:diplomacyPage};
 const ALL_TABS=new Set(['home','cabinet','land','armies','heroes','settings','captives','holyPact','armory','diplomacy','map','tech','battle','duel','livingWorld']);
@@ -112,7 +113,8 @@ function homePage(s,ctx,seasonFn) {
   return el('div',{},banner,kpis,todoBox,appGrid,chronicleSec);
 }
 
-export function mountPanel(doc,adapter,hooks,sendOpening,sendReport) {
+export function mountPanel(doc,adapter,hooks,sendOpening,sendReport,updater) {
+  const updateCard=panelUpdateCard(updater);
   const host=doc.createElement('div');host.id='elohia-panel-host';
   let currentTheme=getTheme();
   applyHostTheme(host,currentTheme);
@@ -312,6 +314,7 @@ export function mountPanel(doc,adapter,hooks,sendOpening,sendReport) {
         rowB(el('span',{class:'note'},'界面主题：'+(currentTheme==='dark'?'暗夜黑金':'暖羊皮纸鎏金')),btn(currentTheme==='dark'?'切为暖羊皮纸':'切为暗夜黑金',toggleTheme,{class:'sm'}))),
       box(el('h4',{},'当前聊天存档'),note('版本 '+s.meta.schemaVersion+' · 已保留 '+Object.keys(s.snapshots.checkpoints).length+' 个楼层快照'),backupControls()),
       subApiSettings(s,ctx),
+      updateCard(),
       box(el('h4',{},'月度收支明细'),note(ledger)));
     if (page && tab!==lastTab && tab!=='map') page.classList.add('page-enter');
     lastTab=tab;

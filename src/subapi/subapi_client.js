@@ -1,13 +1,17 @@
 export const SUBAPI_STORAGE_KEY='elohia_subapi_cfg_v2';
-const defaults=Object.freeze({baseUrl:'',apiKey:'',model:'',temperature:.7,timeoutMs:25000});
 function configFields(input={}) {
-  const number=(value,fallback,min,max)=>value!=='' && Number.isFinite(Number(value))?Math.min(max,Math.max(min,Number(value))):fallback;
-  return {baseUrl:String(input.baseUrl ?? '').trim(),apiKey:String(input.apiKey ?? '').trim(),model:String(input.model ?? '').trim(),
-    temperature:number(input.temperature,.7,.2,1.2),timeoutMs:Math.round(number(input.timeoutMs,25000,1,120000))};
+  return {baseUrl:String(input.baseUrl ?? '').trim(),apiKey:String(input.apiKey ?? '').trim(),model:String(input.model ?? '').trim()};
 }
 export function loadSubApiConfig(storage) {
-  try {return configFields(JSON.parse((storage ?? globalThis.localStorage).getItem(SUBAPI_STORAGE_KEY)) || {});}
-  catch {return {...defaults};}
+  try {
+    storage ??= globalThis.localStorage;
+    const stored=JSON.parse(storage.getItem(SUBAPI_STORAGE_KEY)) || {};
+    const clean=configFields(stored);
+    if(Object.hasOwn(stored,'temperature') || Object.hasOwn(stored,'timeoutMs')) {
+      try {storage.setItem(SUBAPI_STORAGE_KEY,JSON.stringify(clean));}catch { /* Read-only storage still supplies the saved connection. */ }
+    }
+    return clean;
+  } catch {return configFields();}
 }
 export function saveSubApiConfig(config,storage=globalThis.localStorage) {
   const clean=configFields(config);
@@ -16,13 +20,33 @@ export function saveSubApiConfig(config,storage=globalThis.localStorage) {
   return clean;
 }
 export function clearSubApiConfig(storage=globalThis.localStorage) {storage.removeItem(SUBAPI_STORAGE_KEY);}
-export function normalizeApiUrl(base) {
+function endpointUrl(base,endpoint) {
   let url;
   try {url=new URL(base);}catch {throw Error('接口地址无效');}
   if(!['http:','https:'].includes(url.protocol) || url.username || url.password) throw Error('请使用 HTTP 或 HTTPS 接口地址');
-  const path=url.pathname.replace(/\/+$/,'');
-  url.pathname=path.endsWith('/chat/completions')?path:path+'/chat/completions';url.hash='';
+  const path=url.pathname.replace(/\/+$/,'').replace(/\/(?:chat\/completions|models)$/,'');
+  url.pathname=path+'/'+endpoint;url.hash='';
   return url.href;
+}
+export const normalizeApiUrl=base=>endpointUrl(base,'chat/completions');
+function authHeaders(key) {
+  const headers=new Headers();
+  headers.set('Authorization','Bearer '+key);
+  return headers;
+}
+export async function listSubApiModels(config,fetchImpl=globalThis.fetch,signal) {
+  const {baseUrl,apiKey}=configFields(config);
+  if(!baseUrl || !apiKey) throw Error('请先填写接口地址和 API Key');
+  const url=endpointUrl(baseUrl,'models');
+  let response;
+  try {
+    response=await fetchImpl(url,{method:'GET',headers:authHeaders(apiKey),redirect:'error',credentials:'omit',signal});
+  } catch {throw Error('请求模型列表失败，请检查接口地址和网络连接');}
+  if(!response.ok) throw Error('拉取模型列表失败（HTTP '+response.status+'）');
+  const body=await response.json().catch(()=>null);
+  if(!Array.isArray(body?.data)) throw Error('接口返回的模型列表格式无效');
+  const ids=body.data.map(entry=>typeof entry?.id==='string'?entry.id.trim():'').filter(Boolean);
+  return [...new Set(ids)].sort();
 }
 export const configured=c=>['baseUrl','apiKey','model'].every(k=>typeof c?.[k]==='string' && c[k].trim());
 const isObject=v=>v!==null && typeof v==='object' && !Array.isArray(v);
@@ -51,16 +75,13 @@ export async function callSubApiJson({systemPrompt,userPrompt,config,fetchImpl=g
   if(!configured(config)) return {ok:false,reason:'unconfigured'};
   const c=configFields(config);let url;
   try {url=normalizeApiUrl(c.baseUrl);}catch {return {ok:false,reason:'invalid_url'};}
-  const controller=new AbortController();
-  let timer;
-  const timeout=new Promise(resolve=>{timer=setTimeout(()=>{controller.abort();resolve({ok:false,reason:'timeout'});},c.timeoutMs);});
-  const body={model:c.model,temperature:c.temperature,messages:[{role:'system',content:systemPrompt},{role:'user',content:userPrompt}],
+  const body={model:c.model,messages:[{role:'system',content:systemPrompt},{role:'user',content:userPrompt}],
     response_format:{type:'json_object'}};
-  async function request() {
-    const headers=new Headers({'Content-Type':'application/json'});
-    headers.set('Authorization','Bearer '+c.apiKey);
+  try {
+    const headers=authHeaders(c.apiKey);
+    headers.set('Content-Type','application/json');
     for(let attempt=0;attempt<2;attempt++) {
-      const response=await fetchImpl(url,{method:'POST',signal:controller.signal,redirect:'error',credentials:'omit',
+      const response=await fetchImpl(url,{method:'POST',redirect:'error',credentials:'omit',
         headers,body:JSON.stringify(body)});
       if(response.ok) {
         const raw=(await response.json())?.choices?.[0]?.message?.content;
@@ -76,10 +97,7 @@ export async function callSubApiJson({systemPrompt,userPrompt,config,fetchImpl=g
       }
       return {ok:false,reason:'http_'+response.status};
     }
-  }
-  try {return await Promise.race([request(),timeout]);}
-  catch {return {ok:false,reason:controller.signal.aborted?'timeout':'network_error'};}
-  finally {clearTimeout(timer);}
+  } catch {return {ok:false,reason:'network_error'};}
 }
 export async function testSubApiConnection(config,fetchImpl) {
   const start=Date.now(),r=await callSubApiJson({systemPrompt:'只输出 JSON 对象。',userPrompt:'返回 {"ok":true}',config,fetchImpl});

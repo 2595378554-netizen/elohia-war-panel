@@ -1,7 +1,7 @@
 import { box,btn,check,el,field,getUnlocks,input,lockCard,note,row,section,select,tierName } from '../ui/dom.js';
 import { BLUEPRINT_RULES,COUNTIES_BY_ID,FACTIONS_BY_ID } from '../core/static_data.js';
 import { playerArmies } from '../core/model.js';
-import { loadSubApiConfig,saveSubApiConfig,testSubApiConnection,configured } from './subapi_client.js';
+import { loadSubApiConfig,saveSubApiConfig,listSubApiModels,testSubApiConnection,configured } from './subapi_client.js';
 import { generateCrowReport,applyBorderShift,letterRecipients,sendSealedLetter,refreshTavernAndMarket,buyBlackMarketListing,
   engraveChronicleEntry,exploreCountyLore,appraiseCustomBlueprint,pinForMain,unpinForMain } from './living_world_engine.js';
 
@@ -116,19 +116,53 @@ export function subApiSettings(s,ctx) {
   const c=loadSubApiConfig();
   const base=input(c.baseUrl,{type:'url',placeholder:'https://…/v1'}),model=input(c.model);
   const secret=input('',{type:'password',autocomplete:'off',placeholder:c.apiKey?'已保存 · 留空沿用':'输入密钥'});
-  const temp=input(c.temperature,{type:'number',min:.2,max:1.2,step:.1}),timeout=input(c.timeoutMs,{type:'number',min:1,max:120000,step:1});
   const values=()=>{
     const saved=loadSubApiConfig();
     let key=secret.value;
     if(!key && saved.baseUrl && base.value) {
       try {if(new URL(base.value).origin===new URL(saved.baseUrl).origin) key=saved.apiKey;}catch { /* validated on save or request */ }
     }
-    return {baseUrl:base.value,apiKey:key,model:model.value,temperature:temp.value,timeoutMs:timeout.value};
+    return {baseUrl:base.value,apiKey:key,model:model.value};
   };
+  const feedback=el('span',{class:'note',role:'status'}),choices=el('div');
+  let lookup,picker;
+  const fetchModels=btn('拉取模型列表',async()=>{
+    const request=new AbortController();
+    lookup=request;
+    fetchModels.disabled=true;
+    feedback.textContent='正在拉取模型列表…';
+    try {
+      const ids=await listSubApiModels(values(),globalThis.fetch,request.signal);
+      if(request.signal.aborted) return;
+      choices.replaceChildren();
+      picker=null;
+      if(ids.length) {
+        picker=select([['','请选择模型'],...ids],ids.includes(model.value)?model.value:'',id=>{if(id) model.value=id;});
+        picker.options[0].disabled=true;
+        choices.append(field('可用模型',picker));
+      }
+      feedback.textContent=ids.length?'已拉取 '+ids.length+' 个模型。':'接口未列出模型，可手动填写模型名。';
+    } catch(e) {
+      if(!request.signal.aborted) feedback.textContent=e.message+'，可手动填写模型名。';
+    } finally {
+      if(lookup===request) {lookup=null;fetchModels.disabled=false;}
+    }
+  });
+  const resetModels=()=>{
+    lookup?.abort();
+    lookup=null;
+    fetchModels.disabled=false;
+    choices.replaceChildren();
+    picker=null;
+    feedback.textContent='';
+  };
+  base.addEventListener('input',resetModels);
+  secret.addEventListener('input',resetModels);
+  model.addEventListener('input',()=>{if(picker) picker.value=model.value;});
   return box(el('h4',{},'独立副 API 活世界配置'),check('启用独立副 API 活世界',s.meta.subApiEnabled,v=>ctx.act(d=>{d.meta.subApiEnabled=v;})),
     check('暗鸦季报自动同步边境易主到地图',s.meta.autoApplyWorldEvents,v=>ctx.act(d=>{d.meta.autoApplyWorldEvents=v;})),
-    el('div',{class:'grid'},field('接口地址（OpenAI 兼容）',base),field('模型名',model),field('API Key · 仅存本机浏览器',secret),
-      field('温度（0.2–1.2）',temp),field('超时（毫秒）',timeout)),row(btn('保存本机配置',()=>{
+    el('div',{class:'grid'},field('接口地址（OpenAI 兼容）',base),field('API Key · 仅存本机浏览器',secret)),
+    row(fetchModels,feedback),choices,field('模型名',model),row(btn('保存本机配置',()=>{
       try {saveSubApiConfig(values());ctx.update();ctx.notify('已保存本机配置。');}catch(e){ctx.notify(e.message);}
     }),btn('测试连通',async event=>{
       const b=event.currentTarget;b.disabled=true;b.textContent='测试中…';

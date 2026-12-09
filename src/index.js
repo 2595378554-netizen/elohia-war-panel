@@ -5,6 +5,7 @@ import { applyStateUpdates } from './core/parser.js';
 import { ingestBattleCasualties } from './core/captives_engine.js';
 import { openTradeRoute } from './core/diplomacy_engine.js';
 import { orderArmyMarch,resolveProvinceVisual } from './map/map_engine.js';
+import { createPanelUpdater } from './core/panel_update.js';
 
 function boot() {
   const here=window;
@@ -44,7 +45,10 @@ function boot() {
     await host.triggerSlash('/send 请根据当前领主政情快照、开局出身、落点与随从，开始我的艾洛希亚故事。');
     await host.triggerSlash('/trigger');
   }
-  shell=mountPanel(doc,adapter,hooks,sendOpening,sendReport);
+  const updater=createPanelUpdater({
+    online:!!surface.__ELOHIA_LOADER_CFG,storage:()=>surface.localStorage,reloadHost:()=>surface.location.reload()
+  });
+  shell=mountPanel(doc,adapter,hooks,sendOpening,sendReport,updater);
   // Only the standalone mock supplies this registration callback. Keep its fixtures out of real saves.
   if (here===surface && helper.emitMockEvent && typeof helper.registerPreviewScenario==='function') {
     helper.registerPreviewScenario(scenario=>adapter.commitPanelAction(save=>scenario(save,{applyStateUpdates,ingestBattleCasualties,openTradeRoute,orderArmyMarch,resolveProvinceVisual})));

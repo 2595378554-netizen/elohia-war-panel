@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
 import { Script } from 'node:vm';
 import { createHash } from 'node:crypto';
+import {createPanelUpdater,bundleChecksum} from '../src/core/panel_update.js';
 import * as C from '../src/core/captives_engine.js';
 import * as H from '../src/core/holy_pact_engine.js';
 import * as A from '../src/core/armory_engine.js';
@@ -895,22 +896,46 @@ await test(30,'三体态斗将、破防反击、AE 必杀、失神活捉、切�
   assert.equal(b.player.morale,p+15);assert.equal(b.enemy.morale,e-28);assert.throws(()=>War.applyMidBattleDuelOutcome(b,d.outcome));
   const lost=War.createArmyBattle(s);War.applyMidBattleDuelOutcome(lost,'defeat');assert.equal(lost.player.morale,p-20);
 });
-const subConfig={apiKey:'sk-elohia-secret-999',model:'elohia-test-model',baseUrl:'https://subapi.invalid/v1',temperature:.72,timeoutMs:34001};
+const subConfig={apiKey:'sk-elohia-secret-999',model:'elohia-test-model',baseUrl:'https://subapi.invalid/v1'};
 const completion=data=>Response.json({choices:[{message:{content:'```json\n'+JSON.stringify(data)+'\n```'}}]});
-await test(31,'副 API 本机配置与密钥隔离、JSON 提取、兼容重试、超时及上下文清洗',async()=>{
+await test(31,'副 API 模型列表、旧配置迁移、密钥隔离、JSON 提取、兼容重试及上下文清洗',async()=>{
   const memory=new Map(),store={getItem:k=>memory.get(k) ?? null,setItem:(k,v)=>memory.set(k,v),removeItem:k=>memory.delete(k)};
-  assert.equal(Api.loadSubApiConfig(store).timeoutMs,25000);
-  Api.saveSubApiConfig({...subConfig,ignored:true},store);assert.deepEqual([...memory.keys()],['elohia_subapi_cfg_v2']);
+  assert.deepEqual(Api.loadSubApiConfig(store),{baseUrl:'',apiKey:'',model:''});
+  const legacy={...subConfig,temperature:.72,timeoutMs:1};
+  store.setItem(Api.SUBAPI_STORAGE_KEY,JSON.stringify(legacy));
+  assert.deepEqual(Api.loadSubApiConfig(store),subConfig);
+  assert.deepEqual(JSON.parse(store.getItem(Api.SUBAPI_STORAGE_KEY)),subConfig);
+  Api.saveSubApiConfig({...legacy,ignored:true},store);assert.deepEqual([...memory.keys()],['elohia_subapi_cfg_v2']);
+  assert.deepEqual(JSON.parse(store.getItem(Api.SUBAPI_STORAGE_KEY)),subConfig);
   const c=Api.loadSubApiConfig(store);assert.deepEqual(c,subConfig);
   assert.equal(Api.normalizeApiUrl(c.baseUrl+'/'),c.baseUrl+'/chat/completions');
   assert.equal(Api.normalizeApiUrl(c.baseUrl+'/chat/completions/'),c.baseUrl+'/chat/completions');
   for(const x of ['javascript:alert(1)','file:///tmp/any','not a URL']) assert.throws(()=>Api.normalizeApiUrl(x));
+  for(const suffix of ['/','/chat/completions/','/models']) {
+    const draft={baseUrl:c.baseUrl+suffix+'?version=2#config',apiKey:c.apiKey};
+    const ids=await Api.listSubApiModels(draft,async(url,init)=>{
+      assert.equal(url,c.baseUrl+'/models?version=2');assert.equal(init.method,'GET');assert.equal(init.body,undefined);
+      assert.equal(init.headers.get('Authorization'),'Bearer '+c.apiKey);assert.equal(init.redirect,'error');assert.equal(init.credentials,'omit');
+      return Response.json({data:[{id:'zeta'},{id:' alpha '},{id:'zeta'},null,{id:7},{id:''}]});
+    });
+    assert.deepEqual(ids,['alpha','zeta']);
+  }
+  const neverFetch=()=>assert.fail('无效配置不应触发请求');
+  await assert.rejects(Api.listSubApiModels({...c,baseUrl:'file:///models'},neverFetch),/HTTP/);
+  await assert.rejects(Api.listSubApiModels({...c,apiKey:''},neverFetch),/API Key/);
+  assert.deepEqual(await Api.listSubApiModels(c,async()=>Response.json({data:[]})),[]);
+  await assert.rejects(Api.listSubApiModels(c,async()=>new Response(c.apiKey,{status:401})),/HTTP 401/);
+  for(const response of [Response.json({data:{}}),new Response('bad JSON')]) {
+    await assert.rejects(Api.listSubApiModels(c,async()=>response),/格式/);
+  }
+  await assert.rejects(Api.listSubApiModels(c,async()=>{throw Error('offline');}),/网络/);
   const obj={literal:'quote " and brace } \\',nested:{array:[1,2]}};
   for(const raw of ['```json\n'+JSON.stringify(obj)+'\n```','回函如下 '+JSON.stringify(obj)+' 印毕。']) assert.deepEqual(Api.extractJsonObject(raw),{ok:true,data:obj});
   for(const raw of ['[]','null','无正文','{"x":"}']) assert.deepEqual(Api.extractJsonObject(raw),{ok:false,reason:'invalid_json',rawText:raw});
-  const bodies=[],opts={config:c,systemPrompt:'编剧',userPrompt:'书信',fetchImpl:async(url,init)=>{
+  const bodies=[],opts={config:legacy,systemPrompt:'编剧',userPrompt:'书信',fetchImpl:async(url,init)=>{
     assert.equal(url,c.baseUrl+'/chat/completions');assert.equal(init.headers.get('Authorization'),'Bearer '+c.apiKey);
-    const body=JSON.parse(init.body);assert.equal(body.model,c.model);assert.equal(body.temperature,c.temperature);bodies.push(body);
+    const body=JSON.parse(init.body);assert.equal(body.model,c.model);
+    assert.ok(!Object.hasOwn(body,'temperature') && !Object.hasOwn(body,'timeoutMs'));bodies.push(body);
     return bodies.length===1?new Response('unsupported response_format',{status:400}):completion({ok:true});
   }};
   assert.deepEqual(await Api.callSubApiJson(opts),{ok:true,data:{ok:true}});
@@ -918,9 +943,11 @@ await test(31,'副 API 本机配置与密钥隔离、JSON 提取、兼容重试�
   let n=0;const fail=await Api.callSubApiJson({...opts,fetchImpl:async()=>{n++;return new Response('invalid model',{status:400});}});
   assert.equal(n,1);assert.equal(fail.reason,'http_400');
   assert.equal((await Api.callSubApiJson({...opts,config:{}})).reason,'unconfigured');
-  let signal;
-  assert.equal((await Api.callSubApiJson({...opts,config:{...c,timeoutMs:8},fetchImpl:(_,init)=>{signal=init.signal;return new Promise(()=>{});}})).reason,'timeout');
-  assert.equal(signal.aborted,true);assert.equal((await Api.callSubApiJson({...opts,fetchImpl:async()=>{throw Error('offline');}})).reason,'network_error');
+  const slow=await Api.callSubApiJson({...opts,fetchImpl:async()=>{
+    await new Promise(resolve=>setTimeout(resolve,15));return completion({ok:true});
+  }});
+  assert.deepEqual(slow,{ok:true,data:{ok:true}});
+  assert.equal((await Api.callSubApiJson({...opts,fetchImpl:async()=>{throw Error('offline');}})).reason,'network_error');
   assert.ok((await Api.testSubApiConnection(c,async()=>completion({ok:true}))).ok);
   const protocol=['状态更新','BATTLE_DATA','DUEL_DATA','裁决','史诗播报'].map(t=>'<'+t+'>隐藏字段</'+t+'>').join('');
   const messages=[{role:'system',message:'内部'},{role:'user',message:'过期楼'},...Array.from({length:5},(_,i)=>({role:'assistant',message:protocol+'<b>正文'+i+'</b>'+('文'.repeat(400))}))];
@@ -1077,5 +1104,52 @@ await test(34,'≤450 字世界回流、≤1500 字完整快照与真实单轮�
   const bundle=await readFile(new URL('../dist/elohia_panel.bundle.js',import.meta.url));
   assert.ok(bundle.length<=500000 && bundle.length-441707<65000);
 });
-assert.equal(passed,34);
-console.log('第 6 步　'+passed+'/34 组通过');
+await test(35,'面板手动更新、精确提交与镜像回退、强制重拉及在线加载器刷新',async()=>{
+  const code=(await readFile(new URL('../dist/elohia_panel.bundle.js',import.meta.url),'utf8')).replace(/\r\n/g,'\n');
+  const stamp=/ELOHIA_RELEASE\/([\d.]+)\/[a-f0-9]{8}/;
+  const current=code.match(stamp)[0],template=code.replace(stamp,'ELOHIA_RELEASE/$1/________').replace('var ElohiaPanelBundle=','var ElohiaPanelBundle= ');
+  const next=template.replace('/________','/'+bundleChecksum(template)),nextId=next.match(stamp)[0];
+  const cache='elohia_war_panel_bundle_cache_v2',sha='e'.repeat(40);
+  const memory=new Map([[cache,code],['elo_save_v2','campaign'],['elohia_subapi_cfg_v2','private']]);
+  let denyWrites=false,writes=0,reloads=0,remote=code,index=true;const requests=[];
+  const store={getItem:key=>memory.get(key) ?? null,setItem(key,value){
+    if(key===cache){if(denyWrites)throw Error('quota');writes++;}memory.set(key,value);
+  }};
+  const fetchImpl=async(url,opts)=>{
+    requests.push(url);assert.equal(opts.credentials,'omit');assert.equal(opts.cache,'no-store');assert.equal(opts.redirect,'error');
+    if(url.startsWith('https://api.github.com/'))return index?Response.json({sha}):new Response('',{status:403});
+    if(url.startsWith('https://cdn.jsdelivr.net/')) return new Response('bad mirror');
+    return new Response(remote);
+  };
+  const options={online:true,current,storage:()=>store,reloadHost:()=>reloads++,fetchImpl};
+  const u=createPanelUpdater(options),job=u.check();assert.ok(u.info().busy);await u.check(true);await job;
+  assert.equal(requests.length,3);assert.ok(requests[2].includes('@'+sha+'/dist/'));assert.equal(u.info().last.lastStatus,'latest');
+  assert.equal(writes,0);assert.ok(!u.info().pending);
+  await u.check(true);assert.equal(writes,1);assert.equal(u.info().last.lastStatus,'forced');assert.ok(u.info().pending);
+  remote=next;index=false;await u.check();assert.ok(requests.at(-1).startsWith('https://raw.githubusercontent.com/'));
+  assert.equal(store.getItem(cache),next);assert.equal(u.info().cached,nextId);assert.equal(u.info().last.lastStatus,'updated');
+  memory.set(cache,code);u.apply();assert.equal(reloads,1);assert.equal(store.getItem(cache),next);
+  const loader=JSON.parse(await readFile(new URL('../loader/酒馆助手脚本-艾洛希亚2.0-在线秒开版.json',import.meta.url),'utf8'));
+  let booted;const host={localStorage:store};host.parent=host;
+  await new Script(loader.content).runInNewContext({window:host,document:{head:{appendChild:s=>booted=s.textContent},createElement:()=>({})},
+    fetch:async()=>{throw Error('offline');},AbortController,setTimeout,clearTimeout});
+  assert.equal(booted,next);
+  const refreshed=createPanelUpdater({...options,current:nextId});assert.equal(refreshed.info().pending,false);
+  remote=next.replace('var ElohiaPanelBundle= ','var ElohiaPanelBundle=  ');await refreshed.check(true);
+  assert.equal(refreshed.info().last.lastStatus,'error');assert.ok(refreshed.info().attempts.some(a=>a.includes('校验失败')));
+  assert.equal(store.getItem(cache),next);
+  const mirrors=[];
+  const mirrorCheck=createPanelUpdater({...options,online:false,fetchImpl:async url=>{
+    const host=new URL(url).hostname;mirrors.push(host);
+    if(host==='api.github.com' || host==='raw.githubusercontent.com') return new Response('',{status:503});
+    return new Response(host==='cdn.jsdelivr.net'?code:next);
+  }});
+  await mirrorCheck.check();
+  assert.deepEqual(mirrors,['api.github.com','raw.githubusercontent.com','cdn.jsdelivr.net','fastly.jsdelivr.net']);
+  assert.ok(mirrorCheck.info().message.includes(nextId.slice(-8)));
+  denyWrites=true;remote=code;await refreshed.check(true);assert.match(refreshed.info().message,/存储权限/);assert.equal(store.getItem(cache),next);
+  const preview=createPanelUpdater({...options,online:false});await preview.check();preview.apply();assert.equal(reloads,1);
+  assert.equal(store.getItem(cache),next);assert.equal(store.getItem('elo_save_v2'),'campaign');assert.equal(store.getItem('elohia_subapi_cfg_v2'),'private');
+});
+assert.equal(passed,35);
+console.log(passed+'/35 组通过');
