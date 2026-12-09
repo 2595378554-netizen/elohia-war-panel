@@ -1,6 +1,6 @@
 import { TECH_NODES_BY_ID as nodes,CIV_BRANCHES,CIV_ERAS,AE_BRANCHES,TECH_RULES as rules,TROOPS_BY_ID } from '../core/static_data.js';
 import { getResearchOverview,getCustomResearchStatus,hostHeroBonus,attemptTechResearch,attemptCustomResearch,abandonActiveProject } from './tech_engine.js';
-import { el,btn,row,field,note,select,check,input } from '../ui/dom.js';
+import { el,btn,row,field,note,select,check,input,getUnlocks,lockCard,section } from '../ui/dom.js';
 
 const names={civ:'常规文明',ae:'AE 超自然',custom:'自由研发槽'};
 const states={locked:'未解锁',available:'可立项',active:'研发中',unlocked:'已掌握'};
@@ -131,6 +131,11 @@ function ledger(title,rows,suffix) {
     ...rows.map(r=>row(el('span',{},r.label),el('b',{},(r.value>=0?'+':'')+r.value+suffix))));
 }
 export function techPage(s,ctx) {
+  if (!getUnlocks(s).tech) {
+    return section('帝国科技树',lockCard('帝国科研院 · 未解锁',
+      '当前尚无直辖领地与学宫设施支撑长期文明与以太研发（当前个人以太认知：AE '+s.tech.aeLevel.toFixed(1)+'）。',
+      '拥有至少 1 座整郡直辖领地'));
+  }
   const ui=uiState(ctx.state),active=s.tech.activeProject;
   const hosts=Object.values(s.heroes).filter(h=>h.factionId==='player' && h.status==='active');
   if(!hosts.some(h=>h.id===ui.host)) ui.host='';

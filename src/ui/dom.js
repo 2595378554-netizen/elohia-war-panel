@@ -62,7 +62,8 @@ const IC={
   shield:'M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z',
   med:'M4 5h16v14H4zM12 8v8M8 12h8',
   scale:'M12 4v16M5 8h14M7 8l-3 6h6zM17 8l-3 6h6zM8 20h8',
-  quill:'M20 4c-5 1-10 5-13 11l-3 5 5-3c6-3 10-8 11-13z'
+  quill:'M20 4c-5 1-10 5-13 11l-3 5 5-3c6-3 10-8 11-13z',
+  lock:'M7 11V8a5 5 0 0 1 10 0v3M5 11h14v9H5z'
 };
 export function icon(name,cls='ic') {
   const w=document.createElement('span');w.className=cls;w.setAttribute('aria-hidden','true');
@@ -76,3 +77,22 @@ export function meterBar(value,max=100,tone='gold') {
   return el('span',{class:'bar-track tone-'+tone},fill);
 }
 export const statsPills=s=>el('div',{class:'stat-pills'},[['攻',s.atk],['防',s.def],['速',s.spd],['掩',s.cov]].map(([k,v])=>el('span',{class:'st-chip'},el('em',{},k),String(v))));
+export function getUnlocks(s) {
+  const lands=Object.values(s.territories || {});
+  const hasDirectCounty=lands.some(c=>c.controllerType==='direct' && !c.vassalId);
+  const hasAnyLand=lands.length>0;
+  const hasOwnedHero=Object.values(s.heroes || {}).some(h=>h.factionId==='player');
+  const cap=s.captives || {};
+  const hasCaptives=(cap.woundedAllies?.length || 0)+(cap.woundedAlliesBroken || 0)+(cap.enemyIntact?.length || 0)+(cap.enemyBroken || 0)+(cap.vipHeroes?.length || 0)>0;
+  return {hasDirectCounty,hasAnyLand,hasOwnedHero,hasCaptives,
+    cabinet:hasDirectCounty,land:hasAnyLand,landBuild:hasDirectCounty,tech:hasDirectCounty,
+    captives:hasDirectCounty || hasCaptives,diplomacyAct:hasDirectCounty,blueprints:hasDirectCounty,holyPact:hasOwnedHero};
+}
+export function lockCard(title,reason,requirement,extra=null) {
+  return el('div',{class:'lock-card'},
+    el('div',{class:'lock-ico'},icon('lock')),
+    el('h4',{},title),
+    el('p',{class:'note'},reason),
+    el('span',{class:'badge'},'解锁条件：'+requirement),
+    extra);
+}

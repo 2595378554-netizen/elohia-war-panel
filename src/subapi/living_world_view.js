@@ -1,4 +1,4 @@
-import { box,btn,check,el,field,input,note,row,section,select,tierName } from '../ui/dom.js';
+import { box,btn,check,el,field,getUnlocks,input,lockCard,note,row,section,select,tierName } from '../ui/dom.js';
 import { BLUEPRINT_RULES,COUNTIES_BY_ID,FACTIONS_BY_ID } from '../core/static_data.js';
 import { playerArmies } from '../core/model.js';
 import { loadSubApiConfig,saveSubApiConfig,testSubApiConnection,configured } from './subapi_client.js';
@@ -77,6 +77,11 @@ function marketPage(s,ctx) {
 }
 const effectsText=bp=>Object.entries(bp.effects || {}).map(([k,n])=>(BLUEPRINT_RULES.allowedEffects[k]?.label || k)+' +'+n).join(' · ');
 function engineeringPage(s,ctx) {
+  if (!getUnlocks(s).blueprints) {
+    return section('帝国工程院',lockCard('帝国工程院 · 未解锁',
+      '需先拥有整郡直辖领地，方可委托工匠审价并建造自定义领地建筑蓝图。',
+      '拥有至少 1 座整郡直辖领地'));
+  }
   const ui=local(ctx),plans=s.tech.customBlueprints;
   const name=input(ui.bpName || '',{maxLength:40,oninput:e=>ui.bpName=e.target.value});
   const desc=el('textarea',{rows:3,maxLength:300,value:ui.bpDesc || '',oninput:e=>ui.bpDesc=e.target.value});
@@ -103,7 +108,8 @@ export function livingWorldPage(s,ctx) {
   return section('活世界',row(el('span',{class:'badge'},online?'✨ 副 API 已启用（'+config.model+'）':'🪶 离线模板模式'),
     btn('副 API 设置',()=>ctx.openTab('settings'))),
     box(el('h4',{},'📌 本轮置顶 · '+pins.length+' / 3'),...pins.map(p=>row(el('span',{},p.text),btn('取消置顶',()=>ctx.act(d=>unpinForMain(d,p.id)))))),
-    el('nav',{class:'world-tabs','aria-label':'活世界子页'},Object.entries(tabs).map(([id,name])=>btn(name,()=>{ui.tab=id;ctx.update();},{'aria-pressed':ui.tab===id}))),
+    el('nav',{class:'world-tabs','aria-label':'活世界子页'},Object.entries(tabs).map(([id,name])=>
+      btn((id==='blueprints' && !getUnlocks(s).blueprints?'🔒 ':'')+name,()=>{ui.tab=id;ctx.update();},{'aria-pressed':ui.tab===id}))),
     (pages[ui.tab] || newsPage)(s,ctx));
 }
 export function subApiSettings(s,ctx) {

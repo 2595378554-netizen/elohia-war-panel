@@ -2,7 +2,7 @@ import * as E from '../core/economy_engine.js';
 import { ROLES, BODY_TYPES, direct, playerArmies } from '../core/model.js';
 import { COUNTIES_BY_ID as counties, BUILDINGS_BY_ID as buildings, BLUEPRINT_RULES, TROOPS_BY_ID as troops, REGIONAL_UNITS_BY_ID as regional,
   NOBLE_S_UNITS_BY_FACTION as nobles, FACTIONS_BY_ID as factions, CANONICAL_HEROES_BY_ID, REGIONAL_SOURCES, troopFormula,wildHeroRules } from '../core/static_data.js';
-import { badge,box,btn,check,el,field,icon,input,meterBar,note,pills,row,rowB,section,select,statsPills,tierLabel,tierName } from './dom.js';
+import { badge,box,btn,check,el,field,getUnlocks,icon,input,lockCard,meterBar,note,pills,row,rowB,section,select,statsPills,tierLabel,tierName } from './dom.js';
 import { renderHeroPortrait,heroCountyId } from './portraits.js';
 
 const mine=s=>Object.entries(s.territories).filter(([,c])=>direct(c));
@@ -11,6 +11,11 @@ const choices=rows=>rows.map(r=>[r.id,r.name]);
 const none=name=>el('p',{class:'note'},name);
 
 export function cabinetPage(s,act) {
+  if (!getUnlocks(s).cabinet) {
+    return section('帝国内阁',lockCard('帝国内阁 · 未解锁',
+      '当前尚未拥有整郡直辖领地，暂未建立领主幕府。'+(heroes(s).length?'随行英雄暂以幕僚身份伴行，建府后即可正式入阁掌权。':''),
+      '拥有至少 1 座整郡直辖领地'));
+  }
   const labels={taxAndTradeBonusPct:'税贸收入 %',armyUpkeepDiscountPct:'军费减免 %',recruitCapBonusPct:'征兵增额 %',trainCapMult:'训练容量 ×',
     buildCostDiscountPct:'造价减免 %',buildSeasonCut:'工期缩短',globalFortBonus:'城防加成',woundedRecoverMult:'伤员恢复 ×',heroRecoverCutPct:'休养缩短 %',
     directDomainCapBonus:'直辖上限',separatismDecayBonus:'分离消退',captiveConvertBonusPct:'收编加成 %',baseIntelErrorPct:'情报误差 %',
@@ -34,7 +39,13 @@ export function cabinetPage(s,act) {
 }
 
 export function landPage(s,ctx) {
-  const {act,update,state}=ctx, ids=Object.keys(s.territories);
+  const {act,update,state}=ctx, ids=Object.keys(s.territories), u=getUnlocks(s);
+  if (!u.land) {
+    return section('领地总览',lockCard('领地治理 · 未解锁',
+      '你当前尚未拥有任何庄园飞地或直辖郡。可在舆图游历探索各地风土，待剧情受封或攻占领地后开启领地治理。',
+      '通过剧情获得首处飞地或直辖领地',
+      btn('🗺️ 打开双层舆图',()=>ctx.openTab('map',s.player.location.countyId),{class:'primary sm'})));
+  }
   const id=state.land || ids[0] || s.player.location.countyId, c=s.territories[id], info=counties.get(id);
   if (!info) return none('未找到目标郡');
   const picker=select([...new Set([...ids,id])].map(k=>[k,counties.get(k).name]),id,v=>{state.land=v;update();});
@@ -84,6 +95,10 @@ export function landPage(s,ctx) {
       el('summary',{},'▾ 展开分封封臣或委任总督操作'),
       el('div',{class:'grid'},field('方式',mode),field('麾下英雄',hero),field('姓名',name),field('纳贡比例',rate)),
       row(btn('颁布任命',()=>act(d=>E.enfeoffCounty(d,{countyId:id,mode:mode.value,heroId:hero.value,customName:name.value,tributeRate:Number(rate.value)})),{class:'primary sm'}))))));
+  } else if (!c.vassalId) {
+    page.append(section('郡级建设与分封',lockCard('郡级建设与分封 · 未解锁',
+      '当前仅持有本郡村镇飞地，尚非整郡领主，暂不可兴建郡级设施或册封封臣。',
+      '拥有至少 1 座整郡直辖领地')));
   }
   if (c.vassalId) {
     const v=s.vassals.find(x=>x.id===c.vassalId);
@@ -148,13 +163,19 @@ export function armiesPage(s,ctx) {
   if (sub==='units') {
     page.append(section('现役编制 · '+army.name,...trainingRows(s,army,cid,act),army.units.length?null:none('军团尚无部队，可切至「常规征召」募兵。')));
   } else if (sub==='standard') {
-    const used=s.time.seasonRecruitUsed['standard:'+cid] || 0, cap=cid?E.recruitmentCap(s,cid):0;
-    const available=cid?[...troops.values()].filter(u=>E.standardAvailable(s,cid,u)):[], standard=select(available.map(u=>[u.id,u.tier+'级 · '+u.name]));
-    page.append(section('常规兵营招募（F → B）',box(
-      note('直招 F / E，兵营开放 D，精锐训练营开放 C。沿编制晋升链最高训至 B。'),
-      cid?rowB(note('本郡本季征兵：'+used+' / '+cap),badge('余 '+Math.max(0,cap-used)+' 人',used<cap?'ok':'warn')):null,
-      cid?meterBar(used,Math.max(1,cap),'gold'):null,
-      available.length?row(field('招募兵种',standard),btn('招募入列',()=>act(d=>E.recruitStandardUnit(d,params(standard.value))),{class:'primary'})):none('取得直辖郡后可招募常规兵。'))));
+    if (!cid) {
+      page.append(section('常规兵营招募（F → B）',lockCard('常规兵营招募 · 未解锁',
+        '无直辖领地无法设立兵营征训常规部队。游历期可在「活世界 · 酒馆与黑市」雇佣佣兵或通过剧情招兵。',
+        '拥有至少 1 座整郡直辖领地',btn('🍺 前往酒馆与黑市',()=>ctx.openTab('livingWorld','market'),{class:'sm'}))));
+    } else {
+      const used=s.time.seasonRecruitUsed['standard:'+cid] || 0, cap=E.recruitmentCap(s,cid);
+      const available=[...troops.values()].filter(u=>E.standardAvailable(s,cid,u)), standard=select(available.map(u=>[u.id,u.tier+'级 · '+u.name]));
+      page.append(section('常规兵营招募（F → B）',box(
+        note('直招 F / E，兵营开放 D，精锐训练营开放 C。沿编制晋升链最高训至 B。'),
+        rowB(note('本郡本季征兵：'+used+' / '+cap),badge('余 '+Math.max(0,cap-used)+' 人',used<cap?'ok':'warn')),
+        meterBar(used,Math.max(1,cap),'gold'),
+        row(field('招募兵种',standard),btn('招募入列',()=>act(d=>E.recruitStandardUnit(d,params(standard.value))),{class:'primary'})))));
+    }
   } else if (sub==='special') {
     const kind=state.specialKind || 'regional', onlyOpen=!!state.specialOnlyOpen;
     const list=kind==='royal'?[...nobles.values()]:[...regional.values()];
@@ -176,7 +197,7 @@ export function armiesPage(s,ctx) {
       cards.length?el('div',{class:'grid'},cards):none('当前条件下暂无已解锁精锐兵种，取消勾选可查阅全图鉴解锁条件。')));
   } else {
     const guard=troopFormula.royalGuardSlots[s.player.titleTier];
-    if (!guard) page.append(section('领主亲卫定制槽',box(note('爵位晋升至「伯爵」起开放领主专属亲卫定制。'))));
+    if (!guard) page.append(section('领主亲卫定制槽',lockCard('领主亲卫定制槽 · 未解锁','受封大贵族或称王建号后，方可编练直属领主的精英亲卫部队。','爵位晋升至伯爵及以上')));
     else {
       const slot=select(Array.from({length:guard.slotCount},(_,i)=>[i,'亲卫槽 '+(i+1)])), name=input(guard.name), job=select(Object.keys(wildHeroRules.classStatWeights)), body=select(BODY_TYPES);
       page.append(section('领主亲卫定制槽',box(

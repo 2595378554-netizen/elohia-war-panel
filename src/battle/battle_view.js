@@ -1,6 +1,5 @@
-import { el,btn,row,section,field,select,note,check } from '../ui/dom.js';
+import { box,el,btn,row,rowB,section,note,lockCard } from '../ui/dom.js';
 import { renderHeroPortrait } from '../ui/portraits.js';
-import { CANONICAL_HEROES_BY_ID as canon, troopFormula } from '../core/static_data.js';
 import { createArmyBattle,playArmyCard,endArmyTurn,chooseStratagem,retreatArmyBattle,autoResolveArmyBattle,
   applyMidBattleDuelOutcome,settleArmyBattle,armyOutcomes } from './army_battle_engine.js';
 import { createDuel,playDuelCard,endDuelTurn,settleDuel,autoResolveDuel,duelOutcomes } from './duel_engine.js';
@@ -75,30 +74,23 @@ function report(ctx,key,s) {
     actions.append(combatButton('携战果返回沙盘',async()=>{
       await action(ctx,'battle',b=>applyMidBattleDuelOutcome(b,s.outcome));ctx.openTab('battle');
     },true));
-  } else actions.append(btn(key==='battle'?'另起会战':'另约切磋',()=>{delete ctx.state[key];ctx.update();}));
+  } else actions.append(btn('归档并返回军务',()=>{delete ctx.state[key];ctx.openTab('armies');}));
   result.append(actions);return result;
 }
-function armySetup(save,ctx) {
-  const armies=save.armies.filter(a=>a.ownerFactionId==='player');
-  const army=select(armies.map(a=>[a.id,a.name])), mode=select([['FIELD','野战'],['ATK','攻城'],['DEF','守城']]);
-  const adv=el('input',{type:'number',value:0,step:1});
-  const templates={边境守军:['轻步兵 | E | 80','长枪兵 | D | 25'],先锋骑队:['轻骑兵 | D | 65','弓骑兵 | E | 25'],城塞卫队:['重步兵 | C | 60','弓箭手 | D | 60']};
-  const units=el('textarea',{rows:3,value:templates.边境守军.join('\n')});
-  const preset=select(Object.keys(templates),'边境守军',key=>units.value=templates[key].join('\n'));
-  const hero=select([['','无'],...enemyChoices(save)]);
-  let lord=true;
-  return section('崩心沙盘',el('div',{class:'combat-form'},field('出战军团',army),field('作战方式',mode),field('优势净差',adv),
-    field('敌军预设',preset),field('敌方主将',hero),check('领主亲征',true,v=>lord=v)),
-    field('敌军编制 · 每行填写职能 | 阶位 | 人数',units),combatButton('部署并开战',()=>{
-      const lines=units.value.split('\n').map(v=>v.trim()).filter(Boolean);
-      if(!lines.length || !adv.checkValidity()) return ctx.notify('请填写敌军编制与整数优势差');
-      return enterEncounter(save,ctx,'battle',{armyId:army.value,mode:mode.value==='FIELD'?'FIELD':'SIEGE',defender:mode.value==='DEF'?'PLAYER':'ENEMY',
-        advantage:Number(adv.value),lordPresent:lord,enemy:{name:preset.value,units:lines,heroes:hero.value?[hero.value]:[]}});
-    },true));
+function historyCards(save,type) {
+  const rows=save.chronicle.filter(e=>e.type===type).slice(-5).reverse();
+  if(!rows.length) return null;
+  return section(type==='war'?'过往会战纪要':'过往斗将纪要',
+    ...rows.map(e=>box(rowB(el('h4',{},e.title),el('small',{},'千后 '+e.year+'年·'+'春夏秋冬'[e.season-1])),note(e.summary))));
 }
-function enemyChoices(save) {
-  const records=new Map([...canon,...Object.values(save.heroes).map(h=>[h.id,h])]);
-  return [...records.values()].filter(h=>h.factionId!=='player' && (!h.status || h.status==='active') && h.grade!=='NONE').map(h=>[h.id,h.name]);
+function standbyView(save,key) {
+  const isWar=key==='battle';
+  return el('div',{},
+    section(isWar?'崩心沙盘':'阵前斗将',lockCard(
+      isWar?'崩心沙盘 · 待命':'阵前斗将 · 待命',
+      isWar?'军团会战须在主线剧情中真实触发交战，待正文生成战报卡后点击进入沙盘指挥。':'单挑决斗须在主线剧情触发决斗，或于军团会战中发起「阵前叫阵」进入。',
+      isWar?'主线剧情触发 <BATTLE_DATA> 战报卡':'主线触发 <DUEL_DATA> 或会战阵前叫阵')),
+    historyCards(save,kindOf(key)));
 }
 function forceSide(p) {
   return el('div',{class:'combat-side'},el('h4',{},p.name),meter('军力',p.hp,p.maxHp,'hp'),meter('精神防线',p.morale,p.maxMorale,'morale'),
@@ -116,7 +108,7 @@ function issueChallenge(save,ctx,s) {
 }
 export function battlePage(save,ctx) {
   const s=ctx.state.battle;
-  if(!s) return armySetup(save,ctx);
+  if(!s) return standbyView(save,'battle');
   if(s.outcome) return section('战役呈报',report(ctx,'battle',s),s.log?logs(s):null);
   const act=fn=>action(ctx,'battle',fn);
   const status=row(el('b',{},'R'+s.round+' / 6'),el('span',{class:'badge'},s.mode==='SIEGE'?'SIEGE · 攻城战':'FIELD · 野战'),
@@ -145,25 +137,13 @@ export function battlePage(save,ctx) {
   return section('崩心沙盘',status,toolbar,el('div',{class:'combat-pair'},forceSide(s.player),forceSide(s.enemy)),intent,
     el('h4',{},'手牌　◆ '+s.ap+' AP'),el('div',{class:'combat-hand'},hand),btn('结束回合',()=>act(endArmyTurn),{disabled:s.duelPending || !!strat}),logs(s),strat);
 }
-function duelSetup(save,ctx) {
-  const choices=Object.values(save.heroes).filter(h=>h.factionId==='player' && h.status==='active' && h.grade!=='NONE');
-  const player=select([['lord',save.player.name],...choices.map(h=>[h.id,h.name])]);
-  const enemy=select([...enemyChoices(save),['custom','自定义对手']]);
-  const name=el('input',{value:'边境旗手',maxLength:48}),body=select(['丰腴型','战姬型','玲珑型']),grade=select(['D','C','B','A','S','SS','SSS']);
-  const job=select(troopFormula.archetypes.filter(k=>k!=='征召兵'));
-  const custom=el('div',{class:'combat-form',hidden:enemy.value!=='custom'},field('姓名',name),field('体态',body),field('阶位',grade),field('职业',job));
-  enemy.onchange=()=>custom.hidden=enemy.value!=='custom';
-  return section('阵前斗将',el('div',{class:'combat-form'},field('己方出阵',player),field('切磋对手',enemy)),custom,note('切磋只记录呈报与编年史。'),
-    combatButton('发起切磋',()=>enterEncounter(save,ctx,'duel',{playerHero:player.value,enemyHero:enemy.value==='custom'?
-      {name:name.value.trim() || '边境旗手',bodyType:body.value,grade:grade.value,class:job.value}:enemy.value,practice:true,scene:'校场切磋'}),true));
-}
 function duelSide(p) {
   return el('div',{class:'combat-side duelist'},renderHeroPortrait(p),el('h4',{},p.name),note(p.bodyType+' · '+p.class+' · '+p.grade),
     meter('体力',p.hp,p.maxHp,'hp'),meter('精神防线',p.morale,p.maxMorale,'morale'),meter('AE 能量',p.ae,100,'energy'));
 }
 export function duelPage(save,ctx) {
   const s=ctx.state.duel;
-  if(!s) return duelSetup(save,ctx);
+  if(!s) return standbyView(save,'duel');
   if(s.outcome) return section('斗将呈报',report(ctx,'duel',s),s.log?logs(s):null);
   const act=fn=>action(ctx,'duel',fn);
   return section('阵前斗将',row(el('b',{},s.scene+'　R'+s.round+' / 6'),s.stakes?note('赌注 · '+s.stakes):null,btn('自动速算',()=>act(autoResolveDuel))),

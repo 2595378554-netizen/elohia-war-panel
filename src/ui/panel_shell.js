@@ -1,5 +1,5 @@
 import theme from './theme.css';
-import { el,btn,field,box,row,rowB,note,section,select,icon,pills,getTheme,setTheme,applyHostTheme } from './dom.js';
+import { el,btn,field,box,row,rowB,note,section,select,icon,pills,getTheme,setTheme,applyHostTheme,getUnlocks } from './dom.js';
 import { createWizard,flagSvg } from './wizard.js';
 import { cabinetPage,landPage,armiesPage,heroesPage } from './management.js';
 import { advanceSeason } from '../core/economy_engine.js';
@@ -30,7 +30,7 @@ function fmtGold(n) {
   return a>=100000?sg+(a/10000).toFixed(1).replace(/\.0$/,'')+'万':sg+a.toLocaleString();
 }
 function homePage(s,ctx,seasonFn) {
-  const p=s.player,f=p.financeCache,seasonLabel='春夏秋冬'[s.time.season-1];
+  const p=s.player,f=p.financeCache,seasonLabel='春夏秋冬'[s.time.season-1],u=getUnlocks(s);
   const county=COUNTIES_BY_ID.get(p.location.countyId),prov=PROVINCES_BY_ID.get(p.location.provinceId);
   const fac=FACTIONS_BY_ID.get(prov?.factionId)?.name || '无主之地';
   const origin=ORIGINS[p.originId]?.name || '自定义';
@@ -58,10 +58,13 @@ function homePage(s,ctx,seasonFn) {
   const kpis=el('div',{class:'kpi-grid'},
     btn([el('small',{},'国库辉银'),el('b',{},fmtGold(p.treasury)),el('span',{},'月净 '+(f.netMonthly>=0?'+':'')+fmtGold(f.netMonthly))],
       ()=>ctx.openTab('settings'),{class:'kpi-card '+(f.netMonthly>=0?'pos':'neg')}),
-    btn([el('small',{},'直辖领地'),el('b',{},f.directDomainCount+' / '+f.directDomainCap),
-      el('span',{},f.overDomainPenaltyPct?'超限 −'+f.overDomainPenaltyPct+'%':'共 '+Object.keys(s.territories).length+' 郡')],
-      ()=>ctx.openTab('land'),{class:'kpi-card'+(f.overDomainPenaltyPct?' warn':'')}),
-    btn([el('small',{},'帝国兵力'),el('b',{},totalTroops.toLocaleString()),el('span',{},armies.length+' 支现役军团')],
+    u.hasAnyLand?
+      btn([el('small',{},'直辖领地'),el('b',{},f.directDomainCount+' / '+f.directDomainCap),
+        el('span',{},f.overDomainPenaltyPct?'超限 −'+f.overDomainPenaltyPct+'%':(u.hasDirectCounty?'共 '+Object.keys(s.territories).length+' 郡':'村镇飞地 · 待谋整郡'))],
+        ()=>ctx.openTab('land'),{class:'kpi-card'+(f.overDomainPenaltyPct?' warn':'')}):
+      btn([el('small',{},'领主阶位'),el('b',{},displayTitle(p)),el('span',{},'游历起家 · 尚无领地')],
+        ()=>ctx.openTab('map',p.location.countyId),{class:'kpi-card'}),
+    btn([el('small',{},'麾下兵力'),el('b',{},totalTroops.toLocaleString()),el('span',{},totalTroops?armies.length+' 支现役军团':'孤身游历')],
       ()=>ctx.openTab('armies'),{class:'kpi-card'}),
     btn([el('small',{},'麾下群芳'),el('b',{},activeHeroes+' / '+owned.length),el('span',{},woundedHeroes?woundedHeroes+' 人休养中':'二十正史图鉴')],
       ()=>ctx.openTab('heroes'),{class:'kpi-card'}));
@@ -70,12 +73,13 @@ function homePage(s,ctx,seasonFn) {
   if (ctx.state.battle && !ctx.state.battle.settled) todos.push(['⚔️ 崩心沙盘有未结算会战','返回战局','battle',true]);
   if (ctx.state.duel && !ctx.state.duel.settled) todos.push(['🗡️ 阵前斗将尚未结算','继续斗将','duel',true]);
   if (f.overDomainPenaltyPct) todos.push(['⚠ 直辖领地超限，税收罚 −'+f.overDomainPenaltyPct+'%','前往分封','land',true]);
+  if (!u.hasDirectCounty) todos.push(['🎯 阶段目标：谋取首座整郡直辖领地，解锁内阁、建设、科研与国交','查看舆图','map',false]);
   if (s.captives.vipHeroes.length) todos.push(['👑 当前有 '+s.captives.vipHeroes.length+' 位贵宾在押待处置','劝降 / 索赎','captives',false]);
   const pactReady=owned.filter(h=>getHolyPactStatus(s,h.id).eligible).length;
   if (pactReady) todos.push(['✨ '+pactReady+' 位麾下英雄满足圣契破阶条件','前往破阶','holyPact',false]);
   const emptySeats=Object.keys(ROLES).filter(r=>!s.cabinet[r]?.heroId).length;
   const appointedIds=new Set(Object.values(s.cabinet).map(c=>c.heroId).filter(Boolean));
-  if (emptySeats && owned.some(h=>h.status==='active' && !appointedIds.has(h.id))) {
+  if (u.cabinet && emptySeats && owned.some(h=>h.status==='active' && !appointedIds.has(h.id))) {
     todos.push(['🏛️ 内阁尚有 '+emptySeats+' 席空缺，有闲置英雄可任命','任命大臣','cabinet',false]);
   }
   if (s.livingWorld.pinnedForMain.length) {
@@ -85,19 +89,20 @@ function homePage(s,ctx,seasonFn) {
     btn([el('span',{},txt),el('small',{},actLabel+' ›')],()=>ctx.openTab(target),{class:'todo-item'+(urgent?' urgent':'')}))):null;
 
   const tiles=[
-    ['内阁','cabinet','crown','#faf0d8','#9b6c1e'],
-    ['领地','land','castle','#e8f6ef','#1f7a54'],
-    ['军团','armies','sword','#fdeeed','#9c2a2f'],
-    ['科技','tech','flask','#eaf2fc','#2d62a3'],
-    ['伤俘','captives','med','#fdf0f6','#a33468'],
-    ['武器库','armory','shield','#f3ecfc','#6c3fb0'],
-    ['外交','diplomacy','scale','#ebf6f5','#1d7671'],
-    ['活世界','livingWorld','quill','#fff4e4','#b05b16']
+    ['内阁','cabinet','crown','#faf0d8','#9b6c1e',!u.cabinet],
+    ['领地','land','castle','#e8f6ef','#1f7a54',!u.land],
+    ['军团','armies','sword','#fdeeed','#9c2a2f',false],
+    ['科技','tech','flask','#eaf2fc','#2d62a3',!u.tech],
+    ['伤俘','captives','med','#fdf0f6','#a33468',!u.captives],
+    ['武器库','armory','shield','#f3ecfc','#6c3fb0',false],
+    ['外交','diplomacy','scale','#ebf6f5','#1d7671',!u.diplomacyAct],
+    ['活世界','livingWorld','quill','#fff4e4','#b05b16',false]
   ];
-  const appGrid=el('div',{class:'app-grid'},tiles.map(([label,target,ic,bg,fg])=>{
+  const appGrid=el('div',{class:'app-grid'},tiles.map(([label,target,ic,bg,fg,locked])=>{
     const wrap=el('span',{class:'app-ico'},icon(ic));
     wrap.style.setProperty('--tile-bg',bg);wrap.style.setProperty('--tile-fg',fg);
-    return btn([wrap,el('span',{},label)],()=>ctx.openTab(target),{class:'app-tile'});
+    return btn([locked?el('span',{class:'app-lock'},'🔒'):null,wrap,el('span',{},label)],
+      ()=>ctx.openTab(target),{class:'app-tile'+(locked?' locked':'')});
   }));
 
   const recent=s.chronicle.slice(-3).reverse();
@@ -251,6 +256,7 @@ export function mountPanel(doc,adapter,hooks,sendOpening,sendReport) {
       return;
     }
 
+    const u=getUnlocks(s);
     const ledger='直辖税 '+f.directTaxMonthly+' / 纳贡 '+f.vassalTributeMonthly+' / 贸易 '+f.tradeMonthly+
       ' / 军费 '+f.armyUpkeepMonthly+' / 建筑 '+f.buildingUpkeepMonthly+' / 上缴 '+f.overlordTributeMonthly;
     const setBtn=btn(icon('gear'),()=>openTab(tab==='settings'?'home':'settings'),{class:'icon-btn','aria-pressed':tab==='settings',title:'设置与存档','aria-label':'设置与存档'});
@@ -265,14 +271,21 @@ export function mountPanel(doc,adapter,hooks,sendOpening,sendReport) {
       el('div',{class:'econ-strip'},
         el('span',{class:'econ-chip',title:ledger},'辉银 ',el('b',{},fmtGold(s.player.treasury))),
         el('span',{class:'econ-chip '+(f.netMonthly>=0?'pos':'neg')},'月净 ',el('b',{},(f.netMonthly>=0?'+':'')+fmtGold(f.netMonthly))),
-        el('span',{class:'econ-chip'+(f.overDomainPenaltyPct?' over':'')},'直辖 ',el('b',{},f.directDomainCount+'/'+f.directDomainCap)),
+        u.hasAnyLand?el('span',{class:'econ-chip'+(f.overDomainPenaltyPct?' over':'')},'直辖 ',el('b',{},f.directDomainCount+'/'+f.directDomainCap)):
+          el('span',{class:'econ-chip'},'声望 ',el('b',{},String(s.player.reputation))),
         btn('⏭️ 推进一季',season,{class:'primary season-btn'})));
 
     const activeGroup=GROUP_BY_TAB[tab];
     const groupObj=DOCK_GROUPS.find(g=>g.id===activeGroup);
+    const lockMap={cabinet:!u.cabinet,land:!u.land,tech:!u.tech,captives:!u.captives,holyPact:!u.holyPact,diplomacy:!u.diplomacyAct};
     let subnav=null;
     if (groupObj && groupObj.tabs.length>1) {
-      subnav=el('div',{class:'subnav-bar'},pills(groupObj.tabs,tab,id=>openTab(id)));
+      const visibleTabs=groupObj.tabs.filter(([id])=>{
+        if (id==='battle') return !!state.battle || tab==='battle';
+        if (id==='duel') return !!state.duel || tab==='duel';
+        return true;
+      }).map(([id,label])=>[id,lockMap[id]?'🔒 '+label:(id==='battle'?'⚔️ 会战':id==='duel'?'🗡️ 斗将':label)]);
+      subnav=el('div',{class:'subnav-bar'},pills(visibleTabs,tab,id=>openTab(id)));
     } else if (tab==='settings') {
       subnav=el('div',{class:'subnav-bar'},rowB(el('strong',{},'⚙️ 系统设置与存档'),btn('返回总览',()=>openTab('home'),{class:'sm'})));
     }
@@ -295,8 +308,9 @@ export function mountPanel(doc,adapter,hooks,sendOpening,sendReport) {
     const wldDot=s.livingWorld.pinnedForMain.length;
     const dock=el('nav',{class:'dock','aria-label':'底部主导航'},DOCK_GROUPS.map(g=>{
       const badgeCount=g.id==='mil'?milDot:g.id==='wld'?wldDot:0;
+      const nextTab=(lastGroupTab[g.id]==='battle' && !state.battle) || (lastGroupTab[g.id]==='duel' && !state.duel)?'armies':lastGroupTab[g.id];
       return btn([icon(g.ic),el('span',{},g.label),badgeCount?el('span',{class:'dock-dot'},String(badgeCount)):null],
-        ()=>openTab(activeGroup===g.id?g.tabs[0][0]:lastGroupTab[g.id]),{'aria-pressed':activeGroup===g.id});
+        ()=>openTab(activeGroup===g.id?g.tabs[0][0]:nextTab),{'aria-pressed':activeGroup===g.id});
     }));
 
     panel.replaceChildren(top,subnav,view,dock);

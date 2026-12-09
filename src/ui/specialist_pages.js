@@ -4,7 +4,7 @@ import { executeHolyPact,getHolyPactStatus } from '../core/holy_pact_engine.js';
 import { EQUIPMENT_SLOTS,equipItem,unequipItem,getHeroEffectiveStats,itemBonuses } from '../core/armory_engine.js';
 import { COUNTIES_BY_ID,FACTIONS_BY_ID } from '../core/static_data.js';
 import { direct,playerArmies } from '../core/model.js';
-import { badge,box,btn,check,el,field,input,meterBar,note,row,rowB,section,select,statsPills } from './dom.js';
+import { badge,box,btn,check,el,field,getUnlocks,input,lockCard,meterBar,note,row,rowB,section,select,statsPills } from './dom.js';
 import { renderHeroPortrait } from './portraits.js';
 
 const owned=s=>Object.values(s.heroes).filter(h=>h.factionId==='player');
@@ -36,6 +36,12 @@ function prisonerCard(s,ctx,group,kind,army) {
     },disabled)));
 }
 export function captivesPage(s,ctx) {
+  const u=getUnlocks(s);
+  if (!u.captives) {
+    return section('伤俘与疗养',lockCard('精元疗养院与俘虏营 · 未解锁',
+      '当前尚无直辖领地修建疗养院与劳役营，军中也无在押战俘或伤员。',
+      '拥有至少 1 座整郡直辖领地，或在战后俘获敌军'));
+  }
   const c=s.captives, q=C.recoveryQuota(s);
   const pool=select([['ally_broken','己方崩溃伤员 · '+c.woundedAlliesBroken+' 人'],['enemy_broken','敌方崩溃战俘 · '+c.enemyBroken+' 人']],c.woundedAlliesBroken?'ally_broken':'enemy_broken');
   let boosted=false;
@@ -60,7 +66,7 @@ export function captivesPage(s,ctx) {
       })));
   });
   return el('div',{},
-    section('精元疗养院',box(
+    u.hasDirectCounty?section('精元疗养院',box(
       rowB(note('本季已康复 '+q.used+' / '+q.capacity+' 人'),badge(s.time.seasonSeedBoostUsed?'已精元加速':'可亲身滋养',s.time.seasonSeedBoostUsed?'ok':'')),
       meterBar(q.used,Math.max(1,q.capacity),'green'),
       row(field('疗养来源',pool),boost,action('执行疗养',async()=>{
@@ -68,18 +74,24 @@ export function captivesPage(s,ctx) {
         if (r) ctx.notify('本次康复 '+r.count+' 人。');
       },false,true)),
       ...c.woundedAllies.map(g=>note(g.unitName+' · '+g.count+' 名完好伤员，'+g.seasonsLeft+' 季后归队')),
-      ...owned(s).filter(h=>h.status==='wounded').map(h=>note(h.name+' · 重伤休养余 '+h.recoverSeasonsLeft+' 季')))),
-    section('劳役营',box(
+      ...owned(s).filter(h=>h.status==='wounded').map(h=>note(h.name+' · 重伤休养余 '+h.recoverSeasonsLeft+' 季')))):
+      section('精元疗养院与劳役营',lockCard('领地疗养与劳役设施 · 未解锁','无直辖领地暂无法启用疗养院与劳役营；下方可继续处理战地俘虏与贵宾。','拥有至少 1 座整郡直辖领地')),
+    u.hasDirectCounty?section('劳役营',box(
       rowB(note('在营 '+c.laborAssigned+' 人'),badge('建筑折扣 '+C.laborDiscountPct(s)+'%','ok')),
       row(field('调配人数',labor),...[[1,'编入'],[-1,'释放']].map(([sign,label])=>action(label,()=>ctx.act(d=>{
         const count=Number(labor.value);if (!Number.isSafeInteger(count) || count<=0) throw Error('请输入正整数人数');
         return C.assignLaborCamp(d,count*sign);
-      })))))),
+      })))))):null,
     section('在押贵宾',...(vip.length?[el('div',{class:'grid'},vip)]:[note('当前没有在押贵宾。')])),
     section('战俘处置',field('收编目标军团',army),el('div',{class:'grid'},prisonerCard(s,ctx,null,'enemy_broken',army),
       ...c.enemyIntact.map(g=>prisonerCard(s,ctx,g,'enemy_intact',army)))));
 }
 export function holyPactPage(s,ctx) {
+  if (!getUnlocks(s).holyPact) {
+    return section('圣契破阶台',lockCard('圣契破阶台 · 待开启',
+      '孤身游历期间尚无可缔结圣契的麾下英雄。招揽首位麾下英雄后，可在此查阅破阶冷却与《命定之种》晋升仪式。',
+      '招揽至少 1 位麾下英雄'));
+  }
   const cards=owned(s).map(h=>{
     const status=getHolyPactStatus(s,h.id),p=h.holyPact;
     const desc=status.reason || (status.rule.guaranteed?'确定晋升':'裸骰 d20 ≥ '+status.rule.dc);
@@ -153,6 +165,13 @@ export function diplomacyPage(s,ctx) {
     note('情报误差 ±'+r.intelErrorPct+'% · '+(truce?'停战余 '+truce+' 季':'当前无停战期限')),
     r.treaties.length?el('div',{class:'bonus-tags'},r.treaties.map(t=>badge(D.treatyNames[t.type]+' · 余'+Math.max(0,t.expiresAtSeason-s.time.totalSeasons)+'季','ok'))):null);
   if (ctx.state.target===id) {overview.dataset.focus='1';overview.tabIndex=-1;overview.classList.add('selected');}
+  if (!getUnlocks(s).diplomacyAct) {
+    return el('div',{},
+      section('八国态势情报（只读）',field('查阅势力',picker),overview),
+      section('国交签约与常设商路',lockCard('国交与跨国商路 · 未解锁',
+        '当前尚非整郡领主，无法以一方诸侯身份与八大王国签署国交条约、宣战议和或开辟常设跨国商路。',
+        '拥有至少 1 座整郡直辖领地')));
+  }
   return el('div',{},section('外交总署',field('目标势力',picker),overview,
     box(row(field('条约类型',type),field('季数',period)),
       row(action('签署条约',()=>ctx.act(d=>D.signTreaty(d,id,type.value,Number(period.value))),r.stance==='war',true),
