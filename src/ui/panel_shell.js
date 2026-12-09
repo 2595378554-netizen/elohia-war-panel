@@ -109,7 +109,7 @@ export function mountPanel(doc,adapter,hooks,sendOpening,sendReport) {
   }
   function render() {
     const s=current || adapter.getSave(), f=s.player.financeCache, seasonLabel='春夏秋冬'[s.time.season-1];
-    if (wasInitialized!==s.meta.initialized) {opened=true;wizard=null;wasInitialized=s.meta.initialized;}
+    if (wasInitialized!==s.meta.initialized) {wizard=null;wasInitialized=s.meta.initialized;}
     ball.replaceChildren('⚔️ 艾洛希亚',el('small',{},seasonLabel+'季'));ball.hidden=opened;panel.hidden=!opened;
     if (!opened) return;
     panel.classList.toggle('map-active',tab==='map' && s.meta.initialized);
@@ -157,7 +157,7 @@ export function mountPanel(doc,adapter,hooks,sendOpening,sendReport) {
   });
   ball.addEventListener('lostpointercapture',()=>drag=null);
   panel.addEventListener('keydown',e=>{if(e.key==='Escape'){close();e.stopPropagation();}});
-  return {openPanel,openTab,advanceSeason:season,notify,
+  return {openPanel,openTab,advanceSeason:season,notify,backupControls,
     clearEncounters:()=>{delete state.battle;delete state.duel;},
     update:s=>{scroll=view.scrollTop;current=s;render();},resetView:()=>{
       wasInitialized=null;wizard=null;tab='cabinet';toast.hidden=true;view.scrollTop=0;

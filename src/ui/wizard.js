@@ -16,7 +16,7 @@ function flagIcon(path,color) {
 export function createWizard(finish) {
   const o={name:'领主',gender:'male',honorific:'',heroClass:'散兵',seedTier:'微光',isFatedSeed:true,difficulty:'realistic',
     factionColor:'#c39b58',bannerIcon:'crown',originId:'commoner',countyId:'was_oldroad_1',starterId:'',asVassal:true,localLord:false};
-  let step=0,send=false,style='',busy=false;
+  let step=0,send=true,style='',busy=false;
   const pages=['领主设定','出身与落点','初始随从','确认启程'];
   const root=el('div',{class:'content'}), footer=el('div',{class:'footer'}), error=el('p',{class:'alert',role:'alert'});
   const grid=(...nodes)=>el('div',{class:'grid'},...nodes);

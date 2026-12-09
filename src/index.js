@@ -25,11 +25,12 @@ function boot() {
   if (!host.getVariables || !host.eventOn) {console.warn('[艾洛希亚] 请在酒馆助手或 preview.html 中加载面板');return;}
   const hooks=surface.__ELOHIA_HOOKS__ ??= {};
   for (const key of ['openMap','openTech','openBattle','openDuel','openLivingWorld']) hooks[key] ??= null;
-  let shell;
+  let shell, cards;
   const adapter=createAdapter(host,(s,change)=>{
     if (change?.changedChat) shell?.resetView();
     else if(change?.rewound) shell?.clearEncounters();
     shell?.update(s);
+    cards?.syncWizards(s,!!change?.changedChat);
   },error=>{console.error('[艾洛希亚]',error);shell?.notify(error.message);});
   async function sendReport(report) {
     if(!host.triggerSlash) throw Error('宿主未提供发送接口，请复制呈报');
@@ -38,13 +39,26 @@ function boot() {
     await host.triggerSlash('/send '+plain);
     await host.triggerSlash('/trigger');
   }
-  shell=mountPanel(doc,adapter,hooks,()=>host.triggerSlash('/send 请根据当前领主政情快照、开局出身、落点与随从，开始我的艾洛希亚故事。'),sendReport);
+  async function sendOpening() {
+    if(!host.triggerSlash) throw Error('宿主未提供发送接口，请手动发送开局消息');
+    await host.triggerSlash('/send 请根据当前领主政情快照、开局出身、落点与随从，开始我的艾洛希亚故事。');
+    await host.triggerSlash('/trigger');
+  }
+  shell=mountPanel(doc,adapter,hooks,sendOpening,sendReport);
   // Only the standalone mock supplies this registration callback. Keep its fixtures out of real saves.
   if (here===surface && helper.emitMockEvent && typeof helper.registerPreviewScenario==='function') {
     helper.registerPreviewScenario(scenario=>adapter.commitPanelAction(save=>scenario(save,{applyStateUpdates,ingestBattleCasualties,openTradeRoute,orderArmyMarch,resolveProvinceVisual})));
   }
   adapter.ready.catch(error=>shell.notify(error.message));
-  watchCards(doc,shell.openTab,hooks);
+  cards=watchCards(doc,shell.openTab,hooks,{
+    getSave:adapter.getSave,
+    openPanel:shell.openPanel,
+    backupControls:shell.backupControls,
+    initialize:async(options,send)=>{
+      await adapter.initialize(options);
+      if (send) try {await sendOpening(options);} catch(error){shell.notify('开局已保存，发送指令失败 · '+error.message);}
+    }
+  });
   const api=Object.freeze({version:'2.0.0',getSave:adapter.getSave,openPanel:shell.openPanel,openTab:shell.openTab,advanceSeason:shell.advanceSeason});
   Object.defineProperty(surface,'__ELOHIA_APP__',{value:api,configurable:true});
   if (surface!==here) {here.__ELOHIA_APP__=api;here.__ELOHIA_HOOKS__=hooks;}
