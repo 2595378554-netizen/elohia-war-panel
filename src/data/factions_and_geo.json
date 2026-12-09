@@ -1,0 +1,717 @@
+{
+  "schemaVersion": "2.0.0",
+  "note": "艾洛希亚大陆静态地理与势力主数据合同（第0步冻结定稿）。宏观区块共40块（修正旧大纲手算38之误，100%保留全部行省/军管区/圈层/教区/城邦区/炉层/部落区/云峰区/无主碎片），细分208个定稿郡/管区与正史锚点。",
+  "mapCanvas": { "width": 1200, "height": 900, "kmWidth": 6000, "kmHeight": 4500 },
+  "factions": [
+    {
+      "id": "sunstone",
+      "name": "日石王国",
+      "aliases": ["黄金王国", "中原正统"],
+      "rulerHeroId": "victoria",
+      "rulerTitle": "英雄王",
+      "capitalProvinceId": "sun_sunbeam",
+      "capitalHolding": "君士坦提娅",
+      "color": "#d4a024",
+      "accentColor": "#fff1c2",
+      "biomeSkin": "golden_plains",
+      "countyTerm": "伯爵领",
+      "aeTech": 4.4,
+      "population": 60000000,
+      "race": "人类",
+      "religion": "荣光教廷",
+      "seedPolicy": "封建市场授权抽税",
+      "summary": "黄金平原正统大邦，垄断辉银铸币权与大陆35%粮产，崇尚重骑决战与光明骑士荣耀。"
+    },
+    {
+      "id": "obsidian",
+      "name": "黑曜霸权",
+      "aliases": ["永冬之冠", "铁序帝国"],
+      "rulerHeroId": "sevira",
+      "rulerTitle": "大独裁官",
+      "capitalProvinceId": "obs_core",
+      "capitalHolding": "绝境城",
+      "color": "#4b5563",
+      "accentColor": "#dc2626",
+      "biomeSkin": "frozen_volcano",
+      "countyTerm": "军管战区",
+      "aeTech": 4.3,
+      "population": 30000000,
+      "race": "人类",
+      "religion": "无（国家意志至上）",
+      "seedPolicy": "国家垄断统一定价禁私交",
+      "summary": "极北死火山与冻原上的冷酷军管帝国，依仗黑曜石、地热暖渠与大陆纪律最严的常备重步军团推行铁序消耗战。"
+    },
+    {
+      "id": "everlove",
+      "name": "不凋之爱领",
+      "aliases": ["南方乐园", "繁花之国"],
+      "rulerHeroId": "emerienne",
+      "rulerTitle": "爱王",
+      "capitalProvinceId": "lov_heart",
+      "capitalHolding": "花之乡",
+      "color": "#db2777",
+      "accentColor": "#fbcfe8",
+      "biomeSkin": "bloom_forest",
+      "countyTerm": "花苑林谷",
+      "aeTech": 4.3,
+      "aeSpecialty": { "domain": "mental", "level": 4.8 },
+      "population": 35000000,
+      "race": "精灵主导（含大量移居者）",
+      "religion": "欲望福音教派",
+      "seedPolicy": "神圣崇拜与神殿仪式共享",
+      "summary": "南方三千里永恒密林的温柔蜜狱，以世界树花粉与AE精神共振令来者沉醉忘归，防守动员可破两百万。"
+    },
+    {
+      "id": "sanctum",
+      "name": "永辉圣座",
+      "aliases": ["白色高原", "神之国"],
+      "rulerHeroId": "clara",
+      "rulerTitle": "圣女",
+      "capitalProvinceId": "san_holy",
+      "capitalHolding": "永辉圣城",
+      "color": "#e5e7eb",
+      "accentColor": "#f59e0b",
+      "biomeSkin": "white_plateau",
+      "countyTerm": "主教辖区",
+      "aeTech": 4.1,
+      "population": 40000000,
+      "race": "人类",
+      "religion": "永辉正教",
+      "seedPolicy": "神殿独占私售渎神重罪",
+      "summary": "西南纯白圣辉高原上的狂信神权教国，凭什一税网、圣泉圣水与炽阳教团审判骑队对抗异端与爱领。"
+    },
+    {
+      "id": "westmarch",
+      "name": "西境联盟",
+      "aliases": ["万商之邦"],
+      "rulerHeroId": "lisette",
+      "rulerTitle": "联席会议",
+      "capitalProvinceId": "wes_harbor",
+      "capitalHolding": "天鹅港",
+      "color": "#2563eb",
+      "accentColor": "#93c5fd",
+      "biomeSkin": "jagged_coast",
+      "countyTerm": "自治城邦区",
+      "aeTech": 4.6,
+      "population": 30000000,
+      "race": "人类主导多种族",
+      "religion": "信仰自由",
+      "seedPolicy": "完全自由市场（男性地位最高）",
+      "summary": "断脊海岸十二座自由城邦结成的商业与学院同盟，掌控西海航路、大陆最强舰队与碧潮学院群。"
+    },
+    {
+      "id": "deepforge",
+      "name": "深炉王国",
+      "aliases": ["矮人王国", "锻炉之心"],
+      "rulerHeroId": "hildegard",
+      "rulerTitle": "锻炉轮值议长",
+      "capitalProvinceId": "dep_shallow",
+      "capitalHolding": "深炉主城",
+      "color": "#b45309",
+      "accentColor": "#fdba74",
+      "biomeSkin": "underground_strata",
+      "countyTerm": "公会矿区",
+      "aeTech": 5.2,
+      "population": 15000000,
+      "race": "矮人",
+      "religion": "造物意志（工匠哲学）",
+      "seedPolicy": "工会契约按贡献定级",
+      "summary": "巨脉山系地下五百米的立体锻造帝国，AE科技5.2傲视全陆，独占大师级装备与秘银工艺。"
+    },
+    {
+      "id": "shatterfang",
+      "name": "碎牙诸部",
+      "aliases": ["东方蛮荒", "兽族联盟"],
+      "rulerHeroId": "maruka",
+      "rulerTitle": "兽王",
+      "capitalProvinceId": "sha_swamp",
+      "capitalHolding": "月亮湾",
+      "color": "#15803d",
+      "accentColor": "#86efac",
+      "biomeSkin": "sigh_swamp",
+      "countyTerm": "氏族猎场",
+      "aeTech": 3.2,
+      "population": 20000000,
+      "race": "兽人+魔物+海盗",
+      "religion": "图腾巫术",
+      "seedPolicy": "丛林法则强者支配",
+      "summary": "东方叹息沼泽与破碎群岛的狂野掠夺者联盟，擅长驯化魔物、剧毒突袭与黑市走私。"
+    },
+    {
+      "id": "skyfree",
+      "name": "苍穹自由邦",
+      "aliases": ["云上之国"],
+      "rulerHeroId": "seraphina",
+      "rulerTitle": "六翼圣主",
+      "capitalProvinceId": "sky_windwhisper",
+      "capitalHolding": "风语台",
+      "color": "#0891b2",
+      "accentColor": "#cffafe",
+      "biomeSkin": "cloud_peaks",
+      "countyTerm": "空巢峰领",
+      "aeTech": 4.0,
+      "aeSpecialty": { "domain": "aviation", "level": 4.5 },
+      "population": 8000000,
+      "race": "翼民",
+      "religion": "风之意志",
+      "seedPolicy": "家族传承无贸易",
+      "summary": "中部云脊万仞绝壁上的七座悬空城邦，手握绝对制空权、高空矿晶与俯瞰全陆的情报网。"
+    },
+    {
+      "id": "wasteland",
+      "name": "无主之地",
+      "aliases": ["裂隙地带", "亡者走廊"],
+      "rulerHeroId": null,
+      "rulerTitle": "无主割据",
+      "capitalProvinceId": "was_oldroad",
+      "capitalHolding": "旧道十字镇",
+      "color": "#78716c",
+      "accentColor": "#d6d3d1",
+      "biomeSkin": "ruined_frontier",
+      "countyTerm": "据点带",
+      "aeTech": 3.5,
+      "population": 9000000,
+      "race": "混杂流民与独立骑士团",
+      "religion": "杂糅",
+      "seedPolicy": "弱肉强食与雇佣契约",
+      "summary": "旧帝国崩塌留下的缓冲带与废墟廊道，盘踞着银泪骑士团、深渊猎手团、旧道匪帮与无数野心勃勃的小领主。"
+    }
+  ],
+  "wonders": [
+    { "id": "wonder_imperial_furnace", "name": "帝国皇宫地脉炉心", "provinceId": "sun_sunbeam", "countyId": "sun_sunbeam_1", "ownerFactionId": "sunstone", "minAe": 4.6, "maxAe": 5.0, "specialty": "general", "dcBonus": 2, "needsRepair": false, "note": "旧帝国中枢残骸修复三成，任意方向研发DC-2。" },
+    { "id": "wonder_abyss_foundry", "name": "绝境城深层军工坊", "provinceId": "obs_core", "countyId": "obs_core_1", "ownerFactionId": "obsidian", "minAe": 4.6, "maxAe": 4.8, "specialty": "military_gear", "dcBonus": 3, "needsRepair": false, "note": "死火山地热驱动，武器甲胄方向研发DC-3。" },
+    { "id": "wonder_worldtree_field", "name": "世界树根系共振场", "provinceId": "lov_heart", "countyId": "lov_heart_1", "ownerFactionId": "everlove", "minAe": 4.6, "maxAe": 4.8, "specialty": "mental_bio", "dcBonus": 4, "nonElfDcBonus": 2, "needsRepair": false, "note": "三千年巨树根系天然共振，精灵精神生物方向DC-4（非精灵DC-2）。" },
+    { "id": "wonder_sanctum_nexus", "name": "圣辉高原地脉枢纽", "provinceId": "san_holy", "countyId": "san_holy_1", "ownerFactionId": "sanctum", "minAe": 4.6, "maxAe": 4.8, "specialty": "defense_relic", "dcBonus": 3, "needsRepair": false, "note": "教廷严禁外人踏足，防御建筑与圣器方向研发DC-3。" },
+    { "id": "wonder_azuretide_tower", "name": "碧潮学院AE共振塔", "provinceId": "wes_harbor", "countyId": "wes_harbor_1", "ownerFactionId": "westmarch", "minAe": 4.6, "maxAe": 5.0, "specialty": "ae_theory", "dcBonus": 3, "needsRepair": false, "note": "帝国遗留观测塔，AE与精元理论方向研发DC-3。" },
+    { "id": "wonder_core_forge", "name": "核心层锻炉", "provinceId": "dep_core", "countyId": "dep_core_1", "ownerFactionId": "deepforge", "minAe": 4.6, "maxAe": 5.5, "specialty": "metallurgy", "dcBonus": 4, "needsRepair": false, "note": "地下五百米唯一支持5.0+研发的圣地，冶金锻造方向DC-4。" },
+    { "id": "wonder_sunken_altar", "name": "沉渊祭坛", "provinceId": "sha_swamp", "countyId": "sha_swamp_2", "ownerFactionId": "shatterfang", "minAe": 4.6, "maxAe": 4.8, "specialty": "beast_taming", "dcBonus": 3, "needsRepair": false, "note": "叹息沼泽深处远古祭坛，魔物兽化驯化方向DC-3。" },
+    { "id": "wonder_sky_observatory", "name": "风语台天穹观测阵", "provinceId": "sky_windwhisper", "countyId": "sky_windwhisper_1", "ownerFactionId": "skyfree", "minAe": 4.6, "maxAe": 4.8, "specialty": "aviation_weather", "dcBonus": 3, "needsRepair": false, "note": "海拔六千米观测阵，飞行与气象工程研发DC-3。" },
+    { "id": "wonder_ash_ruins", "name": "灰烬平原中枢遗迹", "provinceId": "was_ashplain", "countyId": "was_ashplain_2", "ownerFactionId": "wasteland", "minAe": 4.6, "maxAe": 5.2, "specialty": "general", "dcBonus": 2, "needsRepair": true, "repairCost": 500000, "repairSeasons": 3, "note": "魔物盘踞的无主遗迹，清剿后需50万辉银与2-4季修复，任意方向DC-2。" }
+  ],
+  "hotspots": [
+    { "id": "hs_grindstone", "name": "磨血带", "provinces": ["sun_northshield", "obs_southblade", "was_huntervalley"], "desc": "碎骨关与铁幕要塞之间200公里焦土荒原，日石与黑曜十年斥候拉锯从未停歇。" },
+    { "id": "hs_thornline", "name": "棘冠防线", "provinces": ["lov_edge", "san_southash"], "desc": "荆棘巨藤与炽阳审判火把对峙的边境林线，异端猎杀与花粉诱降日夜上演。" },
+    { "id": "hs_graymarsh", "name": "东方灰沼", "provinces": ["obs_eastfrost", "sha_graymarsh"], "desc": "冻土与瘴气沼泽交界的灰雾荒滩，霜棘新兵营常年在此与兽人猎团血战练兵。" },
+    { "id": "hs_cliffcorridor", "name": "孤崖走廊", "provinces": ["wes_border", "san_westwind"], "desc": "高关税边贸通道与圣座审判队秘密渗透交织的灰色险地。" }
+  ],
+  "provinces": [
+    {
+      "id": "sun_sunbeam", "factionId": "sunstone", "name": "日芒行省", "biomeSkin": "golden_plains",
+      "center": [585, 455], "population": 18000000, "baseMonthlyTax": 1650000,
+      "neighbors": ["sun_northshield", "sun_eastdawn", "sun_southgrain", "sun_westpass", "sky_azurecliff", "was_oldroad"],
+      "lore": "旧帝国王畿所在，三条石板官道在此交汇，金麦连天、辉银如水，维多利亚王室直辖之心。",
+      "counties": [
+        { "id": "sun_sunbeam_1", "name": "君士坦提娅王畿郡", "tier": "metropolis", "canonicalHolding": "君士坦提娅", "specialty": "辉银铸币/三重城墙", "monthlyTax": 1000000, "lore": "三重帝国城墙环抱日石丘陵，荣光大教堂金顶与皇家竞技场欢呼彻夜不绝。", "holdings": ["君士坦提娅内城", "辉银铸币坊", "金冠庄园", "旧道南驿站"] },
+        { "id": "sun_sunbeam_2", "name": "日轮谷伯爵领", "tier": "city", "canonicalHolding": "曦光镇", "specialty": "王室马厩/麦酒", "monthlyTax": 180000, "lore": "王都东郊沃野，专供近卫骑兵粮草与贵族狩猎庄园。", "holdings": ["曦光镇", "麦浪堡", "白桦农庄"] },
+        { "id": "sun_sunbeam_3", "name": "金河渡伯爵领", "tier": "city", "canonicalHolding": "金河堡", "specialty": "内河漕运/水磨", "monthlyTax": 160000, "lore": "运粮平底驳船昼夜停泊，河岸水磨坊轰鸣连成十里。", "holdings": ["金河堡", "双桥码头", "芦苇村"] },
+        { "id": "sun_sunbeam_4", "name": "圣冠丘伯爵领", "tier": "town", "canonicalHolding": "冠冕修院", "specialty": "荣光朝圣/葡萄园", "monthlyTax": 110000, "lore": "荣光教廷枢机庄园所在，山坡满是酿造礼仪红酒的梯田。", "holdings": ["冠冕修院", "圣杯镇", "红藤村"] },
+        { "id": "sun_sunbeam_5", "name": "银铃原伯爵领", "tier": "town", "canonicalHolding": "银铃城", "specialty": "高端采集馆/织锦", "monthlyTax": 120000, "lore": "王都贵族休沐去处，林间温泉采集馆与丝绸工坊声名远播。", "holdings": ["银铃城", "蜜泉庄", "锦缎镇"] },
+        { "id": "sun_sunbeam_6", "name": "旧碑野伯爵领", "tier": "town", "canonicalHolding": "断柱镇", "specialty": "帝国采石场/粮仓", "monthlyTax": 80000, "lore": "矗立着独一女皇东巡纪功残碑，石匠世家世代开采白砂岩。", "holdings": ["断柱镇", "白岩采场", "北哨村"] }
+      ]
+    },
+    {
+      "id": "sun_northshield", "factionId": "sunstone", "name": "北盾行省", "biomeSkin": "golden_plains",
+      "center": [575, 325], "population": 8000000, "baseMonthlyTax": 420000,
+      "neighbors": ["sun_sunbeam", "sun_eastdawn", "sun_westpass", "obs_southblade", "was_evernight", "was_huntervalley"],
+      "lore": "日石抵御永冬铁蹄的钢铁北壁，堡垒密布、民风剽悍，村妇亦惯操长矛。",
+      "counties": [
+        { "id": "sun_northshield_1", "name": "碎骨关要塞郡", "tier": "city", "canonicalHolding": "碎骨关", "specialty": "四十米巨墙/边防重镇", "monthlyTax": 95000, "lore": "高四十米厚十二米的灰色巨壁，与黑曜铁幕要塞隔磨血带对望百年。", "holdings": ["碎骨关主堡", "北烽燧", "箭羽镇", "军需马场"] },
+        { "id": "sun_northshield_2", "name": "霜盾伯爵领", "tier": "town", "canonicalHolding": "铁橡堡", "specialty": "硬木盾材/重步训练", "monthlyTax": 75000, "lore": "盛产百年寒橡，几乎每户人家都有女儿在碎骨关服役。", "holdings": ["铁橡堡", "灰盾村", "锯木谷"] },
+        { "id": "sun_northshield_3", "name": "长矛岗伯爵领", "tier": "town", "canonicalHolding": "枪林镇", "specialty": "长枪操演/铁匠铺", "monthlyTax": 80000, "lore": "丘陵间筑满棱石哨塔，是王国北军常备步兵最大屯兵地。", "holdings": ["枪林镇", "赤铁堡", "风口庄"] },
+        { "id": "sun_northshield_4", "name": "寒溪伯爵领", "tier": "town", "canonicalHolding": "冷泉渡", "specialty": "战地疗养/冷泉矿", "monthlyTax": 85000, "lore": "前线撤下的崩溃伤员多在此休养，采集馆与战地医馆比邻而建。", "holdings": ["冷泉渡", "回春营", "白石村"] },
+        { "id": "sun_northshield_5", "name": "断刃荒原领", "tier": "town", "canonicalHolding": "残戟堡", "specialty": "斥候哨站/马匹转运", "monthlyTax": 85000, "lore": "紧贴磨血带南缘，草丛里至今能翻出半世纪前的锈蚀黑曜断刃。", "holdings": ["残戟堡", "北望哨", "枯草村"] }
+      ]
+    },
+    {
+      "id": "sun_eastdawn", "factionId": "sunstone", "name": "东晖行省", "biomeSkin": "golden_plains",
+      "center": [715, 435], "population": 10000000, "baseMonthlyTax": 540000,
+      "neighbors": ["sun_sunbeam", "sun_northshield", "sun_southgrain", "was_ashplain", "was_evernight", "was_oldroad"],
+      "lore": "黄金平原向灰烬废墟过渡的牧马沃土，东晖黄金重马是日石圣骑的脊梁。",
+      "counties": [
+        { "id": "sun_eastdawn_1", "name": "晨辉堡伯爵领", "tier": "city", "canonicalHolding": "晨辉堡", "specialty": "灰烬探索基地/马市", "monthlyTax": 160000, "lore": "东境军政重镇，酒馆里挤满自灰烬遗迹归来的拾荒女佣兵与古物贩子。", "holdings": ["晨辉堡", "朝阳马市", "遗迹行会", "东关村"] },
+        { "id": "sun_eastdawn_2", "name": "金鬃草原领", "tier": "town", "canonicalHolding": "骏蹄镇", "specialty": "东晖黄金重马", "monthlyTax": 120000, "lore": "一望无际的苜蓿牧场，出产全大陆最能负重甲冲锋的黄金重战马。", "holdings": ["骏蹄镇", "王家马苑", "长鞭村"] },
+        { "id": "sun_eastdawn_3", "name": "曦麦伯爵领", "tier": "town", "canonicalHolding": "早熟城", "specialty": "冬小麦/风车磨坊", "monthlyTax": 95000, "lore": "半身人农夫聚居成村，精元稀释灌溉使一年四熟从不误期。", "holdings": ["早熟城", "风轮庄", "矮篱村"] },
+        { "id": "sun_eastdawn_4", "name": "旧道东驿领", "tier": "town", "canonicalHolding": "红砖驿", "specialty": "官道商旅/护卫雇佣", "monthlyTax": 85000, "lore": "帝国旧道东段入口，商队入灰烬前最后一座有城墙遮风挡雨的镇子。", "holdings": ["红砖驿", "铃铛镇", "岔口堡"] },
+        { "id": "sun_eastdawn_5", "name": "赤丘矿伯爵领", "tier": "town", "canonicalHolding": "赤矿镇", "specialty": "铁矿/马蹄铁冶坊", "monthlyTax": 80000, "lore": "红土低丘富含浅层铁矿，终日飘散煤炭与铁水焦味。", "holdings": ["赤矿镇", "红炉村", "铁渣坡"] }
+      ]
+    },
+    {
+      "id": "sun_southgrain", "factionId": "sunstone", "name": "南穗行省", "biomeSkin": "golden_plains",
+      "center": [605, 575], "population": 15000000, "baseMonthlyTax": 720000,
+      "neighbors": ["sun_sunbeam", "sun_eastdawn", "sun_westpass", "lov_edge", "san_eastglow", "was_oldroad"],
+      "lore": "王国谷仓、风暖花甜；南风常裹着爱领花粉吹过界河，每年总有数百名少女与农妇不告而别向南走去。",
+      "counties": [
+        { "id": "sun_southgrain_1", "name": "金穗城伯爵领", "tier": "city", "canonicalHolding": "金穗城", "specialty": "王国第二粮仓/香路北站", "monthlyTax": 230000, "lore": "高耸的石砌圆顶粮仓排成城墙，南方香路北上的第一座繁华大城。", "holdings": ["金穗城", "丰年粮库", "香市集", "穗浪村"] },
+        { "id": "sun_southgrain_2", "name": "蜜风伯爵领", "tier": "town", "canonicalHolding": "暖风镇", "specialty": "甘蔗糖坊/花酿", "monthlyTax": 135000, "lore": "离花缘圈最近的人类农区，晚风里已能嗅到若有若无的甜腻花香。", "holdings": ["暖风镇", "甜溪庄", "迷蝶村"] },
+        { "id": "sun_southgrain_3", "name": "丰泽伯爵领", "tier": "town", "canonicalHolding": "双渠城", "specialty": "水稻/帝国古运河", "monthlyTax": 140000, "lore": "完整保留着旧帝国引水渠，稻浪与精元喷灌车构成丰饶画卷。", "holdings": ["双渠城", "水闸镇", "青秧村"] },
+        { "id": "sun_southgrain_4", "name": "南哨伯爵领", "tier": "town", "canonicalHolding": "界碑堡", "specialty": "边境缉私/防偷渡哨", "monthlyTax": 105000, "lore": "日石边军在此盘查走私精瓶与潜逃向爱领的私奔者，贿赂风气盛行。", "holdings": ["界碑堡", "花雾岗", "税卡镇"] },
+        { "id": "sun_southgrain_5", "name": "琥珀林伯爵领", "tier": "town", "canonicalHolding": "松脂镇", "specialty": "蜂蜡/丝绸染坊", "monthlyTax": 110000, "lore": "稀疏阔叶林与果园交错，盛产供皇宫烛火与封印用的金黄蜂蜡。", "holdings": ["松脂镇", "蜜蜂庄", "染布湾"] }
+      ]
+    },
+    {
+      "id": "sun_westpass", "factionId": "sunstone", "name": "西关行省", "biomeSkin": "golden_plains",
+      "center": [465, 455], "population": 9000000, "baseMonthlyTax": 640000,
+      "neighbors": ["sun_sunbeam", "sun_northshield", "sun_southgrain", "wes_border", "san_northshield", "sky_azurecliff", "was_oldroad"],
+      "lore": "紧邻断脊山东麓，承接七成日石与西境联盟的陆路商贸，钱庄、车行与商会势力盘根错节。",
+      "counties": [
+        { "id": "sun_westpass_1", "name": "铁砧渡伯爵领", "tier": "city", "canonicalHolding": "铁砧渡", "specialty": "日西贸易咽喉/商会自治", "monthlyTax": 260000, "lore": "桥头日过百辆大车，商会在此享有半自治特权，辉银与西境汇票满街流通。", "holdings": ["铁砧渡主城", "商会货栈", "渡口税关", "车马镇"] },
+        { "id": "sun_westpass_2", "name": "石门隘伯爵领", "tier": "town", "canonicalHolding": "石门堡", "specialty": "山隘关防/矿石转运", "monthlyTax": 105000, "lore": "断脊山天然裂谷山口，扼守通往西境孤崖与断桥的商道咽喉。", "holdings": ["石门堡", "崖下镇", "骡队驿"] },
+        { "id": "sun_westpass_3", "name": "金秤伯爵领", "tier": "town", "canonicalHolding": "银秤城", "specialty": "钱庄/羊毛呢绒", "monthlyTax": 100000, "lore": "日石西部最大的羊毛集散与兑换所，贵族们常在此向西境商人借债。", "holdings": ["银秤城", "织呢坊", "剪毛庄"] },
+        { "id": "sun_westpass_4", "name": "云影麓伯爵领", "tier": "town", "canonicalHolding": "仰云镇", "specialty": "苍穹换粮贸易/皮毛", "monthlyTax": 90000, "lore": "抬头即见云脊绝壁，碧落崖商队常下山以高空矿晶换取麦粉与精瓶。", "holdings": ["仰云镇", "风脚驿", "石阶村"] },
+        { "id": "sun_westpass_5", "name": "西麦原伯爵领", "tier": "town", "canonicalHolding": "铜镰镇", "specialty": "农具锻造/酒坊", "monthlyTax": 85000, "lore": "平坦麦田间散布着十余座大酿酒坊，专供西行商队与边关士兵。", "holdings": ["铜镰镇", "麦芽庄", "红瓦村"] }
+      ]
+    },
+    {
+      "id": "obs_core", "factionId": "obsidian", "name": "核心军管区", "biomeSkin": "frozen_volcano",
+      "center": [575, 130], "population": 10000000, "baseMonthlyTax": 1150000,
+      "neighbors": ["obs_northwall", "obs_eastfrost", "obs_southblade", "dep_surface"],
+      "lore": "永冬冻土中央的死火山暖核，地下沸腾的地热暖渠养活了铁序帝国的心脏与标准化军工流水线。",
+      "counties": [
+        { "id": "obs_core_1", "name": "绝境城中央战区", "tier": "metropolis", "canonicalHolding": "绝境城", "specialty": "死火山都城/深层军工坊", "monthlyTax": 800000, "lore": "沿死火山口内壁与地下溶洞凿建的黑石巨都，终年蒸汽弥漫、零下寒风被地热拒于城外。", "holdings": ["绝境城黑曜宫", "深层军工坊", "国营精元中枢", "火山口外堡"] },
+        { "id": "obs_core_2", "name": "齿轮城军工战区", "tier": "city", "canonicalHolding": "齿轮城", "specialty": "标准化军备/水压锻锤", "monthlyTax": 140000, "lore": "地热驱动巨型齿轮与水压锻锤，整座城市按军事编制三班倒铸造制式黑铁甲。", "holdings": ["齿轮城总厂", "蒸汽磨坊", "铁序兵营"] },
+        { "id": "obs_core_3", "name": "暖渠农垦战区", "tier": "town", "canonicalHolding": "灰温室镇", "specialty": "地热温室粮菜/苔菇", "monthlyTax": 85000, "lore": "沿火山热水沟渠搭建的玻璃石棚，种植耐寒块根与高产黑麦。", "holdings": ["灰温室镇", "热泉棚区", "配给粮库"] },
+        { "id": "obs_core_4", "name": "玄碑督察战区", "tier": "town", "canonicalHolding": "黑钟堡", "specialty": "执法官营/国营采集总站", "monthlyTax": 70000, "lore": "塞薇拉直属寒铁执法官训练营，肃静冰冷，钟声精确到刻。", "holdings": ["黑钟堡", "铁纪营", "静默采集院"] },
+        { "id": "obs_core_5", "name": "熔岩驿道战区", "tier": "town", "canonicalHolding": "黑轨站", "specialty": "北方铁道总枢纽", "monthlyTax": 55000, "lore": "玄武岩铺就的北方铁道起点，运粮与运兵车队在此统一编组南下。", "holdings": ["黑轨站", "霜驼栏", "石炭栈"] }
+      ]
+    },
+    {
+      "id": "obs_northwall", "factionId": "obsidian", "name": "北壁军管区", "biomeSkin": "frozen_volcano",
+      "center": [565, 55], "population": 4000000, "baseMonthlyTax": 320000,
+      "neighbors": ["obs_core", "obs_eastfrost", "dep_surface"],
+      "lore": "极北八个月暴风雪封锁的冰原矿带，埋藏着全大陆品相最纯的黑曜石母矿与冰原凶兽。",
+      "counties": [
+        { "id": "obs_northwall_1", "name": "黑矿镇采掘战区", "tier": "city", "canonicalHolding": "黑矿镇", "specialty": "顶级黑曜石主矿", "monthlyTax": 120000, "lore": "深入冻土百米的露天黑曜矿坑，数万战俘与矿工在火盆浓烟中日夜开凿。", "holdings": ["黑矿镇", "深黑一号坑", "初炼冶坊", "劳役铁营"] },
+        { "id": "obs_northwall_2", "name": "冰狼原边防战区", "tier": "town", "canonicalHolding": "狼牙哨", "specialty": "冰原巨狼驯养/毛皮", "monthlyTax": 55000, "lore": "苍白冰原上每隔三十里立一座玄石烽火台，驯狼斥候巡逻极北荒漠。", "holdings": ["狼牙哨", "白皮镇", "冻泉村"] },
+        { "id": "obs_northwall_3", "name": "霜角牧场战区", "tier": "town", "canonicalHolding": "霜角营", "specialty": "霜角战驼/干肉军粮", "monthlyTax": 50000, "lore": "耐寒巨兽霜角驼的繁育基地，承担永冬雪季的绝大部分重物驮运。", "holdings": ["霜角营", "风干肉坊", "雪栅村"] },
+        { "id": "obs_northwall_4", "name": "寒狱矿坑战区", "tier": "town", "canonicalHolding": "冰枷寨", "specialty": "流放劳役/粗铁矿", "monthlyTax": 45000, "lore": "关押重犯与敌国崩溃俘虏的极寒劳役营，无墙亦无人能徒步逃生。", "holdings": ["冰枷寨", "灰雪矿场", "督战楼"] },
+        { "id": "obs_northwall_5", "name": "白崖绝壁战区", "tier": "town", "canonicalHolding": "北极灯塔", "specialty": "高空监测/黑曜晶矿", "monthlyTax": 50000, "lore": "黑曜秘密试射远程AE投射器以威慑苍穹自由邦的荒寒绝壁。", "holdings": ["北极灯塔", "试射场", "玄石营"] }
+      ]
+    },
+    {
+      "id": "obs_eastfrost", "factionId": "obsidian", "name": "东霜军管区", "biomeSkin": "frozen_volcano",
+      "center": [745, 165], "population": 6000000, "baseMonthlyTax": 380000,
+      "neighbors": ["obs_core", "obs_northwall", "obs_southblade", "sha_graymarsh", "was_evernight"],
+      "lore": "永冬冰川融水注入东方灰沼的血肉磨坊，霸权三成新兵都在与碎牙兽人的常态绞杀中淬炼成形。",
+      "counties": [
+        { "id": "obs_eastfrost_1", "name": "霜棘城新兵战区", "tier": "city", "canonicalHolding": "霜棘城", "specialty": "全国三成新兵转化营", "monthlyTax": 115000, "lore": "带刺黑铁拒马环绕十里的残酷军城，活过霜棘第一冬的新兵即成冷血铁兵。", "holdings": ["霜棘城", "血冰训练营", "东境谍报局", "盐渍粮仓"] },
+        { "id": "obs_eastfrost_2", "name": "冻沼前哨战区", "tier": "town", "canonicalHolding": "灰泥堡", "specialty": "对兽人防线/沼铁矿", "monthlyTax": 70000, "lore": "建在木桩与黑石基座上的半沉要塞，雾中随时会扑出骑巨蜥的兽人猎手。", "holdings": ["灰泥堡", "黑桩哨", "断骨渡"] },
+        { "id": "obs_eastfrost_3", "name": "白桦林伐木战区", "tier": "town", "canonicalHolding": "冰斧镇", "specialty": "寒松木炭/攻城巨木", "monthlyTax": 65000, "lore": "高耸针叶林海，为齿轮城与前线源源不断提供木炭与攻城车梁木。", "holdings": ["冰斧镇", "炭窑谷", "雪溪村"] },
+        { "id": "obs_eastfrost_4", "name": "雾林监控战区", "tier": "town", "canonicalHolding": "暗鸦塔", "specialty": "永夜森林封锁线", "monthlyTax": 60000, "lore": "紧邻永夜森林北缘，黑曜学者派重兵封锁森林边缘并收购走失探险者的遗物。", "holdings": ["暗鸦塔", "封雾卡", "冷松哨"] },
+        { "id": "obs_eastfrost_5", "name": "冰河渔盐战区", "tier": "town", "canonicalHolding": "凿冰港", "specialty": "冻鱼干/岩盐", "monthlyTax": 70000, "lore": "封冻宽河凿冰捕鱼与开采岩盐，为东线军团提供耐储存的咸鱼军粮。", "holdings": ["凿冰港", "盐窖镇", "冰原村"] }
+      ]
+    },
+    {
+      "id": "obs_southblade", "factionId": "obsidian", "name": "南刃军管区", "biomeSkin": "frozen_volcano",
+      "center": [575, 235], "population": 10000000, "baseMonthlyTax": 480000,
+      "neighbors": ["obs_core", "obs_eastfrost", "sun_northshield", "wes_north", "was_abyssrift", "was_huntervalley"],
+      "lore": "霸权军事化程度最高的南向尖刀，北方铁道直插铁幕要塞，十万大军随时可南下黄金平原。",
+      "counties": [
+        { "id": "obs_southblade_1", "name": "铁幕要塞战区", "tier": "city", "canonicalHolding": "铁幕要塞", "specialty": "黑曜吸光巨城/南征枢纽", "monthlyTax": 120000, "lore": "玄铁浇筑、表面涂覆吸光黑层的漆黑堡垒，墙高三十五米可屯兵两万。", "holdings": ["铁幕要塞", "黑刃兵营", "铁道南站", "俘虏中转营"] },
+        { "id": "obs_southblade_2", "name": "黑铁道粮站战区", "tier": "town", "canonicalHolding": "双轮镇", "specialty": "南北外贸粮仓/高关税站", "monthlyTax": 110000, "lore": "北方铁道征税重镇，西境与日石走私粮商在此冒雪卸货换取黑曜石。", "holdings": ["双轮镇", "玄税关", "大石仓"] },
+        { "id": "obs_southblade_3", "name": "寒矛丘战区", "tier": "town", "canonicalHolding": "霜矛堡", "specialty": "反骑重步驻防", "monthlyTax": 85000, "lore": "扼守磨血带北侧制高点，满山石墙专为折断日石重骑冲锋而建。", "holdings": ["霜矛堡", "拒马岭", "冻土村"] },
+        { "id": "obs_southblade_4", "name": "西麓边防战区", "tier": "town", "canonicalHolding": "断脊北卡", "specialty": "监视狮心堡/山矿", "monthlyTax": 80000, "lore": "俯瞰西境狮心堡方向的险峻雪隘，终年与冯·艾森骑兵小规模摩擦。", "holdings": ["断脊北卡", "雪狼堡", "碎石村"] },
+        { "id": "obs_southblade_5", "name": "灰原牧垦战区", "tier": "town", "canonicalHolding": "黑麦城", "specialty": "耐寒黑麦/军靴皮革", "monthlyTax": 85000, "lore": "霸权境内气候最温和的南部台地，勉强能种一季黑麦与牧羊。", "holdings": ["黑麦城", "制革坊", "灰风村"] }
+      ]
+    },
+    {
+      "id": "lov_heart", "factionId": "everlove", "name": "花心圈", "biomeSkin": "bloom_forest",
+      "center": [625, 795], "population": 8000000, "baseMonthlyTax": 480000,
+      "neighbors": ["lov_petal"],
+      "lore": "半径两百公里的永恒密林圣心，三千年世界树矗立中央，自然AE浓若雾露，九成纯血精灵栖居于此。",
+      "counties": [
+        { "id": "lov_heart_1", "name": "花之乡圣树花苑", "tier": "metropolis", "canonicalHolding": "花之乡", "specialty": "世界树露/精神共振场", "monthlyTax": 240000, "lore": "无石无铁的活体巨树之都，爱王艾梅莉恩栖于树心，空气常年甜腻令人卸下一切戒心。", "holdings": ["世界树王庭", "圣露采集殿", "花心神殿", "藤桥花市"] },
+        { "id": "lov_heart_2", "name": "月蕊林谷", "tier": "town", "canonicalHolding": "月蕊庭", "specialty": "AE亲和纤维织造", "monthlyTax": 75000, "lore": "夜放银花的古林，精灵织女在此纺出价比黄金的AE军用丝袜与甲衬。", "holdings": ["月蕊庭", "丝藤工坊", "夜露池"] },
+        { "id": "lov_heart_3", "name": "蜜泉圣苑", "tier": "town", "canonicalHolding": "乳香泉", "specialty": "世界树根泉/欢愉仪典", "monthlyTax": 60000, "lore": "温热乳白的AE灵泉自古根涌出，供精灵亲卫冥想与贵客浸泡疗心。", "holdings": ["乳香泉", "静心花堂", "垂藤村"] },
+        { "id": "lov_heart_4", "name": "星瓣古林", "tier": "town", "canonicalHolding": "古弓台", "specialty": "活木长弓/催眠花粉", "monthlyTax": 55000, "lore": "生长着能与AE共鸣的灵木，繁花堕梦弓蕊射手皆在此取材试弓。", "holdings": ["古弓台", "花粉温室", "青苔阁"] },
+        { "id": "lov_heart_5", "name": "绯雾幽谷", "tier": "town", "canonicalHolding": "欢梦殿", "specialty": "欲望福音神学院", "monthlyTax": 50000, "lore": "安瑟菈常来传道布施的绯红花谷，珍藏历代精灵调香与精神抚慰典籍。", "holdings": ["欢梦殿", "香炉林", "绯瓣聚落"] }
+      ]
+    },
+    {
+      "id": "lov_petal", "factionId": "everlove", "name": "花瓣圈", "biomeSkin": "bloom_forest",
+      "center": [625, 715], "population": 15000000, "baseMonthlyTax": 520000,
+      "neighbors": ["lov_heart", "lov_edge"],
+      "lore": "温带林丘与乳白溪流纵横的丰饶花园，人类新移民一两年间便在此彻底淡忘北方的寒霜与战乱。",
+      "counties": [
+        { "id": "lov_petal_1", "name": "蜜露谷花苑", "tier": "city", "canonicalHolding": "蜜露谷", "specialty": "三倍高产稻谷/崩溃疗养", "monthlyTax": 145000, "lore": "乳白含AE结晶河贯穿谷地，粮产三倍于常世，亦是全大陆最温柔的崩溃伤员疗养圣地。", "holdings": ["蜜露谷", "白河水坊", "安魂花院", "百果村"] },
+        { "id": "lov_petal_2", "name": "紫藤溪林谷", "tier": "town", "canonicalHolding": "垂紫镇", "specialty": "催情香料/花酒", "monthlyTax": 95000, "lore": "十里紫藤花瀑垂落河面，酿出的紫蕊蜜酒在南方香路一瓶难求。", "holdings": ["垂紫镇", "花酒窖", "香草庄"] },
+        { "id": "lov_petal_3", "name": "新归园林谷", "tier": "town", "canonicalHolding": "忘忧村群", "specialty": "新移民同化区/公社农庄", "monthlyTax": 85000, "lore": "自日石南穗与圣座逃来的平民在此领屋分田，很快便甘愿誓死守护这片乐园。", "holdings": ["忘忧集", "归心亭", "丰果园"] },
+        { "id": "lov_petal_4", "name": "铃兰丘林谷", "tier": "town", "canonicalHolding": "铃兰苑", "specialty": "药草/舒缓熏香", "monthlyTax": 95000, "lore": "盛产镇静AE躁动的白铃兰，供应爱领与西境的各大医馆。", "holdings": ["铃兰苑", "制药坡", "清风棚"] },
+        { "id": "lov_petal_5", "name": "织梦林谷", "tier": "town", "canonicalHolding": "锦花镇", "specialty": "彩绸染织/香料封装", "monthlyTax": 100000, "lore": "将花心圈稀世织品与香料打包送往暮光湾的物流腹地。", "holdings": ["锦花镇", "木箱坊", "香车驿"] }
+      ]
+    },
+    {
+      "id": "lov_edge", "factionId": "everlove", "name": "花缘圈", "biomeSkin": "bloom_forest",
+      "center": [620, 645], "population": 12000000, "baseMonthlyTax": 460000,
+      "neighbors": ["lov_petal", "sun_southgrain", "san_southash", "san_eastglow", "sha_swamp", "was_ashplain"],
+      "lore": "无界碑、唯以花香辨界的缓冲带，薇洛涅尔率领爱领唯一正规边防军在此抵挡圣座火刑与外界贪欲。",
+      "counties": [
+        { "id": "lov_edge_1", "name": "暮光湾外贸港领", "tier": "city", "canonicalHolding": "暮光湾", "specialty": "唯一外贸安全港/香路起点", "monthlyTax": 185000, "lore": "花缘东北半独立商港，十倍暴利的南方香路起点，人类商船与精灵货栈相安无事。", "holdings": ["暮光湾港", "香路总栈", "白帆市场", "花灯坊"] },
+        { "id": "lov_edge_2", "name": "棘冠堡防线领", "tier": "city", "canonicalHolding": "棘冠堡", "specialty": "荆棘活体要塞/边防大营", "monthlyTax": 60000, "lore": "长女薇洛涅尔以硬化树脂与巨型荆棘筑成的森严要塞，直面西南烈焰修道院。", "holdings": ["棘冠堡", "铁藤外墙", "边军校场", "暗哨林"] },
+        { "id": "lov_edge_3", "name": "玫瑰渡林谷", "tier": "town", "canonicalHolding": "红渡镇", "specialty": "日爱边贸/血蔷薇暗线", "monthlyTax": 80000, "lore": "与日石南穗隔溪相望，白天交易粮食香料，夜晚则是逃亡者与雇佣兵的暗道。", "holdings": ["红渡镇", "花雾桥", "密林驿"] },
+        { "id": "lov_edge_4", "name": "曼陀罗岗林谷", "tier": "town", "canonicalHolding": "睡雾哨", "specialty": "致幻毒花/诱敌林阵", "monthlyTax": 65000, "lore": "刻意培植的迷魂花林，曾令数支贸然闯入的圣座先遣队不战自眠。", "holdings": ["睡雾哨", "毒藤坞", "幽香村"] },
+        { "id": "lov_edge_5", "name": "东缘沼林谷", "tier": "town", "canonicalHolding": "青蔓镇", "specialty": "防碎牙劫掠/解毒草药", "monthlyTax": 70000, "lore": "东接叹息沼泽边缘，花缘边军在此截杀试图深入掠夺精灵的兽人游骑。", "holdings": ["青蔓镇", "解毒庐", "木栅营"] }
+      ]
+    },
+    {
+      "id": "san_holy", "factionId": "sanctum", "name": "圣域", "biomeSkin": "white_plateau",
+      "center": [355, 675], "population": 600000, "baseMonthlyTax": 680000,
+      "neighbors": ["san_northshield", "san_eastglow", "san_southash", "san_westwind", "san_inland"],
+      "lore": "方圆五十公里纯白大理石高原核心，圣辉石昼夜散发光晕，万辉之主钟声震彻教国。",
+      "counties": [
+        { "id": "san_holy_1", "name": "永辉圣城直辖教区", "tier": "metropolis", "canonicalHolding": "永辉圣城", "specialty": "万辉大教堂/地脉枢纽", "monthlyTax": 520000, "lore": "纯白石城与八十米金顶大教堂，什一税银、圣器工坊与朝圣人潮汇聚于此。", "holdings": ["永辉圣城", "万辉大教堂", "圣座金库", "净白卫营"] },
+        { "id": "san_holy_2", "name": "圣辉采石教区", "tier": "town", "canonicalHolding": "光石镇", "specialty": "自发光圣辉石矿", "monthlyTax": 85000, "lore": "垄断全大陆自发光圣辉石的洁白矿谷，矿工须每日诵经方可下坑。", "holdings": ["光石镇", "白玉矿洞", "圣灯坊"] },
+        { "id": "san_holy_3", "name": "晨祷修道院区", "tier": "town", "canonicalHolding": "金钟修院", "specialty": "枢机神学院/抄经院", "monthlyTax": 75000, "lore": "教国最保守的枢机长老与神学士居所，也是圣座藏书最丰的禁书库。", "holdings": ["金钟修院", "苦修堂", "抄经镇"] },
+        { "id": "san_holy_4", "name": "贞洁采灵教区", "tier": "town", "canonicalHolding": "圣坛别院", "specialty": "神殿垄断种源管控", "monthlyTax": 0, "lore": "戒备森严的纯白高墙大院，教国名义下所有“圣选种源”皆以神圣仪式严密管控。", "holdings": ["圣坛别院", "封门镇", "白纱哨"] },
+        { "id": "san_holy_5", "name": "朝圣梯道教区", "tier": "town", "canonicalHolding": "千阶驿", "specialty": "朝圣客栈/圣像雕坊", "monthlyTax": 0, "lore": "通往圣域的千级白石台阶，沿途跪拜的朝圣女信徒络绎不绝。", "holdings": ["千阶驿", "白烛坊", "圣徽集"] }
+      ]
+    },
+    {
+      "id": "san_northshield", "factionId": "sanctum", "name": "北盾教区", "biomeSkin": "white_plateau",
+      "center": [375, 565], "population": 7000000, "baseMonthlyTax": 310000,
+      "neighbors": ["san_holy", "san_eastglow", "san_westwind", "san_inland", "sun_westpass", "was_oldroad"],
+      "lore": "面向黄金平原的陡峭白石断崖，唯有一条曙光关险道可通大军，一夫当关万骑莫开。",
+      "counties": [
+        { "id": "san_northshield_1", "name": "曙光关要塞教区", "tier": "city", "canonicalHolding": "曙光关", "specialty": "圣辉夜明巨关", "monthlyTax": 75000, "lore": "城砖嵌满圣辉石，入夜通体放光使一切夜袭无所遁形。", "holdings": ["曙光关", "耀夜塔", "北梯镇", "圣弩营"] },
+        { "id": "san_northshield_2", "name": "白崖教区", "tier": "town", "canonicalHolding": "悬碑镇", "specialty": "崖防要塞/石匠", "monthlyTax": 60000, "lore": "高崖之上遍布观察哨，可俯瞰数十里外的旧道烟尘。", "holdings": ["悬碑镇", "圣盾堡", "崖羊村"] },
+        { "id": "san_northshield_3", "name": "净道教区", "tier": "town", "canonicalHolding": "洗尘镇", "specialty": "入境异端审查/商税", "monthlyTax": 65000, "lore": "所有自日石进入高原的商旅须在此接受三日圣水净身与违禁品盘查。", "holdings": ["洗尘镇", "审货院", "阶梯村"] },
+        { "id": "san_northshield_4", "name": "寒雾坪教区", "tier": "town", "canonicalHolding": "雾铃镇", "specialty": "高原向导/冬雾预警", "monthlyTax": 55000, "lore": "冬季大雾弥漫能见度不足十步，唯本地钟声向导能辨路径。", "holdings": ["雾铃镇", "钟亭哨", "冷草庄"] },
+        { "id": "san_northshield_5", "name": "石盾牧区", "tier": "town", "canonicalHolding": "岩羊堡", "specialty": "高原战马/毛毡", "monthlyTax": 55000, "lore": "民风刚毅虔诚的北疆牧场，盛产耐寒耐陡坡的白色挽马。", "holdings": ["岩羊堡", "毡房集", "圣石村"] }
+      ]
+    },
+    {
+      "id": "san_eastglow", "factionId": "sanctum", "name": "东辉教区", "biomeSkin": "white_plateau",
+      "center": [470, 645], "population": 9000000, "baseMonthlyTax": 410000,
+      "neighbors": ["san_holy", "san_northshield", "san_southash", "san_inland", "sun_southgrain", "lov_edge"],
+      "lore": "高原东缘向平原缓降的阶梯农牧带，层层麦田是永辉圣座最重要的粮仓。",
+      "counties": [
+        { "id": "san_eastglow_1", "name": "梯麦主教区", "tier": "city", "canonicalHolding": "阶穗城", "specialty": "高原梯田粮仓/什一税库", "monthlyTax": 120000, "lore": "依山而建的百级石垒梯田，秋收时满山麦穗向万辉大教堂纳贡。", "holdings": ["阶穗城", "什一粮仓", "石磨镇", "丰祷村"] },
+        { "id": "san_eastglow_2", "name": "圣阳坡教区", "tier": "town", "canonicalHolding": "阳坡镇", "specialty": "亚麻白袍织坊", "monthlyTax": 80000, "lore": "出产教国全境神职与女战士所穿的纯白重磅亚麻布。", "holdings": ["阳坡镇", "漂白坊", "麻田庄"] },
+        { "id": "san_eastglow_3", "name": "东望哨教区", "tier": "town", "canonicalHolding": "净风堡", "specialty": "防爱领渗透哨", "monthlyTax": 70000, "lore": "东面紧邻花缘外围，审判官常年在此焚烧走私入境的爱领香料。", "holdings": ["净风堡", "焚香岗", "警钟村"] },
+        { "id": "san_eastglow_4", "name": "金河源教区", "tier": "town", "canonicalHolding": "清源镇", "specialty": "水源灌溉/果园", "monthlyTax": 70000, "lore": "高原东流清溪发源地，教廷借水闸控制着下游数十座庄园的命脉。", "holdings": ["清源镇", "圣泉闸", "白梨村"] },
+        { "id": "san_eastglow_5", "name": "荣光旧境教区", "tier": "town", "canonicalHolding": "异论镇", "specialty": "教派争锋/商旅", "monthlyTax": 70000, "lore": "接壤日石南穗，民间信仰在荣光教廷与永辉正教间微妙摇摆。", "holdings": ["异论镇", "双钟村", "边市集"] }
+      ]
+    },
+    {
+      "id": "san_southash", "factionId": "sanctum", "name": "南烬教区", "biomeSkin": "white_plateau",
+      "center": [455, 760], "population": 6000000, "baseMonthlyTax": 260000,
+      "neighbors": ["san_holy", "san_eastglow", "san_inland", "lov_edge"],
+      "lore": "红火山岩与焦黑火刑柱矗立的狂信前线，炽阳教团大团长伊格纳西娅在此铁腕肃清一切南方异端。",
+      "counties": [
+        { "id": "san_southash_1", "name": "烈焰修道院军区", "tier": "city", "canonicalHolding": "烈焰修道院", "specialty": "炽阳教团总部/审判骑营", "monthlyTax": 55000, "lore": "赤红火山石垒成的森严苦修要塞，刑讯火盆终年不熄，六千炽阳审判骑枕戈待旦。", "holdings": ["烈焰修道院", "炽阳烙印堂", "审判骑大营", "赤岩堡"] },
+        { "id": "san_southash_2", "name": "焦藤边防教区", "tier": "town", "canonicalHolding": "焦墙堡", "specialty": "棘冠防线对峙/火油坊", "monthlyTax": 50000, "lore": "与棘冠堡仅隔一道焦土火带，每日以硫磺火油焚毁蔓延过来的活体藤蔓。", "holdings": ["焦墙堡", "火油库", "灰林哨"] },
+        { "id": "san_southash_3", "name": "净火牧教区", "tier": "town", "canonicalHolding": "火把镇", "specialty": "狂信征兵/锻锤坊", "monthlyTax": 55000, "lore": "无数仇视爱领拐走家人的少女涌来参军，愿以身试火换取炽阳烙印。", "holdings": ["火把镇", "红铁坊", "誓火村"] },
+        { "id": "san_southash_4", "name": "灰狱教区", "tier": "town", "canonicalHolding": "忏悔城", "specialty": "异端拘押/苦役矿", "monthlyTax": 50000, "lore": "关押疑似受爱领花粉蛊惑的嫌疑人与被俘精灵，终日响彻忏悔圣歌。", "holdings": ["忏悔城", "铁栅矿", "默祷村"] },
+        { "id": "san_southash_5", "name": "南崖望火教区", "tier": "town", "canonicalHolding": "明灯堡", "specialty": "海岸烽燧/防海盗", "monthlyTax": 50000, "lore": "面向南洋悬崖的赤石烽火台，监视碎牙海盗与暮光湾船只动向。", "holdings": ["明灯堡", "红崖村", "海风哨"] }
+      ]
+    },
+    {
+      "id": "san_westwind", "factionId": "sanctum", "name": "西风教区", "biomeSkin": "white_plateau",
+      "center": [265, 635], "population": 5000000, "baseMonthlyTax": 250000,
+      "neighbors": ["san_holy", "san_northshield", "san_inland", "wes_border"],
+      "lore": "紧邻西境孤崖城的边贸管制区，每一箱来自自由城邦的货物与书籍都要经过教廷严格审批。",
+      "counties": [
+        { "id": "san_westwind_1", "name": "西风关教区", "tier": "city", "canonicalHolding": "敕税城", "specialty": "西境贸易审批关/查禁书", "monthlyTax": 80000, "lore": "教廷税官与审判队联合把守的唯一西向商关，走私魔法器物在此即判火刑。", "holdings": ["敕税城", "禁书灰炉", "关税库", "西门堡"] },
+        { "id": "san_westwind_2", "name": "断风谷教区", "tier": "town", "canonicalHolding": "风祷堡", "specialty": "孤崖走廊哨防", "monthlyTax": 45000, "lore": "山风呼啸的险峡，炽阳密探常由此潜入西境孤崖城追捕异端学者。", "holdings": ["风祷堡", "暗道哨", "碎岩村"] },
+        { "id": "san_westwind_3", "name": "银矿崖教区", "tier": "town", "canonicalHolding": "圣银镇", "specialty": "铅银矿/圣器镀银", "monthlyTax": 45000, "lore": "开采高原西侧的富银矿脉，为万辉大教堂铸造圣杯与祭坛银饰。", "holdings": ["圣银镇", "熔银谷", "矿工村"] },
+        { "id": "san_westwind_4", "name": "苦盐滩教区", "tier": "town", "canonicalHolding": "白盐镇", "specialty": "高原盐湖/腌肉", "monthlyTax": 40000, "lore": "干旱盐碱盆地，产出的粗盐经净礼后销往全教国。", "holdings": ["白盐镇", "盐池庄", "风干场"] },
+        { "id": "san_westwind_5", "name": "沉钟原教区", "tier": "town", "canonicalHolding": "孤钟院", "specialty": "边民牧羊/警戒网", "monthlyTax": 40000, "lore": "广袤的西风荒原，牧女们腰间皆佩铁十字短锤以防西境雇佣匪徒。", "holdings": ["孤钟院", "牧铃村", "灰石岗"] }
+      ]
+    },
+    {
+      "id": "san_inland", "factionId": "sanctum", "name": "内陆三教区", "biomeSkin": "white_plateau",
+      "center": [345, 745], "population": 13000000, "baseMonthlyTax": 540000,
+      "neighbors": ["san_holy", "san_northshield", "san_eastglow", "san_southash", "san_westwind"],
+      "lore": "由白羊、圣泉、静默三教区构成的圣座腹地，出产最虔诚的志愿女兵与风靡大陆的高价圣水。",
+      "counties": [
+        { "id": "san_inland_1", "name": "白羊城主教区", "tier": "city", "canonicalHolding": "白羊城", "specialty": "虔诚兵源中心/畜牧战马", "monthlyTax": 165000, "lore": "万顷白色羊群与圣白战马奔腾的高原重镇，是圣座百万志愿动员的核心兵库。", "holdings": ["白羊城", "圣牧校场", "羊毛大市", "白蹄庄"] },
+        { "id": "san_inland_2", "name": "圣泉镇主教区", "tier": "city", "canonicalHolding": "圣泉镇", "specialty": "天然AE圣泉/高价圣水", "monthlyTax": 185000, "lore": "地下天然AE泉眼被包装成“万辉圣水”高价外销，能显著加速崩溃者复原。", "holdings": ["圣泉镇", "装瓶圣坊", "疗心修院", "泉眼堡"] },
+        { "id": "san_inland_3", "name": "静默修院教区", "tier": "town", "canonicalHolding": "静默修院", "specialty": "净白卫预备营/禁言苦修", "monthlyTax": 65000, "lore": "终年不闻人语的苦修腹地，心志最坚的修女在此熬过考验方可入选圣女亲卫。", "holdings": ["静默修院", "无声村", "白石苑"] },
+        { "id": "san_inland_4", "name": "圣麦原教区", "tier": "town", "canonicalHolding": "颂丰镇", "specialty": "耐寒燕麦/乳酪", "monthlyTax": 65000, "lore": "高原腹地的平缓牧农区，盛产可存放两年的硬质奶酪军粮。", "holdings": ["颂丰镇", "乳酪窖", "青草庄"] },
+        { "id": "san_inland_5", "name": "圣铠工坊教区", "tier": "town", "canonicalHolding": "白铁镇", "specialty": "白漆板甲/圣徽锻造", "monthlyTax": 60000, "lore": "铁匠们一边唱着祈祷辞一边锻打刻满经文的制式白色板甲。", "holdings": ["白铁镇", "经文锻炉", "铁锤村"] }
+      ]
+    },
+    {
+      "id": "wes_harbor", "factionId": "westmarch", "name": "港湾区", "biomeSkin": "jagged_coast",
+      "center": [150, 420], "population": 12000000, "baseMonthlyTax": 1180000,
+      "neighbors": ["wes_north", "wes_inland", "wes_border"],
+      "lore": "天鹅港、风暴城、珊瑚镇、雾角港四座海上明珠，控制西部七成海贸、大陆最强海军与三座魔法学院。",
+      "counties": [
+        { "id": "wes_harbor_1", "name": "天鹅港自由市", "tier": "metropolis", "canonicalHolding": "天鹅港", "specialty": "西陆最大贸港/碧潮学院塔", "monthlyTax": 600000, "lore": "日泊两百艘三桅商船，埃斯塔商会与商人联合会坐镇于此，三座魔法学院高塔俯瞰港湾。", "holdings": ["天鹅港主城", "碧潮学院AE共振塔", "埃斯塔总行", "铁牙佣兵总部"] },
+        { "id": "wes_harbor_2", "name": "风暴城海军港", "tier": "city", "canonicalHolding": "风暴城", "specialty": "德雷克舰队/造船兵工厂", "monthlyTax": 240000, "lore": "三成城区皆为巨型干船坞与舰炮工坊，瑟琳娜提督的十二艘主力战舰常泊外港。", "holdings": ["风暴城船坞", "德雷克提督府", "碎浪团驻地", "灯塔角"] },
+        { "id": "wes_harbor_3", "name": "珊瑚镇自由港", "tier": "town", "canonicalHolding": "珊瑚镇", "specialty": "珍珠香料港/海运保险", "monthlyTax": 135000, "lore": "暖流拂过的南湾渔商镇，盛产粉珊瑚与奢华贵族海鲜宴。", "holdings": ["珊瑚镇", "珍珠市", "帆布坊"] },
+        { "id": "wes_harbor_4", "name": "雾角港自治市", "tier": "town", "canonicalHolding": "雾角港", "specialty": "深炉海贸中转/走私暗湾", "monthlyTax": 125000, "lore": "多雾的北端锯齿岬角，承接向深炉海港与永冬偷运粮食的暴利航线。", "holdings": ["雾角港", "迷雾栈桥", "盐鱼村"] },
+        { "id": "wes_harbor_5", "name": "金帆半岛领", "tier": "town", "canonicalHolding": "自由男苑", "specialty": "自由精元市场/市民庄园", "monthlyTax": 80000, "lore": "富商女贵族与体面恒焰男性聚居的海景丘陵，音乐厅与自由采集沙龙林立。", "holdings": ["白帆沙龙", "海景庄园", "葡萄湾"] }
+      ]
+    },
+    {
+      "id": "wes_north", "factionId": "westmarch", "name": "北境区", "biomeSkin": "jagged_coast",
+      "center": [260, 275], "population": 6000000, "baseMonthlyTax": 390000,
+      "neighbors": ["wes_harbor", "wes_inland", "obs_southblade", "dep_surface", "was_abyssrift", "was_huntervalley"],
+      "lore": "冯·艾森家族世守的断脊险隘，狮心堡、铁峰镇、灰岩关三城锁死黑曜铁蹄南下之路。",
+      "counties": [
+        { "id": "wes_north_1", "name": "狮心堡大公领", "tier": "city", "canonicalHolding": "狮心堡", "specialty": "冯·艾森世守要塞/铁牙突骑", "monthlyTax": 135000, "lore": "矗立于断脊隘口悬崖的玄石狮堡，布伦希尔德麾下三千家族重骑常年防北。", "holdings": ["狮心堡", "冯·艾森骑校", "铁盾镇", "北隘烽台"] },
+        { "id": "wes_north_2", "name": "铁峰镇自治矿区", "tier": "town", "canonicalHolding": "铁峰镇", "specialty": "断脊优质铁矿/军甲锻造", "monthlyTax": 95000, "lore": "紧贴深炉山系外缘，矮人流亡匠师偶尔在此指导高炉锻钢。", "holdings": ["铁峰镇", "黑山冶坊", "矿车驿"] },
+        { "id": "wes_north_3", "name": "灰岩关防区", "tier": "town", "canonicalHolding": "灰岩关", "specialty": "山隘关城/佣兵哨站", "monthlyTax": 65000, "lore": "连接深炉铁门镇与西境腹地的险峻商道关口，关税与护卫生意兴隆。", "holdings": ["灰岩关", "矮商栈", "石崖村"] },
+        { "id": "wes_north_4", "name": "北风牧马领", "tier": "town", "canonicalHolding": "风蹄镇", "specialty": "重骑战马/耐寒燕麦", "monthlyTax": 50000, "lore": "丘陵草场养育着冯·艾森附庸骑士团所需的山地重马。", "holdings": ["风蹄镇", "鞍具坊", "石栏村"] },
+        { "id": "wes_north_5", "name": "凛松林领", "tier": "town", "canonicalHolding": "松木城", "specialty": "造船巨桅/猎户民兵", "monthlyTax": 45000, "lore": "风暴城主力战舰所需笔直巨桅的主要伐木区。", "holdings": ["松木城", "浮木河渡", "猎户村"] }
+      ]
+    },
+    {
+      "id": "wes_inland", "factionId": "westmarch", "name": "内陆区", "biomeSkin": "jagged_coast",
+      "center": [245, 425], "population": 8000000, "baseMonthlyTax": 560000,
+      "neighbors": ["wes_harbor", "wes_north", "wes_border", "was_huntervalley", "was_oldroad"],
+      "lore": "镜湖碧水与银矿山谷滋养的联盟腹地，大湖城、碧潮镇、银矿城提供四成粮产与学术后盾。",
+      "counties": [
+        { "id": "wes_inland_1", "name": "大湖城自治市", "tier": "city", "canonicalHolding": "大湖城", "specialty": "镜湖粮仓/湖畔魔法学院", "monthlyTax": 195000, "lore": "烟波浩渺的镜湖水乡，产联盟四成粮鱼，亦是女贵族最爱的避暑胜地。", "holdings": ["大湖城", "镜湖学院", "渔粮大栈", "水车镇"] },
+        { "id": "wes_inland_2", "name": "碧潮镇学府区", "tier": "town", "canonicalHolding": "碧潮镇", "specialty": "魔导工坊/精元炼金", "monthlyTax": 125000, "lore": "碧潮学院的实验农庄与外围炼金作坊区，常有失控AE烟花升空。", "holdings": ["碧潮镇", "炼金街", "晶石温室"] },
+        { "id": "wes_inland_3", "name": "银矿城自治市", "tier": "city", "canonicalHolding": "银矿城", "specialty": "白银矿脉/金属学院", "monthlyTax": 130000, "lore": "西境铸造商票准备金与AE银丝的宝库，坐落着第五座魔法学院。", "holdings": ["银矿城", "银脉学院", "精炼炉镇"] },
+        { "id": "wes_inland_4", "name": "清河麦乡领", "tier": "town", "canonicalHolding": "金轮镇", "specialty": "水力面粉/雇佣兵征募", "monthlyTax": 60000, "lore": "富裕的自耕农与市民庄园，识字率冠绝乡野。", "holdings": ["金轮镇", "河畔集", "丰磨村"] },
+        { "id": "wes_inland_5", "name": "翠岭商路领", "tier": "town", "canonicalHolding": "绿驿城", "specialty": "陆运马车行/银行分号", "monthlyTax": 50000, "lore": "连接天鹅港与东境陆路的平坦通衢，旅店与马车维修坊绵延数里。", "holdings": ["绿驿城", "汇票所", "双槐村"] }
+      ]
+    },
+    {
+      "id": "wes_border", "factionId": "westmarch", "name": "边境区", "biomeSkin": "jagged_coast",
+      "center": [315, 515], "population": 4000000, "baseMonthlyTax": 330000,
+      "neighbors": ["wes_harbor", "wes_inland", "sun_westpass", "san_westwind", "was_oldroad"],
+      "lore": "孤崖城与断桥堡扼守东南商道，暴利关税、圣座暗探与旧道商队在此激烈碰撞。",
+      "counties": [
+        { "id": "wes_border_1", "name": "孤崖城自由市", "tier": "city", "canonicalHolding": "孤崖城", "specialty": "高风险边贸/谍战暗场", "monthlyTax": 130000, "lore": "面朝永辉圣座的高关税险城，走私香药、魔法卷轴与反审判密谍昼夜不休。", "holdings": ["孤崖城", "悬崖集市", "双面酒馆", "税塔堡"] },
+        { "id": "wes_border_2", "name": "断桥堡防区", "tier": "town", "canonicalHolding": "断桥堡", "specialty": "日西商桥守备/佣兵集散", "monthlyTax": 75000, "lore": "横跨深涧的旧帝国石桥残段改建而成，与日石铁砧渡互为唇齿。", "holdings": ["断桥堡", "铁索渡", "佣兵酒镇"] },
+        { "id": "wes_border_3", "name": "红峡商站领", "tier": "town", "canonicalHolding": "红砂镇", "specialty": "矿砂集散/骡马市", "monthlyTax": 45000, "lore": "丹霞红岩峡谷中的补给镇，往来圣座与日石的商旅必在此歇脚。", "holdings": ["红砂镇", "补给井", "岩洞仓"] },
+        { "id": "wes_border_4", "name": "哨鹰岭领", "tier": "town", "canonicalHolding": "鹰巢堡", "specialty": "边防斥候/弩兵营", "monthlyTax": 40000, "lore": "监控圣座西风教区动向的山地堡垒，雇佣了不少苍穹流浪翼民斥候。", "holdings": ["鹰巢堡", "风哨村", "石阶集"] },
+        { "id": "wes_border_5", "name": "南湾盐港领", "tier": "town", "canonicalHolding": "碎浪镇", "specialty": "沿海巡防/海盐", "monthlyTax": 40000, "lore": "西境最南端的武装小港，防备红潮海盗绕道偷袭商船。", "holdings": ["碎浪镇", "盐田湾", "炮台角"] }
+      ]
+    },
+    {
+      "id": "dep_surface", "factionId": "deepforge", "name": "表层·入口层", "biomeSkin": "underground_strata",
+      "center": [365, 175], "population": 2000000, "baseMonthlyTax": 340000,
+      "neighbors": ["dep_shallow", "obs_core", "obs_northwall", "wes_north", "was_abyssrift"],
+      "lore": "巨脉山系海拔三千米的险峻隘口，铁门镇是矮人向地面八国敞开的唯一外贸与外交窗口。",
+      "counties": [
+        { "id": "dep_surface_1", "name": "铁门镇外销矿区", "tier": "city", "canonicalHolding": "铁门镇", "specialty": "深炉外销行会/唯一外贸港", "monthlyTax": 195000, "lore": "外族商旅与使节的止步之城，每一柄流出地面的大师级武器皆盖有铁门火漆。", "holdings": ["铁门镇", "深炉外销行会", "百米玄铁大门", "外族客栈街"] },
+        { "id": "dep_surface_2", "name": "雪谷粮栈矿区", "tier": "town", "canonicalHolding": "转运谷", "specialty": "粮食换铁器/索道绞盘", "monthlyTax": 55000, "lore": "巨型齿轮缆车将地表换来的麦袋与美酒源源吊入地下。", "holdings": ["转运谷", "缆车总站", "麦酒仓"] },
+        { "id": "dep_surface_3", "name": "隘口炮垒矿区", "tier": "town", "canonicalHolding": "重门堡", "specialty": "巨型齿轮连弩阵列", "monthlyTax": 35000, "lore": "千年加固的石门隧道，千具重型齿轮弩封死每一寸进山小径。", "holdings": ["重门堡", "箭槽廊", "铁闸营"] },
+        { "id": "dep_surface_4", "name": "西坡海道矿区", "tier": "town", "canonicalHolding": "岩港村", "specialty": "西境海路对接栈道", "monthlyTax": 30000, "lore": "直通西境雾角港的险峻运矿栈道，常年由矮人重装护卫队押运。", "holdings": ["岩港村", "矿石栈", "悬崖哨"] },
+        { "id": "dep_surface_5", "name": "北峰望雪矿区", "tier": "town", "canonicalHolding": "冻锤哨", "specialty": "监视黑曜矿队", "monthlyTax": 25000, "lore": "面朝永冬山脊的矮人前哨，警惕黑曜霸权觊觎巨脉稀矿。", "holdings": ["冻锤哨", "雪铁坑", "火盆营"] }
+      ]
+    },
+    {
+      "id": "dep_shallow", "factionId": "deepforge", "name": "浅层·工坊层", "biomeSkin": "underground_strata",
+      "center": [355, 225], "population": 8000000, "baseMonthlyTax": 780000,
+      "neighbors": ["dep_surface", "dep_deep"],
+      "lore": "地下五十至两百米的璀璨溶洞世界，发光矿石模拟昼夜，七大工匠公会与深炉主城皆坐落于此。",
+      "counties": [
+        { "id": "dep_shallow_1", "name": "深炉主城公会区", "tier": "metropolis", "canonicalHolding": "深炉主城", "specialty": "七大公会总部/大师装备量产", "monthlyTax": 600000, "lore": "一百五十米深巨洞壁倒扣的阶梯金字塔奇观，希尔德嘉德与锻炉议会居于塔心。", "holdings": ["深炉主城", "铸甲公会大厅", "精炼精瓶坊", "发光矿穹顶"] },
+        { "id": "dep_shallow_2", "name": "晶菇农洞区", "tier": "town", "canonicalHolding": "蕈光洞", "specialty": "地下食用菌/地脉酿酒", "monthlyTax": 55000, "lore": "以暖湿洞气与精元残液培育巨型菇林，酿出烈度惊人的矮人岩火麦酒。", "holdings": ["蕈光洞", "岩火酒窖", "地下畜栏"] },
+        { "id": "dep_shallow_3", "name": "精密齿轮坊区", "tier": "town", "canonicalHolding": "发条廊", "specialty": "精密弩机/水压机具", "monthlyTax": 45000, "lore": "叮当声永不停歇的机械洞窟，产出全大陆最精密的锁具、保鲜瓶阀与攻城连弩。", "holdings": ["发条廊", "弹簧工坊", "精工校场"] },
+        { "id": "dep_shallow_4", "name": "符文刻蚀洞区", "tier": "town", "canonicalHolding": "铭文堂", "specialty": "AE附魔/保鲜精瓶", "monthlyTax": 45000, "lore": "垄断可保鲜一年以上大师级精瓶的保密工坊区，泄密者即判核心层终身监禁。", "holdings": ["铭文堂", "符晶库", "静室洞"] },
+        { "id": "dep_shallow_5", "name": "石桥军营洞区", "tier": "town", "canonicalHolding": "铁山营", "specialty": "炮锤队训练/坑道防线", "monthlyTax": 35000, "lore": "横跨暗河的十道可炸断石桥，深炉轰鸣炮锤队常年在此举锤苦练。", "holdings": ["铁山营", "断桥闸", "演武窟"] }
+      ]
+    },
+    {
+      "id": "dep_deep", "factionId": "deepforge", "name": "深层·矿脉层", "biomeSkin": "underground_strata",
+      "center": [355, 275], "population": 4000000, "baseMonthlyTax": 420000,
+      "neighbors": ["dep_shallow", "dep_core"],
+      "lore": "地下两百至五百米的炽热矿脉海，天然岩浆河奔涌不息，秘银与深铁在高温熔炉中流淌。",
+      "counties": [
+        { "id": "dep_deep_1", "name": "赤焰坑冶炼区", "tier": "city", "canonicalHolding": "赤焰坑", "specialty": "跨岩浆河冶炼/大陆第一精金", "monthlyTax": 175000, "lore": "横跨天然岩浆河的最热冶炼重镇，赤膊挥锤的矮人丰腴匠女身披汗光与火光。", "holdings": ["赤焰坑主炉", "岩浆吊桥", "深铁精炼库", "散热塔"] },
+        { "id": "dep_deep_2", "name": "秘银深脉区", "tier": "town", "canonicalHolding": "银血窟", "specialty": "顶级秘银主矿", "monthlyTax": 95000, "lore": "闪耀幽蓝冷光的秘银矿洞，每一盎司皆由议会按配额登记造册。", "holdings": ["银血窟", "验银台", "重甲护矿营"] },
+        { "id": "dep_deep_3", "name": "地热蒸气轮区", "tier": "town", "canonicalHolding": "沸脉站", "specialty": "地热能源网中枢", "monthlyTax": 55000, "lore": "引岩浆热汽驱动整座王国升降机与鼓风炉的动力心脏。", "holdings": ["沸脉站", "铜管总阀", "汽轮厅"] },
+        { "id": "dep_deep_4", "name": "深晶采掘区", "tier": "town", "canonicalHolding": "金红裂洞", "specialty": "天然地脉结晶", "monthlyTax": 55000, "lore": "每季稳定开采五至八颗天然地脉结晶，是矮人绝密战略储库。", "holdings": ["金红裂洞", "封晶库", "抗热哨"] },
+        { "id": "dep_deep_5", "name": "暗渊防壁区", "tier": "town", "canonicalHolding": "黑石闸", "specialty": "抵御地底魔物", "monthlyTax": 40000, "lore": "封堵通往未知深渊地底的厚重玄铁闸门，由老兵匠战日夜值守。", "holdings": ["黑石闸", "火油槽", "地底哨"] }
+      ]
+    },
+    {
+      "id": "dep_core", "factionId": "deepforge", "name": "核心层·锻炉之心", "biomeSkin": "underground_strata",
+      "center": [355, 325], "population": 1000000, "baseMonthlyTax": 260000,
+      "neighbors": ["dep_deep"],
+      "lore": "地下五百米之下的矮人圣域，唯最顶尖宗师可踏足，唯一支撑5.0+AE研发的核心层锻炉昼夜轰鸣。",
+      "counties": [
+        { "id": "dep_core_1", "name": "核心层锻炉圣区", "tier": "city", "canonicalHolding": "核心层锻炉", "specialty": "5.5+AE研发圣地/史诗锻造", "monthlyTax": 120000, "lore": "以地心古火与千年秘银导阵铸成的传奇神炉，全大陆唯一可稳定触及5.0+工艺之所。", "holdings": ["核心层锻炉", "宗师密室", "试刃圣台", "锻甲卫营"] },
+        { "id": "dep_core_2", "name": "祖灵殿遗址区", "tier": "town", "canonicalHolding": "祖灵殿", "specialty": "千年神兵博物馆/神话线索", "monthlyTax": 50000, "lore": "陈列历代宗师杰作与失传图纸的地下圣殿，传说藏有独一女皇时代的神话遗物。", "holdings": ["祖灵殿", "古图密库", "守誓碑廊"] },
+        { "id": "dep_core_3", "name": "星铁密矿区", "tier": "town", "canonicalHolding": "陨心脉", "specialty": "超凡合金稀矿", "monthlyTax": 40000, "lore": "远古天陨深埋山心的奇异金属脉，唯用于铸造S级铁壁锻甲卫全甲。", "holdings": ["陨心脉", "精炼密窑", "重锁库"] },
+        { "id": "dep_core_4", "name": "议会金库区", "tier": "town", "canonicalHolding": "七钥厅", "specialty": "七公会联合金库", "monthlyTax": 30000, "lore": "须七大公会会长同时插入秘银钥匙方可开启的帝国级宝库。", "holdings": ["七钥厅", "契约石廊", "铁壁卫岗"] },
+        { "id": "dep_core_5", "name": "禁闭寒炉区", "tier": "town", "canonicalHolding": "哑锤狱", "specialty": "工艺泄密重犯监禁", "monthlyTax": 20000, "lore": "关押试图向外界出卖AE锻造秘法的叛徒，终身不得再见天日。", "holdings": ["哑锤狱", "封口桥", "守狱厅"] }
+      ]
+    },
+    {
+      "id": "sha_swamp", "factionId": "shatterfang", "name": "沼泽腹地", "biomeSkin": "sigh_swamp",
+      "center": [955, 550], "population": 8000000, "baseMonthlyTax": 480000,
+      "neighbors": ["sha_isles", "sha_steppe", "sha_graymarsh", "lov_edge", "was_ashplain"],
+      "lore": "叹息沼泽瘴气蒸腾的湿热核心，雨季四个月泛滥断陆，巨型沼泽蜥、剧毒飞蛇与兽人酋长在此称王。",
+      "counties": [
+        { "id": "sha_swamp_1", "name": "月亮湾漂浮聚落", "tier": "city", "canonicalHolding": "月亮湾", "specialty": "旧船贫民窟/黑市分赃", "monthlyTax": 250000, "lore": "数百艘搁浅破船拼搭的无墙无律水城，奴隶、违禁精瓶与劫掠战利品昼夜流转。", "holdings": ["月亮湾船城", "断桅拍卖场", "兽血酒棚", "暗渠渡"] },
+        { "id": "sha_swamp_2", "name": "红牙营王帐猎场", "tier": "city", "canonicalHolding": "红牙营", "specialty": "兽王常驻大营/沉渊祭坛", "monthlyTax": 95000, "lore": "巨兽骸骨与硬泥夯筑的永久大营，玛露卡偶驻王帐，深处泥潭藏着明珠暗投的沉渊祭坛。", "holdings": ["红牙营", "沉渊祭坛", "黑豹驯栏", "酋长擂台"] },
+        { "id": "sha_swamp_3", "name": "毒牙林沼猎场", "tier": "town", "canonicalHolding": "蛇骨寨", "specialty": "沼泽剧毒提炼/毒矛", "monthlyTax": 50000, "lore": "巫医收集毒牙飞蛇与腐瘴花汁，淬炼令高阶战士麻痹崩心的致命涂毒。", "holdings": ["蛇骨寨", "毒鼎棚", "瘴气渡"] },
+        { "id": "sha_swamp_4", "name": "巨蜥浅滩猎场", "tier": "town", "canonicalHolding": "泥爪营", "specialty": "四米沼泽巨蜥驯育", "monthlyTax": 45000, "lore": "腐沼嚎叫骑手的坐骑摇篮，兽人少女十二岁起便赤身下泥潭搏驯巨蜥。", "holdings": ["泥爪营", "孵蛋滩", "骨栅村"] },
+        { "id": "sha_swamp_5", "name": "西瘴前沿猎场", "tier": "town", "canonicalHolding": "腐木卡", "specialty": "袭扰灰烬营与爱领东缘", "monthlyTax": 40000, "lore": "潜伏着无数专劫探宝队与偷袭花缘边缘的小氏族猎团。", "holdings": ["腐木卡", "潜泥哨", "枯骨滩"] }
+      ]
+    },
+    {
+      "id": "sha_isles", "factionId": "shatterfang", "name": "破碎群岛", "biomeSkin": "sigh_swamp",
+      "center": [1085, 675], "population": 4000000, "baseMonthlyTax": 360000,
+      "neighbors": ["sha_swamp", "sha_steppe"],
+      "lore": "星罗棋布的数百座火山暗礁岛，红潮女王潘多拉六十艘海盗战船穿梭迷雾，专猎西境与南方海路。",
+      "counties": [
+        { "id": "sha_isles_1", "name": "红潮母港群礁", "tier": "city", "canonicalHolding": "猩红锚地", "specialty": "红潮舰队六十战船母港", "monthlyTax": 165000, "lore": "暗礁环伺的天然海盗要塞，潘多拉的赤发与骷髅旗在桅杆林间猎猎狂舞。", "holdings": ["猩红锚地", "潘多拉船堡", "赃货洞窟", "修船湾"] },
+        { "id": "sha_isles_2", "name": "沉船暗礁猎场", "tier": "town", "canonicalHolding": "骸骨礁", "specialty": "拆船铁材/诱航假灯", "monthlyTax": 55000, "lore": "无数触礁商船堆成铁山，海盗水手在此拆铁锻刀、点假灯诱船。", "holdings": ["骸骨礁", "黑灯塔", "拆船棚"] },
+        { "id": "sha_isles_3", "name": "魅海盐岛猎场", "tier": "town", "canonicalHolding": "酒桶岛", "specialty": "烈朗姆酒/水手欢场", "monthlyTax": 50000, "lore": "劫掠归来的女海盗们一掷千金买醉销魂的法外欢场岛。", "holdings": ["酒桶岛", "海妖酒馆", "咸鱼滩"] },
+        { "id": "sha_isles_4", "name": "鲨齿湾猎场", "tier": "town", "canonicalHolding": "鲨牙寨", "specialty": "快艇造船/海兽骨甲", "monthlyTax": 45000, "lore": "专造吃水极浅的掠夺快艇，雨季可逆流直插大陆内河。", "holdings": ["鲨牙寨", "船木林", "浅滩坞"] },
+        { "id": "sha_isles_5", "name": "黑奴礁猎场", "tier": "town", "canonicalHolding": "铁链岛", "specialty": "海上黑市奴隶转运", "monthlyTax": 45000, "lore": "关押海上劫获商旅与崩心女水手的转运礁，高价倒卖至锈铁港与月亮湾。", "holdings": ["铁链岛", "估价台", "礁石堡"] }
+      ]
+    },
+    {
+      "id": "sha_steppe", "factionId": "shatterfang", "name": "东方荒原", "biomeSkin": "sigh_swamp",
+      "center": [1055, 425], "population": 5000000, "baseMonthlyTax": 240000,
+      "neighbors": ["sha_swamp", "sha_isles", "sha_graymarsh"],
+      "lore": "狂风呼啸的赤红砾石荒原，游牧兽人骑射部落逐水草与猎物而居，每年齐聚风嚎台血斗分牧场。",
+      "counties": [
+        { "id": "sha_steppe_1", "name": "风嚎台圣岩猎场", "tier": "city", "canonicalHolding": "风嚎台", "specialty": "年度酋长决斗圣台", "monthlyTax": 75000, "lore": "四十米高的天然赤红孤岩，狂风穿过岩孔如万兽齐嚎，部落以一对一血斗决定牧场归属。", "holdings": ["风嚎台", "血誓岩营", "万帐集", "战鼓丘"] },
+        { "id": "sha_steppe_2", "name": "铁甲犀原猎场", "tier": "town", "canonicalHolding": "重蹄营", "specialty": "铁甲犀与狂暴疣猪驯兽", "monthlyTax": 50000, "lore": "出产皮厚如钢的荒原铁甲犀，是兽人冲垮步兵方阵的活体攻城锤。", "holdings": ["重蹄营", "巨兽围栏", "断草井"] },
+        { "id": "sha_steppe_3", "name": "赤鬃驰道猎场", "tier": "town", "canonicalHolding": "弯弓营", "specialty": "兽人游牧弓骑/皮甲", "monthlyTax": 45000, "lore": "来去如风的弓骑大部，马鞍边总挂着从西边劫来的辉银与丝绸。", "holdings": ["弯弓营", "兽皮坊", "风干泉"] },
+        { "id": "sha_steppe_4", "name": "烈日盐碱猎场", "tier": "town", "canonicalHolding": "白骨井", "specialty": "矿盐/耐渴荒原马", "monthlyTax": 35000, "lore": "几眼珍贵深井维系着荒原东段的生命线，常因争井爆发部落私斗。", "holdings": ["白骨井", "盐石寨", "枯棘营"] },
+        { "id": "sha_steppe_5", "name": "狼烟东岭猎场", "tier": "town", "canonicalHolding": "裂爪营", "specialty": "狼骑斥候/兽骨兵器", "monthlyTax": 35000, "lore": "大陆最东端极荒之岭，传说岭外尽是无边迷雾与远古巨兽。", "holdings": ["裂爪营", "骨匠棚", "东崖哨"] }
+      ]
+    },
+    {
+      "id": "sha_graymarsh", "factionId": "shatterfang", "name": "北境灰沼", "biomeSkin": "sigh_swamp",
+      "center": [915, 315], "population": 3000000, "baseMonthlyTax": 380000,
+      "neighbors": ["sha_swamp", "sha_steppe", "obs_eastfrost", "was_ashplain", "was_evernight"],
+      "lore": "冻土与瘴沼交融的冷雾荒原，盘踞着最凶悍的北境兽人部落，西缘的锈铁港则是全大陆最大的黑市心脏。",
+      "counties": [
+        { "id": "sha_graymarsh_1", "name": "锈铁港黑市共管区", "tier": "city", "canonicalHolding": "锈铁港", "specialty": "大陆最大违禁品黑市", "monthlyTax": 230000, "lore": "海盗、兽人与各国暗商共维铁律的销金窟——只要给够辉银，精瓶、禁忌遗物与名将情报皆有明码标价。", "holdings": ["锈铁港黑市", "暗夜拍卖厅", "走私码头", "佣兵血街"] },
+        { "id": "sha_graymarsh_2", "name": "冻爪部落猎场", "tier": "town", "canonicalHolding": "霜牙营", "specialty": "对黑曜血战精锐", "monthlyTax": 50000, "lore": "常年与霜棘城厮杀而淬炼出的最悍兽人氏族，身披抢来的黑铁残甲。", "holdings": ["霜牙营", "战利品堆", "灰冰渡"] },
+        { "id": "sha_graymarsh_3", "name": "灰泥铁矿猎场", "tier": "town", "canonicalHolding": "泥铁寨", "specialty": "沼铁冶炼/粗刃", "monthlyTax": 35000, "lore": "兽人少数懂得以泥炭土炉炼出黑铁弯刀的工匠聚落。", "holdings": ["泥铁寨", "烟坑坊", "黑河营"] },
+        { "id": "sha_graymarsh_4", "name": "迷雾渡口猎场", "tier": "town", "canonicalHolding": "暗雾营", "specialty": "永夜森林边劫掠", "monthlyTax": 35000, "lore": "伏击自永夜森林与灰烬平原侥幸生还的探宝小队。", "holdings": ["暗雾营", "挂颅林", "苔石寨"] },
+        { "id": "sha_graymarsh_5", "name": "黑羽沼泽猎场", "tier": "town", "canonicalHolding": "鸦巢营", "specialty": "沼泽信鸦/情报贩子", "monthlyTax": 30000, "lore": "训练耐瘴毒黑鸦传递黑市行情，甚至连大势力情报头子也暗中光顾。", "holdings": ["鸦巢营", "毒苇村", "泥桩哨"] }
+      ]
+    },
+    {
+      "id": "sky_windwhisper", "factionId": "skyfree", "name": "风语台", "biomeSkin": "cloud_peaks",
+      "center": [500, 395], "population": 2000000, "baseMonthlyTax": 550000,
+      "neighbors": ["sky_azurecliff", "sky_stormeye", "sky_frostplume", "sky_outerpeaks"],
+      "lore": "海拔六千米云脊之巅，无屋顶白石轻合金神殿直面苍穹，六翼圣主塞拉菲娜与七城长老会静观地面尘嚣。",
+      "counties": [
+        { "id": "sky_windwhisper_1", "name": "风语台峰顶城", "tier": "metropolis", "canonicalHolding": "风语台", "specialty": "天穹观测阵/全陆情报枢机", "monthlyTax": 360000, "lore": "三十米高仲裁风纹柱在烈风中低鸣，俯瞰全大陆军情并交易天价航空专利。", "holdings": ["风语台圣殿", "天穹观测阵", "六翼亲卫巢", "风纹档案塔"] },
+        { "id": "sky_windwhisper_2", "name": "白羽南崖巢群", "tier": "town", "canonicalHolding": "南风巢", "specialty": "高空信使/风纹织羽", "monthlyTax": 55000, "lore": "凿于绝壁阳面的家族悬崖巢穴，以轻盈风丝织造防风战袍。", "holdings": ["南风巢", "晒翼台", "悬崖泉"] },
+        { "id": "sky_windwhisper_3", "name": "晴空镜峰领", "tier": "town", "canonicalHolding": "云镜台", "specialty": "高空望远信号/天气测绘", "monthlyTax": 50000, "lore": "翼民斥候以反光轻合金镜向七城高速传递百里军情。", "holdings": ["云镜台", "光讯哨", "高空栖亭"] },
+        { "id": "sky_windwhisper_4", "name": "圣羽古巢领", "tier": "town", "canonicalHolding": "长老崖", "specialty": "翼民长老会/种源世家", "monthlyTax": 45000, "lore": "翼民最古老的世家悬崖洞窟，珍惜且封闭地守护着稀少男性血脉。", "holdings": ["长老崖", "族谱石窟", "静风廊"] },
+        { "id": "sky_windwhisper_5", "name": "云阶矿壁领", "tier": "town", "canonicalHolding": "轻晶崖", "specialty": "高空轻合金/矿晶初采", "monthlyTax": 40000, "lore": "唯翼民能借上升气流飞抵的峭壁富矿带。", "holdings": ["轻晶崖", "风镐巢", "悬索站"] }
+      ]
+    },
+    {
+      "id": "sky_azurecliff", "factionId": "skyfree", "name": "碧落崖", "biomeSkin": "cloud_peaks",
+      "center": [485, 430], "population": 1000000, "baseMonthlyTax": 180000,
+      "neighbors": ["sky_windwhisper", "sky_stormeye", "sky_outerpeaks", "sun_sunbeam", "sun_westpass"],
+      "lore": "面南背风的温暖绝壁，底层悬崖平台设巨型绳索升降机“着陆场”，是苍穹与地面交易粮酒精元的命门。",
+      "counties": [
+        { "id": "sky_azurecliff_1", "name": "碧落崖外交城", "tier": "city", "canonicalHolding": "碧落崖", "specialty": "唯一地面外交贸易窗口", "monthlyTax": 95000, "lore": "无翼访客搭乘吱呀作响的千尺吊笼升上云端，以粮酒精瓶换取稀世高空矿晶。", "holdings": ["碧落崖主城", "千尺着陆场", "地空交易所", "无翼使馆"] },
+        { "id": "sky_azurecliff_2", "name": "暖风粮仓巢", "tier": "town", "canonicalHolding": "储麦崖", "specialty": "战略备粮洞库", "monthlyTax": 30000, "lore": "储存可供全邦度过两三个月封锁的干燥面粉与腌肉，严防地面断供。", "holdings": ["储麦崖", "冷风粮窟", "吊篮哨"] },
+        { "id": "sky_azurecliff_3", "name": "青翠苔崖领", "tier": "town", "canonicalHolding": "翠壁巢", "specialty": "精元催生崖苔/块根", "monthlyTax": 20000, "lore": "底层翼民向崖壁喷洒稀释精液催生粗劣苔藓与菌类以填饱肚腹。", "holdings": ["翠壁巢", "菌苔坡", "滴水窟"] },
+        { "id": "sky_azurecliff_4", "name": "南翼商栈领", "tier": "town", "canonicalHolding": "蓝羽栈", "specialty": "矿晶鉴定/情报中介", "monthlyTax": 20000, "lore": "专向西境碧潮学院与日石王室兜售高空矿晶与陆地军情简报。", "holdings": ["蓝羽栈", "验晶台", "风信亭"] },
+        { "id": "sky_azurecliff_5", "name": "落云崖哨领", "tier": "town", "canonicalHolding": "俯日哨", "specialty": "监控黄金平原动向", "monthlyTax": 15000, "lore": "晴日可遥望君士坦提娅金顶与铁砧渡商队尘烟的南向观察崖。", "holdings": ["俯日哨", "鹰眼巢", "绝壁亭"] }
+      ]
+    },
+    {
+      "id": "sky_stormeye", "factionId": "skyfree", "name": "暴风眼", "biomeSkin": "cloud_peaks",
+      "center": [465, 385], "population": 1200000, "baseMonthlyTax": 220000,
+      "neighbors": ["sky_windwhisper", "sky_azurecliff", "sky_frostplume", "sky_outerpeaks"],
+      "lore": "两座绝峰间架起长两公里、宽三百米的巨型合金缆绳吊桥工业城，借全年夹道狂风驱动航空工坊。",
+      "counties": [
+        { "id": "sky_stormeye_1", "name": "暴风眼吊桥城", "tier": "city", "canonicalHolding": "暴风眼", "specialty": "4.5航空工程/风力工坊", "monthlyTax": 125000, "lore": "悬空于万丈云渊之上的铁索巨桥，百座风车涡轮驱动全大陆唯一的轻合金精锻。", "holdings": ["暴风眼主桥", "风轮锻造厅", "轻弓总坊", "锚索塔"] },
+        { "id": "sky_stormeye_2", "name": "烈风缆崖领", "tier": "town", "canonicalHolding": "铁锚崖", "specialty": "合金钢缆/风纹护腕", "monthlyTax": 30000, "lore": "吊桥西侧巨锚深凿花岗岩，匠师日夜检修抵御飓风。", "holdings": ["铁锚崖", "绞盘洞", "钢丝坊"] },
+        { "id": "sky_stormeye_3", "name": "啸风试翼领", "tier": "town", "canonicalHolding": "狂流谷", "specialty": "极限俯冲飞行训练", "monthlyTax": 25000, "lore": "乱流最凶险的峡口，年轻翼民在此锤炼抗眩晕与高速急转。", "holdings": ["狂流谷", "试翼台", "疗翼洞"] },
+        { "id": "sky_stormeye_4", "name": "雷云集能领", "tier": "town", "canonicalHolding": "引雷尖", "specialty": "风暴矿晶淬炼", "monthlyTax": 20000, "lore": "借高空雷暴与强AE气流为天射亲卫的矿晶箭矢充能。", "holdings": ["引雷尖", "雷晶塔", "避电窟"] },
+        { "id": "sky_stormeye_5", "name": "东索桥头领", "tier": "town", "canonicalHolding": "顺风坊", "specialty": "轻甲鞣制/滑翔囊", "monthlyTax": 20000, "lore": "为翼民战士裁制极轻贴身风革甲与高空防寒面罩。", "holdings": ["顺风坊", "羽革阁", "东锚堡"] }
+      ]
+    },
+    {
+      "id": "sky_frostplume", "factionId": "skyfree", "name": "霜翎堡", "biomeSkin": "cloud_peaks",
+      "center": [515, 345], "population": 900000, "baseMonthlyTax": 160000,
+      "neighbors": ["sky_windwhisper", "sky_stormeye", "sky_outerpeaks"],
+      "lore": "云脊最北端面朝永冬的军事化雪峰，巢穴皆改造成立体射击阵位，死死盯紧黑曜霸权的远程AE兵器。",
+      "counties": [
+        { "id": "sky_frostplume_1", "name": "霜翎堡雪峰军城", "tier": "city", "canonicalHolding": "霜翎堡", "specialty": "寒流俯冲骑大营/防北中枢", "monthlyTax": 75000, "lore": "终年积雪的北境鹰巢，两千寒流俯冲骑枕戈待旦，随时垂直俯冲撕裂敌阵。", "holdings": ["霜翎堡主城", "俯冲骑校场", "立体箭巢壁", "北望冰塔"] },
+        { "id": "sky_frostplume_2", "name": "冰翼前哨领", "tier": "town", "canonicalHolding": "寒风尖", "specialty": "高空对黑曜侦察", "monthlyTax": 25000, "lore": "冒险越过永冬雪线刺探黑曜远程AE火炮研发进度的孤胆哨峰。", "holdings": ["寒风尖", "雪羽巢", "隐云洞"] },
+        { "id": "sky_frostplume_3", "name": "碎雪箭台领", "tier": "town", "canonicalHolding": "白羽阵", "specialty": "矿晶重箭库存", "monthlyTax": 20000, "lore": "堆满数十万支凝缩AE矿晶箭的高空军械洞库。", "holdings": ["白羽阵", "箭库窟", "磨镞坊"] },
+        { "id": "sky_frostplume_4", "name": "冻云牧崖领", "tier": "town", "canonicalHolding": "雪羊崖", "specialty": "雪崖羊/防寒羽绒", "monthlyTax": 20000, "lore": "放养耐极寒的高山攀壁雪羊，为北境驻军提供肉食与厚毛皮。", "holdings": ["雪羊崖", "暖洞棚", "冰泉巢"] },
+        { "id": "sky_frostplume_5", "name": "凛脊关隘领", "tier": "town", "canonicalHolding": "断云柱", "specialty": "防空警报链", "monthlyTax": 20000, "lore": "矗立在暴风雪云海上的风鸣预警柱，任何地面大军集结皆逃不过其视野。", "holdings": ["断云柱", "鸣笛台", "冷岩巢"] }
+      ]
+    },
+    {
+      "id": "sky_outerpeaks", "factionId": "skyfree", "name": "外围三峰", "biomeSkin": "cloud_peaks",
+      "center": [545, 390], "population": 3900000, "baseMonthlyTax": 390000,
+      "neighbors": ["sky_windwhisper", "sky_azurecliff", "sky_stormeye", "sky_frostplume"],
+      "lore": "晨曦巢、月隐峰、星坠谷三座外围独立城邦，合担苍穹高山牧养、隐秘情报与高空矿晶开采三大命脉。",
+      "counties": [
+        { "id": "sky_outerpeaks_1", "name": "晨曦巢牧峰城", "tier": "city", "canonicalHolding": "晨曦巢", "specialty": "高山飞禽崖羊牧养(四成口粮)", "monthlyTax": 120000, "lore": "朝东迎阳的宽阔高原台地，两米翼展的巨禽与攀壁崖羊成群结队。", "holdings": ["晨曦巢主城", "巨禽牧台", "崖羊坡", "日出苔园"] },
+        { "id": "sky_outerpeaks_2", "name": "月隐峰影城", "tier": "city", "canonicalHolding": "月隐峰", "specialty": "云雾情报侦察中心", "monthlyTax": 100000, "lore": "背阴常年隐于浓云，单巢极度分散，是苍穹最神秘的情报交易暗阁。", "holdings": ["月隐峰主城", "夜翼情报阁", "雾巢群", "无声亭"] },
+        { "id": "sky_outerpeaks_3", "name": "星坠谷矿峰城", "tier": "city", "canonicalHolding": "星坠谷", "specialty": "陨坑高空矿晶主产区", "monthlyTax": 135000, "lore": "远古巨型陨石坑蜂巢矿城，独产令西境魔法学院趋之若鹜的高空矿晶。", "holdings": ["星坠谷主城", "蜂巢矿壁", "星晶精拣坊", "防塌哨"] },
+        { "id": "sky_outerpeaks_4", "name": "东云牧坡领", "tier": "town", "canonicalHolding": "彩霞巢", "specialty": "禽蛋肉干/羽饰", "monthlyTax": 20000, "lore": "面向日石东晖平原的霞光崖壁，盛产耐储存的高山肉干。", "holdings": ["彩霞巢", "风干架", "东眺崖"] },
+        { "id": "sky_outerpeaks_5", "name": "陨缘深窟领", "tier": "town", "canonicalHolding": "碎星洞", "specialty": "稀土星砂/矿工补给", "monthlyTax": 15000, "lore": "星坠谷边缘的深层探矿点，偶有远古坠落金属碎片出土。", "holdings": ["碎星洞", "矿篮站", "碎砾巢"] }
+      ]
+    },
+    {
+      "id": "was_oldroad", "factionId": "wasteland", "name": "帝国旧道走廊", "biomeSkin": "ruined_frontier",
+      "center": [495, 525], "population": 3000000, "baseMonthlyTax": 165000,
+      "neighbors": ["sun_sunbeam", "sun_eastdawn", "sun_southgrain", "sun_westpass", "san_northshield", "wes_inland", "wes_border", "was_ashplain", "was_huntervalley"],
+      "lore": "旧帝国石板官道失修五百年，商队、劫匪联盟、银泪骑士团与无数自立小领主在此犬牙交错，是最经典的白手起家温床。",
+      "counties": [
+        { "id": "was_oldroad_1", "name": "银泪修道院据点带", "tier": "city", "canonicalHolding": "银泪修道院", "specialty": "银泪骑士团总部/帝国遗物", "monthlyTax": 45000, "lore": "旧道中段山丘上的帝国改建坚堡，S级大团长赛蕾妮娅率两千五百骑士坚守旧统、不臣女王。", "holdings": ["银泪修道院", "誓言校场", "遗物圣库", "山下庄"] },
+        { "id": "was_oldroad_2", "name": "旧道十字镇据点带", "tier": "town", "canonicalHolding": "旧道十字镇", "specialty": "两主干线交汇/三佣兵团轮值", "monthlyTax": 40000, "lore": "南北东西商旅交汇的喧嚣集镇，三家佣兵团轮值收保护费，流言、委托与逃兵满街皆是。", "holdings": ["旧道十字镇", "断剑酒馆", "骡马集", "东栅村"] },
+        { "id": "was_oldroad_3", "name": "红棘匪岭据点带", "tier": "town", "canonicalHolding": "劫道坡", "specialty": "旧道劫匪联盟盘踞", "monthlyTax": 25000, "lore": "林密路弯的伏击险段，十余股女匪帮在此拦路收买路钱，亦是起家剿匪立威的首选。", "holdings": ["劫道坡寨", "黑松哨", "破驿村"] },
+        { "id": "was_oldroad_4", "name": "断柱男爵领群", "tier": "town", "canonicalHolding": "灰石男爵堡", "specialty": "数十独立旧贵族残领", "monthlyTax": 30000, "lore": "几十家守着破石塔和几百农奴的旧帝国落魄女男爵互相攻伐，谁拳头硬谁称王。", "holdings": ["灰石男爵堡", "麦溪村", "破塔庄"] },
+        { "id": "was_oldroad_5", "name": "流民荒渡据点带", "tier": "town", "canonicalHolding": "木筏渡", "specialty": "逃兵劳力池/黑市过河", "monthlyTax": 25000, "lore": "避税逃兵、破产农妇与流亡工匠汇成的杂乱渡口，便宜劳力与亡命雇佣兵俯拾皆是。", "holdings": ["木筏渡", "草棚集", "泥岸村"] }
+      ]
+    },
+    {
+      "id": "was_ashplain", "factionId": "wasteland", "name": "灰烬平原遗迹群", "biomeSkin": "ruined_frontier",
+      "center": [815, 515], "population": 500000, "baseMonthlyTax": 95000,
+      "neighbors": ["sun_eastdawn", "lov_edge", "sha_swamp", "sha_graymarsh", "was_oldroad", "was_evernight"],
+      "lore": "黄金平原以东、叹息沼泽以西的无主焦土，遍布残存高浓度AE的旧帝国废墟、游荡魔物与一夜暴富的探宝客。",
+      "counties": [
+        { "id": "was_ashplain_1", "name": "灰烬营前沿带", "tier": "town", "canonicalHolding": "灰烬营", "specialty": "流动探宝大营/黑市销赃", "monthlyTax": 50000, "lore": "随遗迹发掘迁移的万人木栅帐篷城，治安极差，昨夜的酒友今晨可能抢你背包。", "holdings": ["灰烬营", "遗物鉴定棚", "血沙酒场", "西门卡"] },
+        { "id": "was_ashplain_2", "name": "中枢废墟核心带", "tier": "city", "canonicalHolding": "灰烬中枢遗迹", "specialty": "大陆级设施(需清剿修复)", "monthlyTax": 0, "lore": "半塌的旧帝国地脉观测殿，盘踞着强悍魔物群，清剿修复后可撑起5.2级综合AE研发。", "holdings": ["灰烬中枢遗迹", "焦柱广场", "塌陷地下室"] },
+        { "id": "was_ashplain_3", "name": "熔玻璃原遗迹带", "tier": "town", "canonicalHolding": "琉璃坑", "specialty": "高残AE晶渣/古代兵器", "monthlyTax": 15000, "lore": "五百年前失控AE洪流烧出的大片黑亮玻璃地，偶能掘出完好古甲。", "holdings": ["琉璃坑", "拾荒寨", "裂碑哨"] },
+        { "id": "was_ashplain_4", "name": "枯井古道带", "tier": "town", "canonicalHolding": "白灰驿", "specialty": "走私通道/恶龙诡计团暗点", "monthlyTax": 15000, "lore": "通往叹息沼泽的隐蔽灰道，传闻粉毛奶龙的恶龙诡计团常在此交接天价悬赏。", "holdings": ["白灰驿", "枯井寨", "风蚀营"] },
+        { "id": "was_ashplain_5", "name": "兽魔荒垒带", "tier": "town", "canonicalHolding": "断壁营", "specialty": "魔物巢穴/战后AE觉醒热区", "monthlyTax": 15000, "lore": "残存AE浓度极高，在此浴血苦战的部队更容易触发战后AE觉醒进化。", "holdings": ["断壁营", "灰骨坡", "裂地哨"] }
+      ]
+    },
+    {
+      "id": "was_abyssrift", "factionId": "wasteland", "name": "深渊裂谷带", "biomeSkin": "ruined_frontier",
+      "center": [435, 245], "population": 20000, "baseMonthlyTax": 75000,
+      "neighbors": ["obs_southblade", "wes_north", "dep_surface", "was_huntervalley"],
+      "lore": "巨脉东麓至平原西北撕裂大地的漆黑深壑，每季产出八至十二颗野生圣胎地脉结晶，每三颗便以一条矿工性命或崩心为代价。",
+      "counties": [
+        { "id": "was_abyssrift_1", "name": "裂隙采晶营带", "tier": "town", "canonicalHolding": "悬绳采晶营", "specialty": "野生圣胎地脉结晶", "monthlyTax": 35000, "lore": "吊篮悬入百丈裂谷开采金红结晶，暴利与致命AE辐射并存。", "holdings": ["悬绳采晶营", "验晶黑市", "绞盘哨"] },
+        { "id": "was_abyssrift_2", "name": "黑雾峡底带", "tier": "town", "canonicalHolding": "底渊营", "specialty": "裂谷魔物/高纯原矿", "monthlyTax": 15000, "lore": "终年不见日光的谷底岩缝，深渊猎手团常来此清剿爬出地面的变异魔物。", "holdings": ["底渊营", "火把哨", "枯藤梯"] },
+        { "id": "was_abyssrift_3", "name": "东麓走私道带", "tier": "town", "canonicalHolding": "铁绳镇", "specialty": "矮人外逃工匠/私矿销赃", "monthlyTax": 15000, "lore": "深炉山脉与永冬交界的灰色山道，偶尔藏匿着偷渡出山的矮人矿贩。", "holdings": ["铁绳镇", "山洞栈", "断崖村"] },
+        { "id": "was_abyssrift_4", "name": "风啸断层带", "tier": "town", "canonicalHolding": "碎骨坡", "specialty": "伏击险道/雇佣兵藏身处", "monthlyTax": 10000, "lore": "荒凉乱石坡，南北逃犯与小佣兵团常在此避风头。", "holdings": ["碎骨坡", "石垒营", "冷泉洞"] }
+      ]
+    },
+    {
+      "id": "was_evernight", "factionId": "wasteland", "name": "永夜森林", "biomeSkin": "ruined_frontier",
+      "center": [765, 315], "population": 0, "baseMonthlyTax": 25000,
+      "neighbors": ["sun_northshield", "sun_eastdawn", "obs_eastfrost", "sha_graymarsh", "was_ashplain"],
+      "lore": "黄金平原东北绵延数百里的终年浓雾死林，指南针失灵、十去九不回，深处传说埋藏着旧帝国地下密室与虚无回响的秘密。",
+      "counties": [
+        { "id": "was_evernight_1", "name": "迷雾边缘哨带", "tier": "town", "canonicalHolding": "提灯镇", "specialty": "入林向导/古物收购", "monthlyTax": 15000, "lore": "森林外围唯一常住灯火的小聚落，酒馆墙壁挂满失踪探险者的铭牌。", "holdings": ["提灯镇", "绳索铺", "边界塔"] },
+        { "id": "was_evernight_2", "name": "无声古柏林带", "tier": "town", "canonicalHolding": "哑林营", "specialty": "异变古木/虚无回响秘道", "monthlyTax": 10000, "lore": "林中鸟兽绝迹、连脚步声都被浓雾吞噬，大魔女维奥蕾塔的暗线据说熟知一条生路。", "holdings": ["哑林营", "古碑林", "白雾泉"] },
+        { "id": "was_evernight_3", "name": "沉没地下设施带", "tier": "town", "canonicalHolding": "黑门井", "specialty": "传说旧帝国地下密库", "monthlyTax": 0, "lore": "覆满黑苔的巨型金属井盖，隐约传来五百年未曾停歇的低沉地脉脉动。", "holdings": ["黑门井", "断廊口", "雾心碑"] },
+        { "id": "was_evernight_4", "name": "东北暗沼林带", "tier": "town", "canonicalHolding": "腐根洼", "specialty": "极危禁区/魔物巢", "monthlyTax": 0, "lore": "与北境灰沼相接的漆黑泥林，连最狂野的兽人猎手也绕道而行。", "holdings": ["腐根洼", "残甲泥潭", "枯树岭"] }
+      ]
+    },
+    {
+      "id": "was_huntervalley", "factionId": "wasteland", "name": "猎人之谷与过渡荒原", "biomeSkin": "ruined_frontier",
+      "center": [420, 345], "population": 4000000, "baseMonthlyTax": 150000,
+      "neighbors": ["sun_northshield", "obs_southblade", "wes_north", "wes_inland", "was_oldroad", "was_abyssrift"],
+      "lore": "夹在日石、黑曜、西境之间的广袤缓冲荒原与深渊猎手团谷地，自由民、逃兵与猎魔佣兵在此交错求生。",
+      "counties": [
+        { "id": "was_huntervalley_1", "name": "猎人之谷军设带", "tier": "town", "canonicalHolding": "猎人之谷", "specialty": "深渊猎手团总部/正规医疗训练", "monthlyTax": 55000, "lore": "依旧帝国魔物研究废墟而建，千五名C-B级女猎手拥有自由跨境剿魔特权。", "holdings": ["猎人之谷", "魔物解剖塔", "猎手医馆", "谷口栅"] },
+        { "id": "was_huntervalley_2", "name": "磨血带西荒原", "tier": "town", "canonicalHolding": "焦土镇", "specialty": "战利品拾荒/雇佣斥候", "monthlyTax": 30000, "lore": "碎骨关与铁幕要塞血战外延，战后总有胆大的拾荒女队在夜色中搜刮残甲。", "holdings": ["焦土镇", "残甲市", "灰坡村"] },
+        { "id": "was_huntervalley_3", "name": "逃兵自由谷带", "tier": "town", "canonicalHolding": "无旗镇", "specialty": "各国逃兵/廉价老兵招募", "monthlyTax": 35000, "lore": "厌倦了军法与绞架的各国女逃兵在此搭寨立规，只要有粮饷和好首领便肯再披甲。", "holdings": ["无旗镇", "断矛营", "杂粮村"] },
+        { "id": "was_huntervalley_4", "name": "北过渡丘陵带", "tier": "town", "canonicalHolding": "三界村", "specialty": "三方走私/隐秘牧场", "monthlyTax": 30000, "lore": "鸡鸣闻三国的灰色丘陵，最适合低调积蓄力量、暗中练兵的小领主起步。", "holdings": ["三界村", "隐谷庄", "旧堡遗址"] }
+      ]
+    }
+  ]
+}

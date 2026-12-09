@@ -1,0 +1,13 @@
+{
+  "name": "elohia-war-panel",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sync-data": "node build.mjs --sync-only",
+    "build": "node build.mjs",
+    "test": "node tests/verify_engine.mjs",
+    "verify": "node build.mjs && node tests/verify_engine.mjs"
+  },
+  "devDependencies": { "esbuild": "^0.25.12" }
+}

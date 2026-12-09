@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>艾洛希亚 · 酒馆预览</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#131211;color:#e8dfcc;font:15px/1.55 system-ui,sans-serif}main{max-width:1250px;margin:auto;padding:clamp(16px,4vw,48px)}
+h1,h2{font-family:'Noto Serif SC','Songti SC',Georgia,serif;color:#ead4a5;margin:.2em 0 .6em}h1{font-size:clamp(28px,4vw,44px)}h2{font-size:19px}
+header{border-bottom:1px solid #756043;margin-bottom:20px}.layout{display:grid;grid-template-columns:minmax(260px,360px) minmax(0,1fr);gap:18px}
+section,article{padding:15px;border:1px solid #554a38;background:#201c18;border-radius:7px;margin-bottom:12px}
+button{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 12px;background:#302a22;color:#efdfbd;border:1px solid #7b6748;border-radius:4px;cursor:pointer;font:inherit}button:hover{background:#403527}button:focus-visible{outline:2px solid #e2c078}
+pre,.mes_text{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}pre{font-size:13px}small,output{color:#c2b49b}.error{color:#ffaba7}.count{float:right;font:13px system-ui;color:#c4bd9e}
+@media(max-width:720px){.layout{display:flex;flex-direction:column}main{padding:12px}}
+</style></head>
+<body><main><header><h1>艾洛希亚</h1><p>酒馆预览 · 本地聊天与存档</p></header><div class="layout">
+<aside><section><h2>模拟宿主</h2>
+<button id="reset">重置存档并弹开局向导</button><button id="ai">模拟 AI 状态更新与裁决</button><button id="swipe">模拟当前楼层 Swipe</button>
+<button id="delete">模拟删除最后 1 楼</button><button id="battle">战斗演示 · 攻城会战与阵前斗将</button>
+<button id="demo">注入伤俘/装备/商路演示数据</button><button id="mapdemo">地图演示 · 飞地、攻占与行军</button>
+<button id="techdemo">科技树演示 · 奇观与研发验收</button><output id="feedback" role="status"></output></section>
+<section><h2>D0 命运骰池 <span class="count" id="diceCount"></span></h2><pre id="dice"></pre></section>
+<section><h2>elo_status_text <span class="count" id="counter"></span></h2><pre id="status"></pre></section></aside>
+<section><h2>聊天楼层</h2><div id="chat"></div></section></div></main>
+<script>
+(() => {
+  const byId=id=>document.getElementById(id);
+  const events=window.tavern_events=Object.fromEntries(['MESSAGE_RECEIVED','MESSAGE_SWIPED','MESSAGE_EDITED','MESSAGE_DELETED','GENERATION_AFTER_COMMANDS','CHAT_CHANGED'].map(id=>[id,id]));
+  const listeners=new Map(), varsKey='elo_preview_vars', chatKey='elo_preview_chat', prompts=new Map();
+  const greeting={message_id:0,role:'assistant',message:'开局后可在左侧模拟下一楼。',swipes:['开局后可在左侧模拟下一楼。'],swipe_id:0};
+  let messages=JSON.parse(localStorage.getItem(chatKey) || 'null') || [greeting];
+  const getVars=()=>JSON.parse(localStorage.getItem(varsKey) || '{}');
+  function monitor() {
+    const text=getVars().elo_status_text || '', pool=prompts.get('elohia_dice_pool')?.content || '';
+    byId('status').textContent=text || '等待开局';byId('counter').textContent=text.length+' / 1500';
+    byId('counter').style.color=text.length>1500?'#ff8080':'';
+    byId('dice').textContent=pool || '等待生成';byId('diceCount').textContent=pool.length+' / 200';
+  }
+  async function emit(name,payload) { for (const cb of listeners.get(name) || []) await cb(payload); }
+  function render() {
+    byId('chat').replaceChildren(...messages.map(msg=>{
+      const article=document.createElement('article'), label=document.createElement('small'), body=document.createElement('div');
+      article.dataset.messageId=msg.message_id;
+      label.textContent='楼层 '+msg.message_id+'　'+(msg.role==='user'?'玩家':'AI')+'　分支 '+msg.swipe_id;body.className='mes_text';
+      const text=msg.message.replace(/<状态更新>[\s\S]*?<\/状态更新>/g,'');
+      let start=0;
+      for (const m of text.matchAll(/<(裁决|史诗播报)>([\s\S]*?)<\/\1>/g)) {
+        body.append(text.slice(start,m.index));
+        const mount=document.createElement('div');mount.className='elo-card-mount';mount.dataset.eloKind=m[1];
+        mount.textContent=m[2];body.append(mount);start=m.index+m[0].length;
+      }
+      body.append(text.slice(start));article.append(label,body);return article;
+    }));
+    localStorage.setItem(chatKey,JSON.stringify(messages));
+  }
+  function append(text,role='assistant') {
+    const id=messages.length;messages.push({message_id:id,role,message:text,swipes:[text],swipe_id:0});render();return id;
+  }
+  let runPreviewScenario;
+  const helper=window.TavernHelper={
+    registerPreviewScenario(run){runPreviewScenario=run;},
+    getVariables:getVars,replaceVariables(vars){localStorage.setItem(varsKey,JSON.stringify(vars));monitor();},
+    getChatMessages:()=>structuredClone(messages),getLastMessageId:()=>messages.length-1,
+    eventOn(name,cb){if(!listeners.has(name)) listeners.set(name,new Set());listeners.get(name).add(cb);return {stop:()=>listeners.get(name).delete(cb)};},
+    emitMockEvent:emit,injectPrompts(arr,opts){for(const p of arr) prompts.set(p.id,{...p,once:opts.once});monitor();},
+    uninjectPrompts(ids){ids.forEach(id=>prompts.delete(id));monitor();},
+    async triggerSlash(cmd){if(cmd.startsWith('/send ')) append(cmd.slice(6),'user');
+      else if(cmd==='/trigger') await generate('军报已送抵御前，史官将战果收录在案。');}
+  };
+  window.emitMockEvent=emit;
+  const aiText=(gold,rep)=>'领地账册送抵案前。\n<状态更新>\n财务: +'+gold+'\n声望：+'+rep+'\n</状态更新>\n<裁决>\n行动: 稽核账册\nDC: 12\n修正: 社交+2\n骰值: 11 -> 终值 13\n结果: 成功\n详情: 本期税银已核实入账。\n</裁决>\n<史诗播报>\n类型: 领地\n标题: 郡署呈报\n摘要: 新账册已收入领主档案。\n跳转: county:'+ (getVars().elo_save_v2?.player.location.countyId || 'was_oldroad_1')+'\n铭文: 银印留痕。\n</史诗播报>';
+  function battleDemo(){
+    const s=getVars().elo_save_v2, army=s.armies.find(a=>a.ownerFactionId==='player');
+    const hero=army.heroIds.find(id=>s.heroes[id]?.status==='active') || '领主';
+    const guest=Object.values(s.heroes).find(h=>h.source==='canonical' && h.factionId==='player' && h.status==='active')?.id || 'serenia';
+    const foes=['victoria','sevira','brunhilde','ignacia'].filter(id=>id!==guest && (!s.heroes[id] ||
+      (s.heroes[id].factionId!=='player' && s.heroes[id].status==='active')));
+    return generate('<BATTLE_DATA>\nMODE: SIEGE\nADVANTAGE: 3\n[ARMY:PLAYER]\nNAME: '+army.name+
+      '\nHERO: 领主\nHERO: '+hero+'\nSIEGE_ENGINES: 抛石机:2:0.03\n[ARMY:ENEMY]\nNAME: 城门卫队\nHERO: '+(foes[0] || '边城旗手')+
+      '\nUNIT: 长枪兵 | D | 80\nUNIT: 轻骑兵 | E | 60\n</BATTLE_DATA>\n<DUEL_DATA>\n场景: 城门前的客将叫阵\n赌注: 先锋战旗\n我方: '+guest+'\n敌方: '+(foes[1] || '守城将领')+'\n</DUEL_DATA>');
+  }
+  async function generate(text) {
+    await emit(events.GENERATION_AFTER_COMMANDS);
+    const id=append(text);await emit(events.MESSAGE_RECEIVED,id);return '已收到第 '+id+' 楼';
+  }
+  const actions={
+    async techdemo(){
+      await runPreviewScenario((s,engines)=>{
+        if(s.chronicle.some(e=>e.title==='科技树演示准备完成')) return;
+        const lines=['财务: +200000','领地变更 | 郡: wes_harbor_1 | 归属: 玩家 | 方式: 受封'];
+        if(!Object.values(s.heroes).some(h=>h.status==='active' && h.factionId==='player'))
+          lines.push('+英雄 | 姓名: 研发演示官 | 等级: A | 职业: 散兵 | 阵营: 玩家');
+        const {diagnostics}=engines.applyStateUpdates(s,[lines.join('\n')]);
+        if(diagnostics.length) throw Error(diagnostics.join('、'));
+        const buildings=s.territories.wes_harbor_1.buildings;
+        if(!buildings.some(b=>b.buildingId==='sci_academy')) buildings.push({buildingId:'sci_academy',lv:1});
+        for(const id of ['ae_density_surveyor','ae_ley_refinery','ae_volcanic_arsenal']) if(!s.tech.unlockedAe.includes(id)) s.tech.unlockedAe.push(id);
+        s.tech.aeLevel=Math.max(4.6,s.tech.aeLevel);
+        s.chronicle.push({id:crypto.randomUUID(),year:s.time.year,season:s.time.season,category:'tech',title:'科技树演示准备完成',summary:'学院、地脉奇观与研究经费已就绪。',location:'碧潮学院'});
+      });
+      window.__ELOHIA_HOOKS__.openTech('ae_resonance_tower');
+      return '已定位地脉共振观测塔，可选择主持英雄并验收，或切换常规与自由研发。';
+    },
+    async mapdemo(){
+      const province=await runPreviewScenario((s,engines)=>{
+        const old=Object.keys(s.territories).find(id=>s.territories[id].customHoldings.some(h=>h.name==='巡河信标营'));
+        if(old) return old.replace(/_\d+$/,'');
+        const choices=['sun_sunbeam','obs_core','wes_harbor','sha_swamp','san_holy','sky_windwhisper','lov_edge','dep_shallow','was_oldroad'];
+        const enclave=choices.find(id=>engines.resolveProvinceVisual(s,id).ownerFactionId!=='player' && s.territories[id+'_2']?.ownerFactionId!=='player');
+        const capture=choices.find(id=>id!==enclave && s.territories[id+'_1']?.ownerFactionId!=='player');
+        const army=s.armies.find(a=>a.ownerFactionId==='player');
+        if(!enclave || !capture || !army) throw Error('演示需要两个外邦行省及一支己方军团');
+        const changes=['新据点 | 郡: '+enclave+'_2 | 名称: 巡河信标营 | 规模: 营地','领地变更 | 郡: '+capture+'_1 | 归属: 玩家 | 方式: 攻占'];
+        const {diagnostics}=engines.applyStateUpdates(s,[changes.join('\n')]);
+        if(diagnostics.length) throw Error(diagnostics.join('、'));
+        engines.orderArmyMarch(s,army.id,capture+'_1');
+        return enclave;
+      });
+      window.__ELOHIA_HOOKS__.openMap(province);
+      return '已定位巡河飞地。切换封臣或军团图层，可查看新占郡及向该郡进发的军团。';
+    },
+    async demo(){
+      const result=await runPreviewScenario((s,engines)=>{
+        if (s.inventory.items.some(i=>i.source==='preview_2b')) return '本战役已注入演示数据';
+        let countyId=Object.keys(s.territories).find(id=>s.territories[id].controllerType==='direct' && s.territories[id].ownerFactionId==='player');
+        const lines=['财务: +3000','+英雄 | 姓名: 演示使节 | 等级: A | 职业: 长枪兵 | 阵营: 玩家',
+          '+物品 | 名称: 商队银印 | 品质: 卓越 | 槽位: 饰品 | 词条: 优势+2'];
+        if (!countyId) {countyId=s.player.location.countyId;lines.push('领地变更 | 郡: '+countyId+' | 归属: 玩家 | 方式: 受封');}
+        const {diagnostics}=engines.applyStateUpdates(s,[lines.join('\n')]);
+        if (diagnostics.length) throw Error(diagnostics.join('、'));
+        s.inventory.items.at(-1).source='preview_2b';
+        const vip=['victoria','sevira','ignacia'].find(id=>!s.heroes[id] || (s.heroes[id].factionId!=='player' && s.heroes[id].status==='active'));
+        const row={unitName:'边境轻步队',archetype:'轻步兵',tier:'D',quality:'精锐'};
+        engines.ingestBattleCasualties(s,{allyLost:[{...row,count:103}],enemyLost:[{...row,count:503,originFactionId:'sunstone'}],capturedHeroIds:vip?[vip]:[]});
+        if (!s.diplomacy.tradeRoutes.some(r=>r.active)) {
+          const toFactionId=Object.keys(s.diplomacy.relations).find(id=>s.diplomacy.relations[id].stance!=='war');
+          if (toFactionId) engines.openTradeRoute(s,{fromCountyId:countyId,toFactionId,investGold:1000});
+        }
+        return '演示数据已入档，可点测疗养、归顺、圣契、配装和商路结算。';
+      });
+      window.__ELOHIA_APP__.openTab('captives');return result;
+    },
+    reset(){localStorage.removeItem(varsKey);localStorage.removeItem(chatKey);location.reload();},
+    ai:()=>generate(aiText(100,2)),battle:battleDemo,
+    async swipe(){const last=messages.at(-1);if(last.message_id===0 || last.role!=='assistant') return '请先模拟一楼 AI 输出';
+      await emit(events.GENERATION_AFTER_COMMANDS);
+      last.swipe_id=last.swipes.length;last.message=aiText(180+last.swipe_id,3);last.swipes.push(last.message);render();
+      await emit(events.MESSAGE_SWIPED,last.message_id);return '已切换至分支 '+last.swipe_id;},
+    async delete(){if(messages.length<2) return '已经位于开局基线';messages.pop();render();await emit(events.MESSAGE_DELETED,messages.length);return '已回溯至第 '+(messages.length-1)+' 楼';}
+  };
+  for (const [id,fn] of Object.entries(actions)) byId(id).onclick=async()=>{
+    try {if(id!=='reset' && !getVars().elo_save_v2?.meta.initialized) throw Error('请先完成开局向导');
+      byId('feedback').textContent=await fn() || '';} catch(e){byId('feedback').textContent=e.message;}
+  };
+  render();monitor();
+})();
+</script><script src="./dist/elohia_panel.bundle.js"></script></body></html>

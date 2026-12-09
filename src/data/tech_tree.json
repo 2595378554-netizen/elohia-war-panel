@@ -1,0 +1,1513 @@
+{
+  "schemaVersion": "2.0.0",
+  "note": "艾洛希亚2.0双轨科技树主数据合同（第4步冻结定稿）：42个常规文明节点（5时代×5支线）+ 28个AE超自然节点（4流派×7阶）= 70节点，严守14-16世纪中世纪后期至早期火药与AE奇幻画风，9座大陆级奇观联动。",
+  "rules": {
+    "aeFacilityByTarget": [
+      {
+        "maxAe": 4.2,
+        "minFacilityTier": 1,
+        "requireWonder": false,
+        "label": "基础AE工坊(Lv1+)"
+      },
+      {
+        "maxAe": 4.5,
+        "minFacilityTier": 2,
+        "requireWonder": false,
+        "label": "精炼冶坊/魔法学院(Lv2+)"
+      },
+      {
+        "maxAe": 6.0,
+        "minFacilityTier": 2,
+        "requireWonder": true,
+        "label": "须掌控或借用大陆级奇观(4.6+)"
+      }
+    ],
+    "wonderMultiDiscount": {
+      "1": {
+        "costDiscountPct": 0,
+        "specialtyDcBonus": 2
+      },
+      "2": {
+        "costDiscountPct": 30,
+        "specialtyDcBonus": 2
+      },
+      "3": {
+        "costDiscountPct": 50,
+        "specialtyDcBonus": 3
+      },
+      "4": {
+        "costDiscountPct": 60,
+        "specialtyDcBonus": 4
+      }
+    },
+    "wonderSpecialties": {
+      "wonder_imperial_furnace": "leyline",
+      "wonder_abyss_foundry": "armaments",
+      "wonder_worldtree_field": "vitality",
+      "wonder_sanctum_nexus": "vitality",
+      "wonder_azuretide_tower": "leyline",
+      "wonder_core_forge": "armaments",
+      "wonder_sunken_altar": "valkyrie",
+      "wonder_sky_observatory": "valkyrie",
+      "wonder_ash_ruins": "leyline"
+    },
+    "doubleFunding": {
+      "costMult": 2.0,
+      "dcRollBonus": 3
+    },
+    "hostHeroGradeBonus": {
+      "NONE": 0,
+      "D": 0,
+      "C": 1,
+      "B": 1,
+      "A": 2,
+      "S": 3,
+      "SS": 4,
+      "SSS": 4
+    },
+    "academicRoleExtraBonus": 2,
+    "retryRules": {
+      "failStreakBonusPerFail": 2,
+      "maxFailStreakBonus": 6,
+      "defaultRetryCostRatio": 0.35,
+      "legendaryAcademicRetryCostRatio": 0.2
+    },
+    "customResearchTiers": [
+      {
+        "id": "minor",
+        "name": "同代改良",
+        "dc": 12,
+        "cost": 8000,
+        "aeDelta": 0.0,
+        "desc": "基于现有技术改良工艺、器械或地方军政制度。"
+      },
+      {
+        "id": "breakthrough",
+        "name": "跨代突破",
+        "dc": 16,
+        "cost": 25000,
+        "aeDelta": 0.1,
+        "desc": "跨越多领地技术壁垒的创新发明或新型战法。"
+      },
+      {
+        "id": "arcane",
+        "name": "奇技异术",
+        "dc": 19,
+        "cost": 60000,
+        "aeDelta": 0.1,
+        "desc": "融合AE传导、生物炼金或罕见地脉材料的独特造物。"
+      },
+      {
+        "id": "mythic",
+        "name": "禁忌神工",
+        "dc": 22,
+        "cost": 150000,
+        "aeDelta": 0.2,
+        "desc": "撼动大陆格局的古帝国级超自然军工或秘法。"
+      }
+    ]
+  },
+  "civBranches": [
+    {
+      "id": "agri",
+      "name": "农政民生",
+      "icon": "🌾",
+      "row": 0
+    },
+    {
+      "id": "metal",
+      "name": "冶金军备",
+      "icon": "⚒️",
+      "row": 1
+    },
+    {
+      "id": "fort",
+      "name": "城防攻海",
+      "icon": "🏰",
+      "row": 2
+    },
+    {
+      "id": "trade",
+      "name": "商贸财政",
+      "icon": "💰",
+      "row": 3
+    },
+    {
+      "id": "gov",
+      "name": "治术军制",
+      "icon": "🏛️",
+      "row": 4
+    }
+  ],
+  "civEras": [
+    {
+      "era": 1,
+      "name": "时代 I · 铁器封建"
+    },
+    {
+      "era": 2,
+      "name": "时代 II · 骑士与行会"
+    },
+    {
+      "era": 3,
+      "name": "时代 III · 冶金与棱堡"
+    },
+    {
+      "era": 4,
+      "name": "时代 IV · 火药与航海"
+    },
+    {
+      "era": 5,
+      "name": "时代 V · 帝国复兴"
+    }
+  ],
+  "aeBranches": [
+    {
+      "id": "armaments",
+      "name": "AE 武装传导流",
+      "icon": "⚡",
+      "row": 0
+    },
+    {
+      "id": "vitality",
+      "name": "精元与崩心医学流",
+      "icon": "🩸",
+      "row": 1
+    },
+    {
+      "id": "leyline",
+      "name": "地脉与超武工程流",
+      "icon": "🔮",
+      "row": 2
+    },
+    {
+      "id": "valkyrie",
+      "name": "女武神与血脉觉醒流",
+      "icon": "👑",
+      "row": 3
+    }
+  ],
+  "civNodes": [
+    {
+      "id": "civ_curved_plow",
+      "track": "civ",
+      "branch": "agri",
+      "era": 1,
+      "col": 0,
+      "name": "曲辕重犁",
+      "prereqs": [],
+      "cost": 3000,
+      "dc": 9,
+      "effects": {
+        "directTaxPct": 8
+      },
+      "desc": "深耕重土与铁铧改良，全直辖村镇农业月税基础提升 +8%。"
+    },
+    {
+      "id": "civ_three_field",
+      "track": "civ",
+      "branch": "agri",
+      "era": 2,
+      "col": 1,
+      "name": "三圃轮作制",
+      "prereqs": [
+        "civ_curved_plow"
+      ],
+      "cost": 6500,
+      "dc": 11,
+      "effects": {
+        "popGrowthPct": 25
+      },
+      "desc": "冬麦、春豆与休耕轮换，领地季度人口自然增长率 +25%。"
+    },
+    {
+      "id": "civ_water_mill",
+      "track": "civ",
+      "branch": "agri",
+      "era": 2,
+      "col": 2,
+      "name": "水力风车磨坊",
+      "prereqs": [
+        "civ_curved_plow"
+      ],
+      "cost": 7500,
+      "dc": 11,
+      "effects": {
+        "directTaxPct": 6,
+        "famineResistPct": 25
+      },
+      "desc": "水轮与风帆石磨普及，粮食加工增产且抵御灾荒减税。"
+    },
+    {
+      "id": "civ_hardy_crops",
+      "track": "civ",
+      "branch": "agri",
+      "era": 3,
+      "col": 3,
+      "name": "耐寒与高产育种",
+      "prereqs": [
+        "civ_three_field",
+        "civ_water_mill"
+      ],
+      "cost": 15000,
+      "dc": 13,
+      "effects": {
+        "directTaxPct": 10
+      },
+      "desc": "适应永冬南缘与荒原气候的精选良种，全国直辖月税 +10%。"
+    },
+    {
+      "id": "civ_salted_rations",
+      "track": "civ",
+      "branch": "agri",
+      "era": 3,
+      "col": 4,
+      "name": "盐腌与干粮军需",
+      "prereqs": [
+        "civ_water_mill"
+      ],
+      "cost": 14000,
+      "dc": 13,
+      "effects": {
+        "supplyDaysBonus": 15,
+        "armyUpkeepDiscountPct": 4
+      },
+      "desc": "标准化腌肉与硬饼补给，延长远征补给耐受并略降军需损耗。"
+    },
+    {
+      "id": "civ_imperial_canals",
+      "track": "civ",
+      "branch": "agri",
+      "era": 4,
+      "col": 5,
+      "name": "帝国水利运河网",
+      "prereqs": [
+        "civ_hardy_crops"
+      ],
+      "cost": 32000,
+      "dc": 15,
+      "effects": {
+        "devGrowthBonus": 2,
+        "directTaxPct": 8
+      },
+      "desc": "贯通流域的灌溉与漕运水渠，直辖郡每季发展度成长 +2。"
+    },
+    {
+      "id": "civ_census",
+      "track": "civ",
+      "branch": "agri",
+      "era": 4,
+      "col": 6,
+      "name": "全国户籍普查",
+      "prereqs": [
+        "civ_hardy_crops",
+        "civ_salted_rations"
+      ],
+      "cost": 34000,
+      "dc": 15,
+      "effects": {
+        "recruitCapBonusPct": 20
+      },
+      "desc": "清丈丁口与兵役名册，全领地季度征兵上限 +20%。"
+    },
+    {
+      "id": "civ_golden_roads",
+      "track": "civ",
+      "branch": "agri",
+      "era": 5,
+      "col": 7,
+      "name": "黄金官道与驿站体系",
+      "prereqs": [
+        "civ_imperial_canals",
+        "civ_census"
+      ],
+      "cost": 75000,
+      "dc": 17,
+      "effects": {
+        "marchSpeedPct": 30,
+        "tradeProfitPct": 25
+      },
+      "desc": "石板御道与换马驿站遍布疆域，全军行军提速 +30%，商路净利 +25%。"
+    },
+    {
+      "id": "civ_chainmail",
+      "track": "civ",
+      "branch": "metal",
+      "era": 1,
+      "col": 0,
+      "name": "标准化锁子甲",
+      "prereqs": [],
+      "cost": 3500,
+      "dc": 9,
+      "effects": {
+        "armyDefBonusPct": 6
+      },
+      "desc": "铆接钢环批量拉丝制甲，全军基础防御坚韧 +6%。"
+    },
+    {
+      "id": "civ_pike_drill",
+      "track": "civ",
+      "branch": "metal",
+      "era": 1,
+      "col": 1,
+      "name": "重型长矛操典",
+      "prereqs": [],
+      "cost": 3800,
+      "dc": 10,
+      "effects": {
+        "pikeAntiCavBonus": 20
+      },
+      "desc": "四米白蜡木长矛密集队列操典，长枪兵反骑兵杀伤 +20%。"
+    },
+    {
+      "id": "civ_trip_hammer",
+      "track": "civ",
+      "branch": "metal",
+      "era": 2,
+      "col": 2,
+      "name": "水力锻锤冶坊",
+      "prereqs": [
+        "civ_chainmail"
+      ],
+      "cost": 8000,
+      "dc": 11,
+      "effects": {
+        "buildCostDiscountPct": 6,
+        "armyAtkBonusPct": 5
+      },
+      "desc": "水车驱动重锤锻打坯料，建筑与军备铸造降费，全军攻击 +5%。"
+    },
+    {
+      "id": "civ_barding_stirrup",
+      "track": "civ",
+      "branch": "metal",
+      "era": 2,
+      "col": 3,
+      "name": "重骑马铠与马镫",
+      "prereqs": [
+        "civ_chainmail",
+        "civ_pike_drill"
+      ],
+      "cost": 9500,
+      "dc": 12,
+      "effects": {
+        "heavyCavChargeBonus": 20
+      },
+      "desc": "高鞍双镫与全马披甲体系，重骑兵首轮冲击威力 +20%。"
+    },
+    {
+      "id": "civ_gothic_plate",
+      "track": "civ",
+      "branch": "metal",
+      "era": 3,
+      "col": 4,
+      "name": "高炉钢与哥特板甲",
+      "prereqs": [
+        "civ_trip_hammer",
+        "civ_barding_stirrup"
+      ],
+      "cost": 22000,
+      "dc": 14,
+      "effects": {
+        "armyDefBonusPct": 15
+      },
+      "desc": "高炉精炼钢打造带棱槽全身板甲，重步与重骑防御坚韧 +15%。"
+    },
+    {
+      "id": "civ_composite_bow",
+      "track": "civ",
+      "branch": "metal",
+      "era": 3,
+      "col": 5,
+      "name": "复合强弓与钢臂弩",
+      "prereqs": [
+        "civ_trip_hammer"
+      ],
+      "cost": 20000,
+      "dc": 14,
+      "effects": {
+        "rangedPierceBonus": 15,
+        "armyAtkBonusPct": 6
+      },
+      "desc": "绞盘钢臂重弩与角木复合弓量产，远程穿透与杀伤 +15%。"
+    },
+    {
+      "id": "civ_black_powder",
+      "track": "civ",
+      "branch": "metal",
+      "era": 4,
+      "col": 6,
+      "name": "黑火药配方提纯",
+      "prereqs": [
+        "civ_gothic_plate",
+        "civ_composite_bow"
+      ],
+      "cost": 38000,
+      "dc": 16,
+      "effects": {
+        "siegePowerBonus": 10
+      },
+      "desc": "硝石精炼与颗粒化黑火药工艺，解锁火药兵种与重炮前置。"
+    },
+    {
+      "id": "civ_musket_tercio",
+      "track": "civ",
+      "branch": "metal",
+      "era": 4,
+      "col": 7,
+      "name": "火绳枪大方阵",
+      "prereqs": [
+        "civ_black_powder",
+        "civ_pike_drill"
+      ],
+      "cost": 48000,
+      "dc": 17,
+      "effects": {
+        "unlockUnitIds": [
+          "tech_b_musket"
+        ],
+        "rangedPierceBonus": 15
+      },
+      "desc": "长枪护翼与火绳齐射协同，解锁 B 级王牌火枪兵《帝国黑火绳硝烟枪娘》招募。"
+    },
+    {
+      "id": "civ_rifled_arms",
+      "track": "civ",
+      "branch": "metal",
+      "era": 5,
+      "col": 8,
+      "name": "精工链板与线膛前装枪",
+      "prereqs": [
+        "civ_musket_tercio"
+      ],
+      "cost": 90000,
+      "dc": 19,
+      "effects": {
+        "armyAtkBonusPct": 15,
+        "rangedPierceBonus": 20
+      },
+      "desc": "膛线精准长管与复合精钢链板，全军攻击 +15%，解锁战棋远程破甲金卡。"
+    },
+    {
+      "id": "civ_stone_towers",
+      "track": "civ",
+      "branch": "fort",
+      "era": 1,
+      "col": 0,
+      "name": "石砌箭塔与护城河",
+      "prereqs": [],
+      "cost": 3200,
+      "dc": 9,
+      "effects": {
+        "fortLevelBonus": 1
+      },
+      "desc": "加固外郭箭楼与深水壕沟，全直辖领地基础城防等级 +1。"
+    },
+    {
+      "id": "civ_trebuchet",
+      "track": "civ",
+      "branch": "fort",
+      "era": 2,
+      "col": 1,
+      "name": "配重抛石机",
+      "prereqs": [
+        "civ_stone_towers"
+      ],
+      "cost": 8500,
+      "dc": 11,
+      "effects": {
+        "siegePowerBonus": 6
+      },
+      "desc": "巨型配重石弹投射机械，攻城器械压制倍率 +6%。"
+    },
+    {
+      "id": "civ_battering_ram",
+      "track": "civ",
+      "branch": "fort",
+      "era": 2,
+      "col": 2,
+      "name": "包铁冲城锤与攻城塔",
+      "prereqs": [
+        "civ_stone_towers"
+      ],
+      "cost": 9000,
+      "dc": 12,
+      "effects": {
+        "siegePowerBonus": 8
+      },
+      "desc": "湿牛皮覆顶的移动云塔与撞锤，大幅提升登城破门效率。"
+    },
+    {
+      "id": "civ_mining_sap",
+      "track": "civ",
+      "branch": "fort",
+      "era": 3,
+      "col": 3,
+      "name": "地道爆破工程",
+      "prereqs": [
+        "civ_trebuchet",
+        "civ_battering_ram"
+      ],
+      "cost": 18000,
+      "dc": 14,
+      "effects": {
+        "siegePowerBonus": 12
+      },
+      "desc": "工兵坑道掘进塌墙术，攻城战解锁破墙奇策牌。"
+    },
+    {
+      "id": "civ_caravel",
+      "track": "civ",
+      "branch": "fort",
+      "era": 3,
+      "col": 4,
+      "name": "卡拉维尔远洋快船",
+      "prereqs": [
+        "civ_stone_towers"
+      ],
+      "cost": 19000,
+      "dc": 14,
+      "effects": {
+        "marchSpeedPct": 10,
+        "tradeProfitPct": 12
+      },
+      "desc": "三角帆与深龙骨远航帆船，沿海调兵提速 +10%，海贸利润 +12%。"
+    },
+    {
+      "id": "civ_black_mortar",
+      "track": "civ",
+      "branch": "fort",
+      "era": 4,
+      "col": 5,
+      "name": "黑火药臼炮",
+      "prereqs": [
+        "civ_mining_sap",
+        "civ_black_powder"
+      ],
+      "cost": 42000,
+      "dc": 16,
+      "effects": {
+        "siegePowerBonus": 18
+      },
+      "desc": "高抛曲射青铜臼炮轰碎高耸石墙，攻城压制力 +18%。"
+    },
+    {
+      "id": "civ_star_fort",
+      "track": "civ",
+      "branch": "fort",
+      "era": 4,
+      "col": 6,
+      "name": "星形棱堡要塞",
+      "prereqs": [
+        "civ_mining_sap"
+      ],
+      "cost": 44000,
+      "dc": 16,
+      "effects": {
+        "fortLevelBonus": 2,
+        "siegeDefBonusPct": 30
+      },
+      "desc": "低矮斜坡棱角交叉火力要塞，全直辖城防 +2，守城防御再 +30%。"
+    },
+    {
+      "id": "civ_galleon",
+      "track": "civ",
+      "branch": "fort",
+      "era": 5,
+      "col": 7,
+      "name": "盖伦重炮战舰",
+      "prereqs": [
+        "civ_caravel",
+        "civ_black_mortar"
+      ],
+      "cost": 88000,
+      "dc": 18,
+      "effects": {
+        "tradeProfitPct": 20,
+        "siegePowerBonus": 15
+      },
+      "desc": "多层侧舷火炮海洋巨舰，掌控西海航权并支援沿海攻城炮击。"
+    },
+    {
+      "id": "civ_weights_measures",
+      "track": "civ",
+      "branch": "trade",
+      "era": 1,
+      "col": 0,
+      "name": "统一度量衡",
+      "prereqs": [],
+      "cost": 2800,
+      "dc": 9,
+      "effects": {
+        "tradeProfitPct": 10
+      },
+      "desc": "统一尺斗衡器与集市抽检，常设商路基础利润 +10%。"
+    },
+    {
+      "id": "civ_double_entry",
+      "track": "civ",
+      "branch": "trade",
+      "era": 2,
+      "col": 1,
+      "name": "复式记账法",
+      "prereqs": [
+        "civ_weights_measures"
+      ],
+      "cost": 7000,
+      "dc": 11,
+      "effects": {
+        "tradeProfitPct": 20
+      },
+      "desc": "借贷平衡账簿杜绝税吏中饱，常设商路与商业收益 +20%。"
+    },
+    {
+      "id": "civ_guild_charter",
+      "track": "civ",
+      "branch": "trade",
+      "era": 2,
+      "col": 2,
+      "name": "城市行会特许状",
+      "prereqs": [
+        "civ_weights_measures"
+      ],
+      "cost": 8000,
+      "dc": 11,
+      "effects": {
+        "directTaxPct": 12,
+        "tradeRouteSlots": 1
+      },
+      "desc": "授予商帮特许自治权换取丰厚市税，直辖月税 +12%，常设商路上限 +1。"
+    },
+    {
+      "id": "civ_bills_exchange",
+      "track": "civ",
+      "branch": "trade",
+      "era": 3,
+      "col": 3,
+      "name": "汇票与跨国钱庄",
+      "prereqs": [
+        "civ_double_entry",
+        "civ_guild_charter"
+      ],
+      "cost": 18000,
+      "dc": 13,
+      "effects": {
+        "tradeProfitPct": 15,
+        "tradeRiskReduce": 1
+      },
+      "desc": "纸面汇票异地承兑减少运银风险，商路利润 +15%，风险 DC -1。"
+    },
+    {
+      "id": "civ_caravan_insurance",
+      "track": "civ",
+      "branch": "trade",
+      "era": 3,
+      "col": 4,
+      "name": "海运与商队保险",
+      "prereqs": [
+        "civ_double_entry"
+      ],
+      "cost": 16000,
+      "dc": 13,
+      "effects": {
+        "tradeRiskReduce": 2
+      },
+      "desc": "多商会联保共担风浪劫掠，常设商路风险检定 DC -2。"
+    },
+    {
+      "id": "civ_charter_company",
+      "track": "civ",
+      "branch": "trade",
+      "era": 4,
+      "col": 5,
+      "name": "特许贸易垄断公司",
+      "prereqs": [
+        "civ_bills_exchange",
+        "civ_caravan_insurance"
+      ],
+      "cost": 38000,
+      "dc": 15,
+      "effects": {
+        "tradeRouteSlots": 2,
+        "tradeProfitPct": 25
+      },
+      "desc": "组建武装远洋贸易公司，商路槽位 +2，贸易利润再 +25%。"
+    },
+    {
+      "id": "civ_national_bonds",
+      "track": "civ",
+      "branch": "trade",
+      "era": 4,
+      "col": 6,
+      "name": "国家公债体系",
+      "prereqs": [
+        "civ_bills_exchange"
+      ],
+      "cost": 36000,
+      "dc": 15,
+      "effects": {
+        "directTaxPct": 10,
+        "buildCostDiscountPct": 8
+      },
+      "desc": "以国库信誉发行长期低息债券，降低基建融资压力与财政波动。"
+    },
+    {
+      "id": "civ_imperial_mint",
+      "track": "civ",
+      "branch": "trade",
+      "era": 5,
+      "col": 7,
+      "name": "帝国中央铸币局",
+      "prereqs": [
+        "civ_charter_company",
+        "civ_national_bonds"
+      ],
+      "cost": 95000,
+      "dc": 18,
+      "effects": {
+        "directTaxPct": 25,
+        "tradeProfitPct": 20
+      },
+      "desc": "打破日石辉银铸币垄断，全国财税总收入 +25%，贸易利润 +20%。"
+    },
+    {
+      "id": "civ_written_law",
+      "track": "civ",
+      "branch": "gov",
+      "era": 1,
+      "col": 0,
+      "name": "成文领地法典",
+      "prereqs": [],
+      "cost": 3000,
+      "dc": 9,
+      "effects": {
+        "publicOrderBonus": 10,
+        "separatismDecayBonus": 2
+      },
+      "desc": "明确赋税刑律与领主仲裁权，领地治安 +10，分离主义消退 +2/季。"
+    },
+    {
+      "id": "civ_feudal_contract",
+      "track": "civ",
+      "branch": "gov",
+      "era": 2,
+      "col": 1,
+      "name": "封建封臣契约",
+      "prereqs": [
+        "civ_written_law"
+      ],
+      "cost": 7500,
+      "dc": 11,
+      "effects": {
+        "vassalTributeBonusPct": 20
+      },
+      "desc": "规范附庸纳贡与兵役义务，封臣上缴贡赋效率 +20%。"
+    },
+    {
+      "id": "civ_spy_network",
+      "track": "civ",
+      "branch": "gov",
+      "era": 2,
+      "col": 2,
+      "name": "情报密探网络",
+      "prereqs": [
+        "civ_written_law"
+      ],
+      "cost": 8500,
+      "dc": 12,
+      "effects": {
+        "intelErrorReduce": 10,
+        "fogRevealRadius": 1
+      },
+      "desc": "跨省暗桩与密文驿信网，战争迷雾视野 +1 跳，情报误差 -10%。"
+    },
+    {
+      "id": "civ_standing_pay",
+      "track": "civ",
+      "branch": "gov",
+      "era": 3,
+      "col": 3,
+      "name": "常备军俸禄制",
+      "prereqs": [
+        "civ_feudal_contract"
+      ],
+      "cost": 20000,
+      "dc": 14,
+      "effects": {
+        "armyUpkeepDiscountPct": 15
+      },
+      "desc": "统一军饷与后勤采买取代层层克扣，全军月维持费 -15%。"
+    },
+    {
+      "id": "civ_embassies",
+      "track": "civ",
+      "branch": "gov",
+      "era": 3,
+      "col": 4,
+      "name": "常驻外交使馆",
+      "prereqs": [
+        "civ_spy_network"
+      ],
+      "cost": 18000,
+      "dc": 13,
+      "effects": {
+        "diploDcBonus": 2,
+        "intelErrorReduce": 5
+      },
+      "desc": "互派常驻宫廷使节团，外交检定 +2，情报误差再 -5%。"
+    },
+    {
+      "id": "civ_royal_academies",
+      "track": "civ",
+      "branch": "gov",
+      "era": 4,
+      "col": 5,
+      "name": "皇家军事学院体系",
+      "prereqs": [
+        "civ_standing_pay"
+      ],
+      "cost": 40000,
+      "dc": 16,
+      "effects": {
+        "trainSeasonCut": 1,
+        "recruitCapBonusPct": 15
+      },
+      "desc": "标准化军官教习与晋升操场，兵种训练工期缩短 1 季（最低 1 季）。"
+    },
+    {
+      "id": "civ_general_staff",
+      "track": "civ",
+      "branch": "gov",
+      "era": 4,
+      "col": 6,
+      "name": "战时参谋总署",
+      "prereqs": [
+        "civ_standing_pay",
+        "civ_embassies"
+      ],
+      "cost": 45000,
+      "dc": 16,
+      "effects": {
+        "battleStartHandBonus": 1,
+        "marchSpeedPct": 10
+      },
+      "desc": "建立战区推演沙盘与参谋团，肉鸽战棋每回合初始手牌 +1。"
+    },
+    {
+      "id": "civ_central_provinces",
+      "track": "civ",
+      "branch": "gov",
+      "era": 5,
+      "col": 7,
+      "name": "帝国中央行省制",
+      "prereqs": [
+        "civ_royal_academies",
+        "civ_general_staff"
+      ],
+      "cost": 85000,
+      "dc": 18,
+      "effects": {
+        "directDomainCapBonus": 3,
+        "separatismDecayBonus": 5
+      },
+      "desc": "直属行省官僚体系成型，直辖上限 +3，解锁中央总督制，分离主义消退 +5/季。"
+    },
+    {
+      "id": "civ_total_mobilization",
+      "track": "civ",
+      "branch": "gov",
+      "era": 5,
+      "col": 8,
+      "name": "总动员征召法案",
+      "prereqs": [
+        "civ_central_provinces"
+      ],
+      "cost": 90000,
+      "dc": 18,
+      "effects": {
+        "recruitCapBonusPct": 35,
+        "armyUpkeepDiscountPct": 8
+      },
+      "desc": "帝国危局全面动员法令，全国季度征兵上限 +35%，战时军费再 -8%。"
+    }
+  ],
+  "aeNodes": [
+    {
+      "id": "ae_conduit_stockings",
+      "track": "ae",
+      "branch": "armaments",
+      "tier": 1,
+      "col": 0,
+      "aeReq": 4.0,
+      "aeGrant": 0.1,
+      "wonderReq": false,
+      "name": "高导 AE 战衣与战斗丝袜",
+      "prereqs": [],
+      "cost": 6000,
+      "dc": 11,
+      "effects": {
+        "armyAtkBonusPct": 6,
+        "armyDefBonusPct": 4
+      },
+      "desc": "银丝与高导魔纹织就的贴身武装衬层，提升全军 AE 传导效率。"
+    },
+    {
+      "id": "ae_submission_sigil",
+      "track": "ae",
+      "branch": "armaments",
+      "tier": 2,
+      "col": 1,
+      "aeReq": 4.1,
+      "aeGrant": 0.1,
+      "wonderReq": false,
+      "name": "屈从符印束缚增幅",
+      "prereqs": [
+        "ae_conduit_stockings"
+      ],
+      "cost": 12000,
+      "dc": 13,
+      "effects": {
+        "captiveConvertPct": 12,
+        "battleMoraleDmgPct": 10
+      },
+      "desc": "以微弱精神谐振刻印战甲纹章，战棋对敌崩心压制 +10%，俘虏驯化 +12%。"
+    },
+    {
+      "id": "ae_obsidian_blade",
+      "track": "ae",
+      "branch": "armaments",
+      "tier": 3,
+      "col": 2,
+      "aeReq": 4.2,
+      "aeGrant": 0.1,
+      "wonderReq": false,
+      "name": "黑曜石吸能刃具",
+      "prereqs": [
+        "ae_submission_sigil"
+      ],
+      "cost": 22000,
+      "dc": 14,
+      "effects": {
+        "armyAtkBonusPct": 10
+      },
+      "desc": "火山黑曜石刃口在交锋中汲取敌方 AE 护盾，全军攻击 +10%。"
+    },
+    {
+      "id": "ae_mithril_plates",
+      "track": "ae",
+      "branch": "armaments",
+      "tier": 4,
+      "col": 3,
+      "aeReq": 4.3,
+      "aeGrant": 0.1,
+      "wonderReq": false,
+      "name": "秘银 AE 纹章甲片",
+      "prereqs": [
+        "ae_obsidian_blade"
+      ],
+      "cost": 35000,
+      "dc": 15,
+      "effects": {
+        "armyDefBonusPct": 12
+      },
+      "desc": "深炉秘银丝镶嵌胸甲护腿，大幅增强重甲与战姬抗崩心防御。"
+    },
+    {
+      "id": "ae_valkyrie_frame",
+      "track": "ae",
+      "branch": "armaments",
+      "tier": 5,
+      "col": 4,
+      "aeReq": 4.4,
+      "aeGrant": 0.1,
+      "wonderReq": false,
+      "name": "超导战姬轻量化框架",
+      "prereqs": [
+        "ae_mithril_plates"
+      ],
+      "cost": 55000,
+      "dc": 17,
+      "effects": {
+        "marchSpeedPct": 15,
+        "armyAtkBonusPct": 10
+      },
+      "desc": "减重增导的关节支撑结构，令高速突击与闪避机动大幅跃升。"
+    },
+    {
+      "id": "ae_ley_longbow",
+      "track": "ae",
+      "branch": "armaments",
+      "tier": 6,
+      "col": 5,
+      "aeReq": 4.6,
+      "aeGrant": 0.2,
+      "wonderReq": true,
+      "name": "地脉充能裂空弓",
+      "prereqs": [
+        "ae_valkyrie_frame"
+      ],
+      "cost": 95000,
+      "dc": 19,
+      "effects": {
+        "rangedPierceBonus": 25,
+        "armyAtkBonusPct": 12
+      },
+      "desc": "借助大陆级奇观充能的晶化长弓与重箭，贯穿圣骑士重盾（4.6+ 需奇观）。"
+    },
+    {
+      "id": "ae_queen_resonance_arms",
+      "track": "ae",
+      "branch": "armaments",
+      "tier": 7,
+      "col": 6,
+      "aeReq": 4.8,
+      "aeGrant": 0.2,
+      "wonderReq": true,
+      "name": "女王级 AE 共鸣武装",
+      "prereqs": [
+        "ae_ley_longbow"
+      ],
+      "cost": 160000,
+      "dc": 21,
+      "effects": {
+        "armyAtkBonusPct": 20,
+        "armyDefBonusPct": 20
+      },
+      "desc": "以王室级魔晶打造的传说共振兵装，全军攻防同步飙升 +20%（4.8+ 需奇观）。"
+    },
+    {
+      "id": "ae_field_sanatorium",
+      "track": "ae",
+      "branch": "vitality",
+      "tier": 1,
+      "col": 0,
+      "aeReq": 4.0,
+      "aeGrant": 0.1,
+      "wonderReq": false,
+      "name": "战地精元疗养营",
+      "prereqs": [],
+      "cost": 5500,
+      "dc": 11,
+      "effects": {
+        "woundedRecoverPct": 30
+      },
+      "desc": "战后即时稀释精元滴注与暖棚护理，全帝国疗养院季康复额度 +30%。"
+    },
+    {
+      "id": "ae_calm_incense",
+      "track": "ae",
+      "branch": "vitality",
+      "tier": 2,
+      "col": 1,
+      "aeReq": 4.1,
+      "aeGrant": 0.1,
+      "wonderReq": false,
+      "name": "崩心防线镇静熏香",
+      "prereqs": [
+        "ae_field_sanatorium"
+      ],
+      "cost": 11000,
+      "dc": 12,
+      "effects": {
+        "publicOrderBonus": 8,
+        "battleMoraleDefPct": 15
+      },
+      "desc": "冷杉草药与微晶熏烟稳定神志，战棋我方精神防线抗损 +15%。"
+    },
+    {
+      "id": "ae_taming_protocol",
+      "track": "ae",
+      "branch": "vitality",
+      "tier": 3,
+      "col": 2,
+      "aeReq": 4.2,
+      "aeGrant": 0.1,
+      "wonderReq": false,
+      "name": "高效俘虏驯化营",
+      "prereqs": [
+        "ae_calm_incense"
+      ],
+      "cost": 20000,
+      "dc": 14,
+      "effects": {
+        "captiveConvertPct": 20
+      },
+      "desc": "结合心理安抚与精元供给的阶梯归化流程，战俘收编转化率 +20%。"
+    },
+    {
+      "id": "ae_worldtree_pollen",
+      "track": "ae",
+      "branch": "vitality",
+      "tier": 4,
+      "col": 3,
+      "aeReq": 4.3,
+      "aeGrant": 0.1,
+      "wonderReq": false,
+      "name": "世界树花粉舒缓剂",
+      "prereqs": [
+        "ae_taming_protocol"
+      ],
+      "cost": 32000,
+      "dc": 15,
+      "effects": {
+        "heroRecoverCutSeasons": 1,
+        "separatismDecayBonus": 3
+      },
+      "desc": "提纯南方密林花粉精华，重伤英雄休养缩短 1 季，分离主义消退 +3/季。"
+    },
+    {
+      "id": "ae_pure_extraction",
+      "track": "ae",
+      "branch": "vitality",
+      "tier": 5,
+      "col": 4,
+      "aeReq": 4.5,
+      "aeGrant": 0.1,
+      "wonderReq": false,
+      "name": "高纯精元萃取法阵",
+      "prereqs": [
+        "ae_worldtree_pollen"
+      ],
+      "cost": 52000,
+      "dc": 17,
+      "effects": {
+        "woundedRecoverPct": 50,
+        "directTaxPct": 10
+      },
+      "desc": "无损耗提纯采集馆高阶精瓶，康复额度大增并提升精瓶税入。"
+    },
+    {
+      "id": "ae_holy_womb_nursery",
+      "track": "ae",
+      "branch": "vitality",
+      "tier": 6,
+      "col": 5,
+      "aeReq": 4.6,
+      "aeGrant": 0.2,
+      "wonderReq": true,
+      "name": "圣胎育婴与血脉温床",
+      "prereqs": [
+        "ae_pure_extraction"
+      ],
+      "cost": 90000,
+      "dc": 19,
+      "effects": {
+        "popGrowthPct": 40,
+        "recruitCapBonusPct": 20
+      },
+      "desc": "以奇观地脉滋养领地母婴与新生高潜力女战士，人口与兵源爆发成长（4.6+ 需奇观）。"
+    },
+    {
+      "id": "ae_solar_reverse_absorb",
+      "track": "ae",
+      "branch": "vitality",
+      "tier": 7,
+      "col": 6,
+      "aeReq": 4.9,
+      "aeGrant": 0.2,
+      "wonderReq": true,
+      "name": "烈阳/星辰逆吸收体魄法",
+      "prereqs": [
+        "ae_holy_womb_nursery"
+      ],
+      "cost": 155000,
+      "dc": 21,
+      "effects": {
+        "battleMoraleDmgPct": 25,
+        "woundedRecoverPct": 80
+      },
+      "desc": "令高阶精元在交锋与滋养中双向共鸣回流，大幅强化领主威压与全军恢复（4.9+ 需奇观）。"
+    },
+    {
+      "id": "ae_density_surveyor",
+      "track": "ae",
+      "branch": "leyline",
+      "tier": 1,
+      "col": 0,
+      "aeReq": 4.0,
+      "aeGrant": 0.1,
+      "wonderReq": false,
+      "name": "AE 浓度勘测仪",
+      "prereqs": [],
+      "cost": 6500,
+      "dc": 11,
+      "effects": {
+        "techCostDiscountPct": 6,
+        "intelErrorReduce": 5
+      },
+      "desc": "黄铜晶镜测绘地脉节点与秘银矿脉，后续科技研发费用 -6%。"
+    },
+    {
+      "id": "ae_ley_refinery",
+      "track": "ae",
+      "branch": "leyline",
+      "tier": 2,
+      "col": 1,
+      "aeReq": 4.1,
+      "aeGrant": 0.1,
+      "wonderReq": false,
+      "name": "地脉结晶精炼炉",
+      "prereqs": [
+        "ae_density_surveyor"
+      ],
+      "cost": 14000,
+      "dc": 13,
+      "effects": {
+        "directTaxPct": 8,
+        "techDcBonus": 1
+      },
+      "desc": "将粗矿魔晶熔铸为稳定工业级结晶，全国月税 +8%，研发检定 +1。"
+    },
+    {
+      "id": "ae_volcanic_arsenal",
+      "track": "ae",
+      "branch": "leyline",
+      "tier": 3,
+      "col": 2,
+      "aeReq": 4.3,
+      "aeGrant": 0.1,
+      "wonderReq": false,
+      "name": "地热军工锻造坊",
+      "prereqs": [
+        "ae_ley_refinery"
+      ],
+      "cost": 26000,
+      "dc": 15,
+      "effects": {
+        "buildCostDiscountPct": 10,
+        "siegePowerBonus": 10
+      },
+      "desc": "引地脉热泉驱动大型锻炉，全国建筑造价 -10%，攻城器械威力 +10%。"
+    },
+    {
+      "id": "ae_resonance_tower",
+      "track": "ae",
+      "branch": "leyline",
+      "tier": 4,
+      "col": 3,
+      "aeReq": 4.6,
+      "aeGrant": 0.2,
+      "wonderReq": true,
+      "name": "4.6 地脉共振观测塔",
+      "prereqs": [
+        "ae_volcanic_arsenal"
+      ],
+      "cost": 75000,
+      "dc": 18,
+      "effects": {
+        "fogRevealRadius": 2,
+        "techDcBonus": 2
+      },
+      "desc": "连接奇观地脉的宏伟共振高塔，迷雾视野 +2 跳，研发检定 +2（4.6+ 需奇观）。"
+    },
+    {
+      "id": "ae_psywave_turret",
+      "track": "ae",
+      "branch": "leyline",
+      "tier": 5,
+      "col": 4,
+      "aeReq": 4.8,
+      "aeGrant": 0.2,
+      "wonderReq": true,
+      "name": "4.8 精神波压制炮塔",
+      "prereqs": [
+        "ae_resonance_tower"
+      ],
+      "cost": 110000,
+      "dc": 19,
+      "effects": {
+        "fortLevelBonus": 2,
+        "battleMoraleDmgPct": 20
+      },
+      "desc": "要塞顶端晶柱向外扩散低频崩心波，全直辖城防 +2，守城崩心杀伤 +20%（4.8+ 需奇观）。"
+    },
+    {
+      "id": "ae_ley_siege_cannon",
+      "track": "ae",
+      "branch": "leyline",
+      "tier": 6,
+      "col": 5,
+      "aeReq": 5.0,
+      "aeGrant": 0.2,
+      "wonderReq": true,
+      "name": "5.0 AE 地脉共振攻城炮",
+      "prereqs": [
+        "ae_psywave_turret"
+      ],
+      "cost": 165000,
+      "dc": 21,
+      "effects": {
+        "siegePowerBonus": 35,
+        "armyAtkBonusPct": 15
+      },
+      "desc": "古帝国禁忌级别的车载魔晶轰城巨炮，无视常规石墙防御（5.0+ 需奇观）。"
+    },
+    {
+      "id": "ae_imperial_ley_matrix",
+      "track": "ae",
+      "branch": "leyline",
+      "tier": 7,
+      "col": 6,
+      "aeReq": 5.2,
+      "aeGrant": 0.3,
+      "wonderReq": true,
+      "name": "5.5 帝国中枢地脉矩阵",
+      "prereqs": [
+        "ae_ley_siege_cannon"
+      ],
+      "cost": 260000,
+      "dc": 23,
+      "effects": {
+        "directTaxPct": 30,
+        "techCostDiscountPct": 20,
+        "armyAtkBonusPct": 15
+      },
+      "desc": "串联全大陆奇观的终极帝国地脉中枢，再现千年前独一女皇盛世（5.2+ 需奇观）。"
+    },
+    {
+      "id": "ae_evolve_catalyst",
+      "track": "ae",
+      "branch": "valkyrie",
+      "tier": 1,
+      "col": 0,
+      "aeReq": 4.0,
+      "aeGrant": 0.1,
+      "wonderReq": false,
+      "name": "战后 AE 觉醒催化仪",
+      "prereqs": [],
+      "cost": 7000,
+      "dc": 12,
+      "effects": {
+        "battleEvolveRateBonus": 3
+      },
+      "desc": "收集大战余韵中的炽烈魔素催化战后蜕变，部队战后进化基础率 +3%。"
+    },
+    {
+      "id": "ae_body_polarization",
+      "track": "ae",
+      "branch": "valkyrie",
+      "tier": 2,
+      "col": 1,
+      "aeReq": 4.1,
+      "aeGrant": 0.1,
+      "wonderReq": false,
+      "name": "三体态极化引导操典",
+      "prereqs": [
+        "ae_evolve_catalyst"
+      ],
+      "cost": 15000,
+      "dc": 13,
+      "effects": {
+        "armyAtkBonusPct": 6,
+        "armyDefBonusPct": 6
+      },
+      "desc": "针对丰腴、战姬、玲珑三体态量身定制 AE 呼吸导引，攻防同步 +6%。"
+    },
+    {
+      "id": "ae_hero_overdrive",
+      "track": "ae",
+      "branch": "valkyrie",
+      "tier": 3,
+      "col": 2,
+      "aeReq": 4.3,
+      "aeGrant": 0.1,
+      "wonderReq": false,
+      "name": "英雄精力过载秘术",
+      "prereqs": [
+        "ae_body_polarization"
+      ],
+      "cost": 28000,
+      "dc": 15,
+      "effects": {
+        "duelHeroCapBonus": 1,
+        "heroRecoverCutSeasons": 1
+      },
+      "desc": "突破战场英雄协同疲劳上限，提高单场可投入英雄与斗将续航。"
+    },
+    {
+      "id": "ae_aura_amplifier",
+      "track": "ae",
+      "branch": "valkyrie",
+      "tier": 4,
+      "col": 3,
+      "aeReq": 4.4,
+      "aeGrant": 0.1,
+      "wonderReq": false,
+      "name": "崩心战意光环增幅",
+      "prereqs": [
+        "ae_hero_overdrive"
+      ],
+      "cost": 45000,
+      "dc": 16,
+      "effects": {
+        "battleMoraleDmgPct": 18,
+        "battleMoraleDefPct": 15
+      },
+      "desc": "放大随军 A/S 级名将战意场，肉鸽战棋光环效果全面增幅。"
+    },
+    {
+      "id": "ae_royal_s_doctrine",
+      "track": "ae",
+      "branch": "valkyrie",
+      "tier": 5,
+      "col": 4,
+      "aeReq": 4.6,
+      "aeGrant": 0.2,
+      "wonderReq": true,
+      "name": "禁军 S 级特训法",
+      "prereqs": [
+        "ae_aura_amplifier"
+      ],
+      "cost": 85000,
+      "dc": 18,
+      "effects": {
+        "trainSeasonCut": 1,
+        "battleEvolveRateBonus": 5
+      },
+      "desc": "破译八大国禁军传承密卷，缩短高阶晋升工期并使战后进化率再 +5%（4.6+ 需奇观）。"
+    },
+    {
+      "id": "ae_old_empire_relics",
+      "track": "ae",
+      "branch": "valkyrie",
+      "tier": 6,
+      "col": 5,
+      "aeReq": 4.8,
+      "aeGrant": 0.2,
+      "wonderReq": true,
+      "name": "旧帝国血脉遗物解析",
+      "prereqs": [
+        "ae_royal_s_doctrine"
+      ],
+      "cost": 140000,
+      "dc": 20,
+      "effects": {
+        "techDcBonus": 2,
+        "armyAtkBonusPct": 15
+      },
+      "desc": "破译无精之夜前夕的帝国血脉档案，大幅提升 AE 科技理解与王牌战力（4.8+ 需奇观）。"
+    },
+    {
+      "id": "ae_empress_divinity_legacy",
+      "track": "ae",
+      "branch": "valkyrie",
+      "tier": 7,
+      "col": 6,
+      "aeReq": 5.2,
+      "aeGrant": 0.3,
+      "wonderReq": true,
+      "name": "独一女皇神格遗产",
+      "prereqs": [
+        "ae_old_empire_relics"
+      ],
+      "cost": 240000,
+      "dc": 22,
+      "effects": {
+        "armyAtkBonusPct": 25,
+        "armyDefBonusPct": 25,
+        "directDomainCapBonus": 2
+      },
+      "desc": "重塑大陆巅峰皇权神格共鸣，全军攻防 +25%，直辖上限 +2（5.2+ 需奇观）。"
+    }
+  ]
+}

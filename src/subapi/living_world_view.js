@@ -1,0 +1,134 @@
+import { box,btn,check,el,field,input,note,row,section,select,tierName } from '../ui/dom.js';
+import { BLUEPRINT_RULES,COUNTIES_BY_ID,FACTIONS_BY_ID } from '../core/static_data.js';
+import { playerArmies } from '../core/model.js';
+import { loadSubApiConfig,saveSubApiConfig,testSubApiConnection,configured } from './subapi_client.js';
+import { generateCrowReport,applyBorderShift,letterRecipients,sendSealedLetter,refreshTavernAndMarket,buyBlackMarketListing,
+  engraveChronicleEntry,exploreCountyLore,appraiseCustomBlueprint,pinForMain,unpinForMain } from './living_world_engine.js';
+
+const tabs={crow:'暗鸦季报',letters:'蜡封密信',market:'酒馆与黑市',blueprints:'工程院蓝图',chronicle:'编年史铭刻'};
+const local=ctx=>ctx.state.world ??= {tab:'crow',busy:new Set()};
+const dated=e=>'千后 '+e.year+' 年 · '+'春夏秋冬'[e.season-1]+'季';
+function action(ctx,key,label,job,{recent=false,disabled=false,done}={}) {
+  const ui=local(ctx),pending=ui.busy.has(key);
+  return btn(pending?'办理中…':label,async event=>{
+    if(ui.busy.has(key)) return;
+    const b=event.currentTarget;ui.busy.add(key);b.disabled=true;b.textContent='办理中…';
+    try {
+      const result=await ctx.act(async save=>{
+        const subApiConfig=save.meta.subApiEnabled?loadSubApiConfig():null;
+        const recentMessages=recent && configured(subApiConfig)?await ctx.readRecentMessages():[];
+        return job(save,{subApiConfig,recentMessages});
+      });
+      if(result && ctx.state.world===ui) {
+        const message=done?.(result);
+        if(result.warning || message) ctx.notify([result.warning,message].filter(Boolean).join('　'));
+      }
+    } finally {ui.busy.delete(key);if(ctx.state.world===ui) ctx.update();}
+  },{disabled:disabled || pending,'aria-busy':pending});
+}
+function pinButton(save,ctx,source,title,text) {
+  const pinned=save.livingWorld.pinnedForMain.find(p=>p.source===source && p.title===title);
+  return action(ctx,'pin:'+source+title,pinned?'📌 已置顶 · 取消':'📌 置顶推送主线',async d=>{
+    if(pinned) return unpinForMain(d,pinned.id);
+    return pinForMain(d,{source,title,text,...await ctx.getLatestFloor()});
+  });
+}
+export function countyLoreControls(save,ctx,id) {
+  const lore=save.territories[id]?.localLoreOverride;
+  return row(action(ctx,'lore:'+id,'📖 探访风土志',(d,opts)=>exploreCountyLore(d,id,opts),{done:()=>'已永久记入本郡地志。'}),
+    lore?pinButton(save,ctx,'lore',COUNTIES_BY_ID.get(id).name,lore):null);
+}
+function newsPage(s,ctx) {
+  const cards=s.livingWorld.crowReports.slice().reverse().map(r=>{
+    const shift=r.borderShift;
+    return box(row(el('h4',{},r.headline),el('small',{},dated(r))),note(r.region),el('p',{},r.brief),note(r.impactHint),
+      shift?row(note(COUNTIES_BY_ID.get(shift.countyId)?.name+' → '+FACTIONS_BY_ID.get(shift.newOwnerFactionId)?.name+' · '+shift.reason),
+        action(ctx,'border:'+r.id,r.applied?'已同步版图':'🗺️ 应用到地图版图',d=>applyBorderShift(d,r.id),{disabled:r.applied})):null,
+      pinButton(s,ctx,'crow',r.headline,r.brief));
+  });
+  return section('暗鸦季报',action(ctx,'crow','编发本季暗鸦季报',generateCrowReport,{recent:true}),...cards);
+}
+function lettersPage(s,ctx) {
+  const ui=local(ctx),heroes=letterRecipients(s);
+  if(!heroes.length) return note('暂无可通信的英雄');
+  const h=heroes.find(h=>h.id===ui.recipient) || heroes[0],key='letter:'+h.id;
+  const picker=select(heroes.map(h=>[h.id,h.name]),h.id,id=>{ui.recipient=id;ctx.update();});
+  const drafts=ui.drafts ??= {};
+  const body=el('textarea',{rows:3,maxLength:300,value:drafts[h.id] || '',oninput:e=>drafts[h.id]=e.target.value});
+  const records=(s.livingWorld.letters[h.id] || []).slice().reverse().map(m=>m.sender==='player'?
+    box(el('small',{},'领主去信 · '+dated(m)),el('p',{},m.body)):
+    el('article',{class:'world-letter'},el('small',{},dated(m)+' · '+(m.toneTag || '回信')),el('h4',{},m.salutation || h.name),
+      el('p',{},m.body),el('p',{class:'signoff'},m.signoff || h.name),note(m.summaryForMain || ''),
+      pinButton(s,ctx,key+':'+m.id,h.name+'回信',m.summaryForMain || m.body)));
+  return section('蜡封密信',field('收信人',picker),field('来信正文',body),
+    action(ctx,key,'蜡封寄出',(d,opts)=>sendSealedLetter(d,h.id,body.value,opts),{recent:true,done:()=>{delete drafts[h.id];return '回信已归档。';}}),...records);
+}
+function marketPage(s,ctx) {
+  const market=s.livingWorld.blackMarket,paid=market.listings.length>0 && market.refreshedSeason===s.time.totalSeasons;
+  const armies=playerArmies(s),ui=local(ctx),army=select(armies.map(a=>[a.id,a.name]),ui.army || armies[0]?.id,v=>ui.army=v);
+  const listings=market.listings.map(l=>box(row(el('h4',{},l.name),el('b',{},l.price+' 辉银')),note(l.flavor),
+    l.kind==='mercenary'?note(l.payload.tier+' 级 · '+l.payload.archetype+' × '+l.payload.count):null,
+    row(action(ctx,'buy:'+l.id,l.sold?'已售出':'购买',d=>buyBlackMarketListing(d,l.id,{armyId:army.value}),{disabled:l.sold || s.player.treasury<l.price}),
+      pinButton(s,ctx,'market',l.name,l.flavor))));
+  const rumors=s.livingWorld.tavernRumors.slice().reverse().map(r=>box(row(el('h4',{},r.locale || r.location),el('small',{},r.speaker)),
+    el('p',{},r.text),pinButton(s,ctx,'rumor:'+r.id,r.speaker,r.text)));
+  return section('锈铁港黑市',row(action(ctx,'market',paid?'刷新流言与货单 · 300 辉银':'本季免费刷新',refreshTavernAndMarket,{recent:true,disabled:paid && s.player.treasury<300}),
+    field('佣兵归队',army)),el('div',{class:'grid'},listings),el('h4',{},'酒馆流言'),...rumors);
+}
+const effectsText=bp=>Object.entries(bp.effects || {}).map(([k,n])=>(BLUEPRINT_RULES.allowedEffects[k]?.label || k)+' +'+n).join(' · ');
+function engineeringPage(s,ctx) {
+  const ui=local(ctx),plans=s.tech.customBlueprints;
+  const name=input(ui.bpName || '',{maxLength:40,oninput:e=>ui.bpName=e.target.value});
+  const desc=el('textarea',{rows:3,maxLength:300,value:ui.bpDesc || '',oninput:e=>ui.bpDesc=e.target.value});
+  return section('帝国工程院',field('建筑名称',name),field('用途与构想',desc),
+    action(ctx,'appraise','提交审价（'+plans.length+' / 12）',(d,opts)=>appraiseCustomBlueprint(d,{name:name.value,desc:desc.value},opts),
+      {disabled:plans.length>=12,done:r=>{if(!r.approved) return r.architectNote;ui.bpName='';ui.bpDesc='';return '蓝图已入册，可在直辖郡建造。';}}),
+    ...plans.slice().reverse().map(bp=>box(el('h4',{},bp.name),el('p',{},bp.desc),note(effectsText(bp)),
+      note(tierName(bp.minTier)+'起建 · '+bp.costs[0]+' 辉银 · '+bp.seasons[0]+' 季 · 月维护 '+bp.upkeep[0]),note(bp.architectNote),
+      row(btn('前往领地建造',()=>{ctx.state.building=bp.id;ctx.openTab('land',Object.keys(s.territories).find(id=>s.territories[id].controllerType==='direct'));},
+        {disabled:!Object.values(s.territories).some(c=>c.controllerType==='direct')}),
+        pinButton(s,ctx,'blueprint',bp.name,bp.desc)))));
+}
+function chroniclePage(s,ctx) {
+  const cards=s.chronicle.slice().reverse().map(e=>box(row(el('h4',{},e.title),el('small',{},dated(e))),note(e.location),
+    el('p',{},e.summary),e.epicLine?el('blockquote',{},e.epicLine):null,
+    row(action(ctx,'engrave:'+e.id,e.epicLine?'重新铭刻':'请诗人铭刻',(d,opts)=>engraveChronicleEntry(d,e.id,opts)),
+      e.epicLine?pinButton(s,ctx,'epic:'+e.id,e.title,e.epicLine):null)));
+  return section('编年史铭刻',...(cards.length?cards:[note('开局后的事件将收录于此。')]));
+}
+export function livingWorldPage(s,ctx) {
+  const ui=local(ctx),config=loadSubApiConfig(),online=s.meta.subApiEnabled && configured(config);
+  const pages={crow:newsPage,letters:lettersPage,market:marketPage,blueprints:engineeringPage,chronicle:chroniclePage};
+  const pins=s.livingWorld.pinnedForMain;
+  return section('活世界',row(el('span',{class:'badge'},online?'✨ 副 API 已启用（'+config.model+'）':'🪶 离线模板模式'),
+    btn('副 API 设置',()=>ctx.openTab('settings'))),
+    box(el('h4',{},'📌 本轮置顶 · '+pins.length+' / 3'),...pins.map(p=>row(el('span',{},p.text),btn('取消置顶',()=>ctx.act(d=>unpinForMain(d,p.id)))))),
+    el('nav',{class:'world-tabs','aria-label':'活世界子页'},Object.entries(tabs).map(([id,name])=>btn(name,()=>{ui.tab=id;ctx.update();},{'aria-pressed':ui.tab===id}))),
+    (pages[ui.tab] || newsPage)(s,ctx));
+}
+export function subApiSettings(s,ctx) {
+  const c=loadSubApiConfig();
+  const base=input(c.baseUrl,{type:'url',placeholder:'https://…/v1'}),model=input(c.model);
+  const secret=input('',{type:'password',autocomplete:'off',placeholder:c.apiKey?'已保存 · 留空沿用':'输入密钥'});
+  const temp=input(c.temperature,{type:'number',min:.2,max:1.2,step:.1}),timeout=input(c.timeoutMs,{type:'number',min:1,max:120000,step:1});
+  const values=()=>{
+    const saved=loadSubApiConfig();
+    let key=secret.value;
+    if(!key && saved.baseUrl && base.value) {
+      try {if(new URL(base.value).origin===new URL(saved.baseUrl).origin) key=saved.apiKey;}catch { /* validated on save or request */ }
+    }
+    return {baseUrl:base.value,apiKey:key,model:model.value,temperature:temp.value,timeoutMs:timeout.value};
+  };
+  return box(el('h4',{},'独立副 API 活世界配置'),check('启用独立副 API 活世界',s.meta.subApiEnabled,v=>ctx.act(d=>{d.meta.subApiEnabled=v;})),
+    check('暗鸦季报自动同步边境易主到地图',s.meta.autoApplyWorldEvents,v=>ctx.act(d=>{d.meta.autoApplyWorldEvents=v;})),
+    el('div',{class:'grid'},field('接口地址（OpenAI 兼容）',base),field('模型名',model),field('API Key · 仅存本机浏览器',secret),
+      field('温度（0.2–1.2）',temp),field('超时（毫秒）',timeout)),row(btn('保存本机配置',()=>{
+      try {saveSubApiConfig(values());ctx.update();ctx.notify('已保存本机配置。');}catch(e){ctx.notify(e.message);}
+    }),btn('测试连通',async event=>{
+      const b=event.currentTarget;b.disabled=true;b.textContent='测试中…';
+      try {const r=await testSubApiConnection(values());ctx.notify(r.message+' · '+r.latencyMs+' ms');}
+      finally {b.disabled=false;b.textContent='测试连通';}
+    }),btn('清空本机密钥',()=>{
+      try{saveSubApiConfig({...loadSubApiConfig(),apiKey:''});ctx.update();ctx.notify('本机密钥已清空。');}catch(e){ctx.notify(e.message);}
+    })));
+}

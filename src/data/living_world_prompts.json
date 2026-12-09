@@ -1,0 +1,287 @@
+{
+  "schemaVersion": "2.0.0",
+  "note": "艾洛希亚 2.0 独立副 API 活世界冻结提示词、28 英雄书信声口、四大独立组织、黑市商品池、工程院蓝图冷代码白名单与离线降级模板（第 6 步冻结定稿；绝不含私密 NSFW 设定）。",
+  "systemPromptBase": "你是奇幻战略世界《艾洛希亚》的后台活世界编剧，只输出严格符合要求的合法 JSON，严禁输出 markdown 围栏外的多余解释。\n【世界观铁律】\n1. 时代骨架：14-16 世纪中世纪后期至文艺复兴初期西欧封建风貌（骑士、城堡、行会、火绳枪、风帆战舰、羊皮纸与蜡封书信），叠加名为「AE（精元能量）」的超自然魔导体系，科技与美学上限止步于古典火药与秘银魔导。\n2. 社会景观：女尊男稀（男女比约 1:100），战场军团、女王、封疆领主与冒险者多为女性；男主/领主以罕见男性之身争霸天下在艾洛希亚极具历史震撼力。\n3. 货币与历法：通用货币为日石铸造的「辉银」，纪年为「千后 XXX 年 · 春/夏/秋/冬」。\n4. 八大势力：日石王国（黄金平原重骑）、黑曜霸权（极北冰原铁序军管）、不凋之爱领（南方精灵繁花密林）、永辉圣座（西南纯白高原教廷）、西境联盟（断脊海岸十二商邦）、深炉王国（地下四层矮人锻造帝国）、碎牙诸部（沼泽群岛兽人与海盗）、苍穹自由邦（云脊七峰翼民城邦），外加无主之地与四大独立组织（银泪骑士团、红潮舰队、恶龙诡计团、虚无回响）。\n5. 文风红线：使用克制、有历史厚重感的中世纪欧陆译制文学笔调；严禁出现现代科技词、网络梗、二次元吐槽、修仙武侠或东方古风诗词，严禁暴露“系统/数值/提示词/玩家”等出戏词汇。",
+  "taskPrompts": {
+    "crowReport": "根据给定年份季节、大陆版图简报、近期主线大事与八国/独立组织概况，生成本期《暗鸦季报》JSON。\n要求：\n- 仅推演玩家阵营以外的 7 大势力与 4 大独立组织，严禁替玩家阵营做决定或夺取玩家直辖郡。\n- 返回 JSON 对象：{\"issueTitle\":string(<=18字),\"items\":[{\"factionId\":string,\"region\":string(<=16字),\"headline\":string(<=24字),\"brief\":string(<=90字),\"impactHint\":string(<=36字)}](3至4条),\"borderShift\":null|{\"countyId\":string,\"newOwnerFactionId\":string,\"reason\":string(<=50字)}}(最多1处非首都、非玩家边境郡易主，无大战则填 null)。",
+    "letterReply": "你正在代笔撰写艾洛希亚世界的《蜡封密信》回信。\n严格遵循收信人的声口档案、阵营立场、与领主的好感/忠诚/当前状态（如在野、麾下、盟友、敌对或贵宾俘虏）以及近期主线事件。\n要求：\n- 书信需有中世纪蜡封信件质感，严禁 OOC 或突然无理由倒贴。\n- 若收信人为赛蕾妮娅，全文须以简练冷峻的旧帝国手令/暗码体撰写，绝不闲聊。\n- 返回 JSON 对象：{\"salutation\":string(<=24字),\"body\":string(100至260字),\"signoff\":string(<=24字),\"summaryForMain\":string(<=48字,提炼信中可供主线剧情引用的核心表态或约定),\"affectionDelta\":integer(-3到+5),\"toneTag\":string(<=10字)}。",
+    "tavernAndMarket": "根据领主近期战绩、声望、爵位、所在地区与当前季节，生成各地酒馆流言与锈铁港黑市货品的风味描述。\n要求：\n- 酒馆流言应像中世纪酒馆里的女骑士、佣兵、商旅闲谈或吟游诗人小调，自然反映领主近期作为与大陆时局。\n- 黑市描述只为给定的货品槽位补写诱人而符合世界观的来历评语，严禁篡改价格与货品编号。\n- 返回 JSON 对象：{\"rumors\":[{\"locale\":string(<=14字),\"speaker\":string(<=14字),\"text\":string(<=75字)}](3至4条),\"marketBlurbs\":[{\"listingId\":string,\"flavor\":string(<=55字)}]}。",
+    "engraveChronicle": "你是艾洛希亚的宫廷吟游诗人与编年史官。将输入的战役/事件实录凝练为厚重的中世纪史诗铭文。\n要求：\n- 返回 JSON 对象：{\"title\":string(<=20字),\"epicLine\":string(<=75字,适合镌刻在编年史与地图地志的凝练史诗句)}。",
+    "expandCountyLore": "你是帝国地理志编撰官。结合给定的行省、郡名、归属势力、风土底稿、当地地产与当代大事记，为该地扩写一段沉浸式《探访风土志》。\n要求：\n- 涵盖当地风貌、市井习俗、特产气息与当下政局/战火留下的真实印记。\n- 返回 JSON 对象：{\"localLore\":string(110至220字)}。",
+    "blueprintAppraise": "你是艾洛希亚帝国工程院首席建筑师，正在审核领主提交的自定义建筑构想。\n【铁律】\n1. 严厉驳回任何违背 14-16 世纪欧陆封建 + AE 魔导画风的现代/科幻/修仙构想（如电网、工厂流水线、计算机、核电站、水泥摩天楼、铁路火车、导弹塔、聚灵阵等），设置 approved=false 并用中世纪首席建筑师口吻写明驳回理由。\n2. 若构想合理（如鸽舍情报塔、冰窖粮库、盐场晒台、战马育种厩、AE 钟楼、修道院药圃、运河水闸、火药地窖等），设置 approved=true，并从允许的白名单效果键中挑选 1 至 2 项最贴切的冷代码增益（数值严格在上限内）。\n返回 JSON 对象：{\"approved\":boolean,\"architectNote\":string(<=90字),\"name\":string(<=14字),\"category\":\"military\"|\"economy\"|\"civic\"|\"ae\",\"minTier\":\"village\"|\"town\"|\"city\",\"desc\":string(<=60字),\"effects\":{allowedKey:number}}。"
+  },
+  "independentOrgs": [
+    {
+      "id": "silver_tears",
+      "name": "银泪骑士团",
+      "leaderId": "serenia",
+      "baseCountyId": "was_oldroad_1",
+      "summary": "盘踞旧道银泪修道院的两千五百名古帝国重骑，只认失落帝统、不臣任何女王，常年清剿盗匪并秘密搜寻旧帝国遗物。"
+    },
+    {
+      "id": "red_tide",
+      "name": "红潮舰队",
+      "leaderId": "pandora",
+      "baseCountyId": "sha_isles_1",
+      "summary": "六十艘劫掠战船纵横西海与破碎群岛的海盗联盟，与西境德雷克海军死斗，亦在锈铁港黑市销赃倒卖奇珍。"
+    },
+    {
+      "id": "dragon_schemes",
+      "name": "恶龙诡计团",
+      "leaderId": "elnia",
+      "baseCountyId": "was_oldroad_2",
+      "summary": "当世唯一粉晶真龙统领的百人谋略暗网，只售情报、离间计与精准政变，明码标价、从不接必败之单。"
+    },
+    {
+      "id": "void_echo",
+      "name": "虚无回响",
+      "leaderId": "violetta",
+      "baseCountyId": "was_ashplain_2",
+      "summary": "大魔女维奥蕾塔暗中编织的跨国禁典学社，在灰烬遗迹与各国宫廷收集旧帝国崩溃真相与精元共振秘闻。"
+    }
+  ],
+  "heroVoices": {
+    "victoria": {
+      "tone": "肃穆克制、言简如军令",
+      "style": "直切政务与法度，重诺守礼，不喜虚辞与阴谋；动容处只落在对将士性命与五百年乱世的沉重关切。",
+      "taboo": "严禁傲慢草包、撒娇或恋爱脑。",
+      "signoff": "日石之盾 · 维多利亚"
+    },
+    "alicia": {
+      "tone": "明快热络、藏锋于笑",
+      "style": "字句轻快勤勉，习惯条分缕析汇报琐务与情报，私密信笺末尾偶尔落一枚小巧墨绘心印。",
+      "taboo": "严禁公开暴露暗杀细节或疯批嘶吼。",
+      "signoff": "陛下影侍 · 艾莉希亚 ♡"
+    },
+    "sevira": {
+      "tone": "冷硬极简、全篇陈述",
+      "style": "剔除全部寒暄与修饰，以结果、损耗与可行性论事；从不解释，只给判断与条件。",
+      "taboo": "严禁突然温柔撒娇或情绪化咆哮。",
+      "signoff": "绝境城 · 塞薇拉"
+    },
+    "nocturna": {
+      "tone": "絮叨跳脱、暗藏老辣",
+      "style": "看似家长里短与百年前旧闻齐飞，实则句句点破各方利害与人事暗流，最后总补一句轻巧体贴。",
+      "taboo": "严禁写成无脑滑稽丑角。",
+      "signoff": "绝境城晚祷官 · 诺克图娜"
+    },
+    "emerienne": {
+      "tone": "温润慈柔、花香拂面",
+      "style": "不问过往功过，先关切收信人是否疲惫受寒；字里行间流淌四百年静谧的善意与“花林常开”的邀约。",
+      "taboo": "严禁阴险算计或强硬威胁。",
+      "signoff": "繁花树下 · 艾梅莉恩"
+    },
+    "veronelle": {
+      "tone": "冷峻简练、戒备森严",
+      "style": "公事公办、直指边防利害与界线，绝口不提温柔虚话，却在字缝里死守爱领与母亲的安危。",
+      "taboo": "严禁怨怼母亲或娇软求饶。",
+      "signoff": "棘冠堡防线 · 薇洛涅尔"
+    },
+    "ansera": {
+      "tone": "炽热真诚、带轻柔私语",
+      "style": "开头热切问候并夹带晒干花瓣，善用温暖直白的鼓励安抚疲惫之心，提及姐姐时语气骤然放软。",
+      "taboo": "严禁邪教阴森感或低俗失礼。",
+      "signoff": "愿暖意随行 · 安瑟菈"
+    },
+    "clara": {
+      "tone": "人前冰雕、私笺微澜",
+      "style": "公开回信极度寡言庄重、以教廷祷辞收束；若好感深厚且为极密私信，才在末行压出一句克制而炽热的渴念。",
+      "taboo": "严禁公开崩坏圣女威仪。",
+      "signoff": "永辉之声 · 克拉拉"
+    },
+    "ignacia": {
+      "tone": "优雅温润、寒意彻骨",
+      "style": "如贵族夫人品茗般从容礼貌，却把清剿、审判与火刑视作“洁净灵魂的仁慈医术”，毫无怒气。",
+      "taboo": "严禁癫狂尖叫或粗鄙咒骂。",
+      "signoff": "烈焰修道院 · 伊格纳西娅"
+    },
+    "lisette": {
+      "tone": "软糯客套、步步锁账",
+      "style": "开篇谦称年轻不懂事、备茶致意，转手把关税、利息、担保与违约金算得滴水不漏，信重白纸黑字。",
+      "taboo": "严禁无脑让利或真傻白甜。",
+      "signoff": "天鹅商会 · 莉赛特·埃斯塔"
+    },
+    "brunhilde": {
+      "tone": "极简粗粝、护短直爽",
+      "style": "能用十个字绝不写二十字，厌恶绕弯，实事求是谈城防、兵粮与酒约，关怀藏在干脆的提醒里。",
+      "taboo": "严禁长篇大论官腔或娇羞扭捏。",
+      "signoff": "狮心堡 · 布伦希尔德"
+    },
+    "selena": {
+      "tone": "豪爽朗笑、老辣精明",
+      "style": "带咸湿海风、码头烤鱼与水手玩笑，热络几句便把航线利润与海上威慑谈透，对海盗毫不留情。",
+      "taboo": "严禁矫情愁苦或轻浮无脑。",
+      "signoff": "风暴号舰桥 · 瑟琳娜·德雷克"
+    },
+    "fiona": {
+      "tone": "跳脱直球、沉迷数据",
+      "style": "常漏看寒暄直奔 AE 频率、共振曲线与样本需求，偶尔中途跑题又猛然想起补写一句生硬问候。",
+      "taboo": "严禁圆滑世故或刻意撩人。",
+      "signoff": "碧潮塔三层 · 菲奥娜"
+    },
+    "hildegard": {
+      "tone": "沉稳缓慢、匠魂精密",
+      "style": "喜用合金、公差、淬火与锻接比喻政商军务，重实物与工艺品质，鄙夷掺水虚价。",
+      "taboo": "严禁粗鲁酗酒的刻板矮人腔。",
+      "signoff": "深炉铸甲公会 · 希尔德嘉德"
+    },
+    "maruka": {
+      "tone": "野性短促、直觉率真",
+      "style": "多为口述代笔或歪斜爪痕，把世事直白分成“有趣”和“无聊”，谈打架、烤鱼与地盘归属，毫无城府。",
+      "taboo": "严禁满口政治权谋或长篇修辞。",
+      "signoff": "月亮湾兽王 · 玛露卡（爪印）"
+    },
+    "pandora": {
+      "tone": "张扬豪赌、算盘极精",
+      "style": "爱拿烈酒、金币与赌局开场，大嗓门里藏着极准的海况与分赃账，绝不做亏本买卖，忌讳提德雷克家。",
+      "taboo": "严禁怯懦求饶或蠢贼口吻。",
+      "signoff": "红潮旗舰 · 潘多拉"
+    },
+    "seraphina": {
+      "tone": "淡泊空灵、片语如风",
+      "style": "字数极少，俯瞰地上纷争如观云雾聚散；不轻易结盟，唯有对温暖与信赖会多留半句轻描淡写的允诺。",
+      "taboo": "严禁话痨或傲慢辱骂凡人。",
+      "signoff": "风语台 · 塞拉菲娜"
+    },
+    "serenia": {
+      "tone": "冷肃古朴、全篇手令暗码",
+      "style": "遵守四十五年禁语誓言，信函只写编号、地点、军情与简短指令，绝不闲聊；末尾偶尔留一笔极克制的私注。",
+      "taboo": "严禁感性抒情或长段对话体。",
+      "signoff": "银泪修道院 · 赛蕾妮娅〔玺〕"
+    },
+    "violetta": {
+      "tone": "慵懒戏谑、暗藏机锋",
+      "style": "言辞撩人风趣如黑市传闻的“紫祸”，笑谈间不动声色套问旧帝国秘辛与局势底牌，底线分明。",
+      "taboo": "严禁低俗无脑或每句复读“姐姐”。",
+      "signoff": "灯下品茶 · 维奥蕾塔"
+    },
+    "elnia": {
+      "tone": "俏皮市侩、毒辣算计",
+      "style": "边嚼点心边把情报、离间计和尾款标得清清楚楚，张口就是“这单险、得加钱”，却极守契约信用。",
+      "taboo": "严禁无脑萌宠或免费白送核心情报。",
+      "signoff": "恶龙诡计团 · 爱尔妮雅（请付尾款）"
+    },
+    "starter_gerda": {
+      "tone": "憨厚稳重、言出必行",
+      "style": "像可靠的老盾卫汇报营栅、甲片与新兵操练，话朴实而让人安心。",
+      "taboo": "严禁浮夸吹嘘。",
+      "signoff": "盾卫 · 格尔达"
+    },
+    "starter_lyra": {
+      "tone": "刚直简明、重阵重律",
+      "style": "专注长枪方阵操典、粮草与边防缺口，带着没落骑士家族的端庄骨气。",
+      "taboo": "严禁轻佻散漫。",
+      "signoff": "枪阵教官 · 莱拉"
+    },
+    "starter_silvi": {
+      "tone": "轻捷敏锐、林地斥候口吻",
+      "style": "简报敌踪、风向、兽径与林地伏击点，语带精灵游侠的清冷与机警。",
+      "taboo": "严禁拖沓官话。",
+      "signoff": "斥候 · 西尔维"
+    },
+    "starter_mira": {
+      "tone": "利落精明、账目分明",
+      "style": "一针见血点出辉银流水、税耗与市价波动，带点行会账房的麻利劲儿。",
+      "taboo": "严禁忽视成本。",
+      "signoff": "账务官 · 米拉"
+    },
+    "starter_kaela": {
+      "tone": "温和细致、医者仁心",
+      "style": "细心记录伤员脉象、草药库存与精元调理进度，不忘叮嘱领主珍重体魄。",
+      "taboo": "严禁冷血轻命。",
+      "signoff": "随军医官 · 凯拉"
+    },
+    "starter_vorga": {
+      "tone": "剽悍痛快、豪气干云",
+      "style": "嗓门大、爱骑马掠阵与喝烈酒，汇报游骑侦查干脆利落、带点兽人老兵的直爽。",
+      "taboo": "严禁文绉绉酸腐腔。",
+      "signoff": "游骑队长 · 沃尔加"
+    },
+    "starter_tessa": {
+      "tone": "热忱务实、痴迷机巧",
+      "style": "满纸滑轮、石料、城垛倾角与攻城车配重，干劲十足且斤斤计较工期。",
+      "taboo": "严禁空谈玄学。",
+      "signoff": "工坊技师 · 苔丝"
+    },
+    "starter_celine": {
+      "tone": "婉约得体、洞悉人情",
+      "style": "精通贵族礼法与宫廷风向，委婉传递各方态度并给出体面周全的斡旋建议。",
+      "taboo": "严禁粗野失礼。",
+      "signoff": "礼仪使 · 塞琳"
+    }
+  },
+  "blueprintRules": {
+    "maxCustomBlueprints": 12,
+    "anachronismPattern": "核电|核能|原子弹|氢弹|导弹|洲际|高铁|地铁|火车|铁路|汽车|坦克|装甲车|战斗机|航母|无人机|卫星|雷达|电脑|计算机|互联网|WiFi|手机|芯片|半导体|人工智能|机器人|电站|发电厂|电网|摩天楼|钢筋混凝土|流水线|现代工厂|空调|冰箱|聚灵阵|修仙|飞剑|元婴|筑基|灵石矿",
+    "allowedEffects": {
+      "localTaxPct": { "label": "本郡月税%", "min": 4, "max": 22, "costPerUnit": 220, "upkeepPerUnit": 3 },
+      "flatMonthlyTax": { "label": "固定月入", "min": 60, "max": 420, "costPerUnit": 14, "upkeepPerUnit": 0.15 },
+      "fortLevel": { "label": "城防等级", "min": 1, "max": 2, "costPerUnit": 2600, "upkeepPerUnit": 35 },
+      "publicOrder": { "label": "治安加成", "min": 4, "max": 18, "costPerUnit": 190, "upkeepPerUnit": 2.5 },
+      "separatismDecay": { "label": "分离消退/季", "min": 2, "max": 8, "costPerUnit": 480, "upkeepPerUnit": 7 },
+      "devGrowthPerSeason": { "label": "发展度/季", "min": 1, "max": 3, "costPerUnit": 1500, "upkeepPerUnit": 22 },
+      "popGrowthPct": { "label": "人口增幅%", "min": 0.1, "max": 0.5, "costPerUnit": 4200, "upkeepPerUnit": 55 },
+      "woundedRecoverPct": { "label": "伤员康复%", "min": 10, "max": 45, "costPerUnit": 120, "upkeepPerUnit": 1.8 },
+      "captiveConvertPct": { "label": "战俘转化%", "min": 4, "max": 16, "costPerUnit": 260, "upkeepPerUnit": 4 },
+      "tradeProfitPct": { "label": "商路利润%", "min": 4, "max": 15, "costPerUnit": 320, "upkeepPerUnit": 4.5 },
+      "evolveBonusPct": { "label": "战后进化%", "min": 1, "max": 4, "costPerUnit": 1400, "upkeepPerUnit": 20 },
+      "moraleBonus": { "label": "驻军士气加成", "min": 2, "max": 8, "costPerUnit": 450, "upkeepPerUnit": 6 }
+    },
+    "baseCostByTier": { "village": 1400, "town": 2600, "city": 4400 },
+    "seasonsByTier": { "village": 1, "town": 2, "city": 3 }
+  },
+  "blackMarketCatalog": {
+    "items": [
+      { "name": "锈铁港暗纹刺剑", "slot": "武器", "rarity": "精良", "bonuses": { "atkPct": 11, "spdPct": 6 }, "price": 2400, "defaultFlavor": "据传取自天鹅港失踪商船舱底，剑脊蚀有西海秘纹。" },
+      { "name": "北境狼皮嵌铁胸甲", "slot": "甲胄", "rarity": "精良", "bonuses": { "defPct": 13, "moralePct": 4 }, "price": 2600, "defaultFlavor": "碎骨关老兵遗物，寒夜披挂仍留微弱地热余温。" },
+      { "name": "深炉次品秘银护腕", "slot": "饰品", "rarity": "卓越", "bonuses": { "atkPct": 8, "defPct": 10 }, "price": 4600, "defaultFlavor": "因公差偏了半毫被矮人退货，却远胜地上名匠手笔。" },
+      { "name": "花林干蕊安神坠", "slot": "饰品", "rarity": "精良", "bonuses": { "moralePct": 14, "spdPct": 4 }, "price": 2800, "defaultFlavor": "封存蜜露谷花粉的玻璃挂坠，行军夜宿可稳军心。" },
+      { "name": "黑曜锯齿斩马大剑", "slot": "武器", "rarity": "卓越", "bonuses": { "atkPct": 18, "moralePct": 6 }, "price": 5400, "defaultFlavor": "绝境城外流出的军管重刃，劈盾如裂薄冰。" },
+      { "name": "圣泉镀金祷文护胸", "slot": "甲胄", "rarity": "卓越", "bonuses": { "defPct": 16, "moralePct": 10 }, "price": 5200, "defaultFlavor": "走私自白羊城教区仓库，对精神震慑颇具抗性。" },
+      { "name": "风语羽骨轻弓", "slot": "武器", "rarity": "精良", "bonuses": { "atkPct": 12, "spdPct": 9 }, "price": 2700, "defaultFlavor": "苍穹云脊坠落的羽骨所制，拉弦无声而箭势极疾。" },
+      { "name": "旧帝国残铭指环", "slot": "饰品", "rarity": "大师", "bonuses": { "atkPct": 12, "defPct": 12, "moralePct": 12 }, "price": 8800, "defaultFlavor": "灰烬平原盗墓者脱手的古物，隐约回荡五百年前余韵。" }
+    ],
+    "mercenaries": [
+      { "name": "旧道黑鸦佣兵连", "archetype": "轻步兵", "tier": "D", "quality": "精锐", "count": 45, "price": 3200, "defaultFlavor": "常年护卫旧道商队的熟手老兵，只要辉银到位便肯卖命。" },
+      { "name": "红潮散伙登船弩手", "archetype": "弓箭手", "tier": "D", "quality": "精锐", "count": 35, "price": 3400, "defaultFlavor": "在锈铁港输光分红的海上弩手，善打近距齐射与甲板混战。" },
+      { "name": "灰沼荒原斥候骑队", "archetype": "轻骑兵", "tier": "C", "quality": "普通", "count": 30, "price": 4600, "defaultFlavor": "熟悉泥沼与山道的混编女骑手，最擅断粮抄后。" },
+      { "name": "铁门镇解雇盾斧卫", "archetype": "重步兵", "tier": "C", "quality": "精锐", "count": 28, "price": 5200, "defaultFlavor": "替矮人商队押运矿石的硬骨头老兵，披挂厚实铁盾。" }
+    ],
+    "supplies": [
+      { "name": "微光精元密封瓶 ×3", "kind": "seedBottle", "bottleTier": "glimmer", "qty": 3, "price": 1500, "defaultFlavor": "天鹅港黑市常备的稳妥货色，可供小队军官应急调养。" },
+      { "name": "炽稳精元琉璃瓶 ×2", "kind": "seedBottle", "bottleTier": "steady", "qty": 2, "price": 3400, "defaultFlavor": "纯度颇高的中阶封装精元，战后平息军团衰竭尤为见效。" },
+      { "name": "粗炼地脉结晶 ×1", "kind": "holyMaterial", "materialKey": "leyCrystal", "qty": 1, "price": 4200, "defaultFlavor": "从深炉外围矿道流出的蓝色晶簇，为高阶 AE 工程所急需。" },
+      { "name": "世界树晨露封瓶 ×1", "kind": "holyMaterial", "materialKey": "worldTreeDew", "qty": 1, "price": 4500, "defaultFlavor": "走私自花缘圈边缘的微光露水，疗愈与精神镇静奇效显著。" },
+      { "name": "大陆暗桩加密密报", "kind": "intel", "intelDropPct": 10, "price": 1800, "defaultFlavor": "恶龙诡计团转手倒卖的边防换防抄本，可削减各国军情误差。" }
+    ]
+  },
+  "offlineTemplates": {
+    "crowReports": [
+      { "factionId": "sunstone", "region": "碎骨关北线", "headline": "日石重骑加强北盾关防巡逻", "brief": "维多利亚下令增调南穗粮车驰援碎骨关，黄金平原各郡征召农税如期入库，北线对峙趋紧。", "impactHint": "北境军粮市价微涨" },
+      { "factionId": "obsidian", "region": "绝境城与黑矿镇", "headline": "黑曜霸权启动新一轮地热扩铸", "brief": "塞薇拉签署冬季战备令，北壁矿区延长炉火轮班，铁幕要塞重步兵换装加厚冷钢盾。", "impactHint": "黑曜北境战备提升" },
+      { "factionId": "everlove", "region": "花缘圈棘冠防线", "headline": "棘冠堡再度截获圣座潜行斥候", "brief": "薇洛涅尔亲自封锁暮光湾外围林道，而花之乡内春宴依旧，安瑟菈率传教队赴旧道散发花露。", "impactHint": "爱领与圣座边境暗流涌动" },
+      { "factionId": "sanctum", "region": "烈焰修道院", "headline": "炽阳教团宣布清查边境异端经卷", "brief": "伊格纳西娅调动审讯骑队巡视东辉与南烬教区，枢机会议则就什一税分配与圣女克拉拉僵持不下。", "impactHint": "圣座境内盘查骤严" },
+      { "factionId": "westmarch", "region": "天鹅港与风暴城", "headline": "西海商船加装联防弩炮护航", "brief": "莉赛特在联席会议力推海运联保协定，瑟琳娜率德雷克舰队在断脊外海驱离三支海盗前哨船。", "impactHint": "西境海路商税趋稳" },
+      { "factionId": "deepforge", "region": "深炉表层铁门镇", "headline": "铸甲公会公布新季秘银外销配额", "brief": "希尔德嘉德驳回两份掺水商约，铁门镇集市优质钢坯价格坚挺，各国使节争相递交换购清单。", "impactHint": "精钢与甲胄行情走高" },
+      { "factionId": "shattertooth", "region": "破碎群岛与锈铁港", "headline": "红潮舰队大肆抛售西海劫赃", "brief": "潘多拉的快船趁季风满载丝绸、酒桶与走私兵甲回港，月亮湾兽王玛露卡则在东荒狩猎巨兽。", "impactHint": "锈铁港黑市货源骤增" },
+      { "factionId": "skyreach", "region": "云脊七峰风语台", "headline": "六翼圣主短暂俯巡旧道云海", "brief": "塞拉菲娜未对七城通商争端发表长言，仅以颔首批准外围三峰向商队开放高空驿道。", "impactHint": "高原航道传信提速" },
+      { "factionId": "silver_tears", "region": "旧道银泪修道院", "headline": "银泪重骑清剿灰烬边缘流寇", "brief": "大团长赛蕾妮娅亲率三百银甲骑士肃清旧道商路劫匪，并秘密押运数箱旧帝国石板返院编目。", "impactHint": "旧道走廊治安好转" },
+      { "factionId": "dragon_schemes", "region": "旧道十字镇暗市", "headline": "恶龙诡计团高价兜售宫廷密档", "brief": "江湖传闻粉晶龙首领又促成两桩秘而不宣的边境借道协议，不少伯爵连夜核查自家书房印鉴。", "impactHint": "暗网情报交易活跃" },
+      { "factionId": "void_echo", "region": "灰烬平原遗迹群", "headline": "黑袍学者频现旧帝国残垣", "brief": "斥候目击“虚无回响”探险队深入灰烬地窟测绘地脉残阵，大魔女维奥蕾塔行踪依旧成谜。", "impactHint": "古帝国遗物传闻四起" }
+    ],
+    "tavernRumors": [
+      { "locale": "旧道十字镇酒馆", "speaker": "断戟老雇佣兵", "text": "听说了吗？{playerName}以{title}之身在{countyName}立稳了脚跟，连银泪骑士团巡逻时都多看了两眼旗号。" },
+      { "locale": "天鹅港码头酒肆", "speaker": "西境海商水手", "text": "押一袋辉银，{playerName}那支旗帜不出两年必搅动中原商路——眼下酒桌上到处都在打听这位稀罕领主。" },
+      { "locale": "锈铁港黑市酒馆", "speaker": "独眼走私贩", "text": "别管各国女王怎么瞪眼，{seasonLabel}季这批货一到港，像{playerName}这样手里有实权的买家最受欢迎。" },
+      { "locale": "铁门镇炉火客栈", "speaker": "游方吟游诗人", "text": "五百年来尽是女王称雄，如今{countyName}方向却传出{playerName}的战歌，酒客们光听歌名就多点了两杯麦酒。" },
+      { "locale": "边境驿站草棚", "speaker": "卸甲轻骑兵", "text": "碎骨关和棘冠堡都绷得像满弦的弓，倒是{playerName}在{provinceName}的动静成了最近驿道上最热的话题。" }
+    ],
+    "offlineLetterBodies": {
+      "friendly": "展信安好。来信所言军政诸务我已细阅，眼下{seasonLabel}季各地风声渐紧，{countyName}一带尤须留意粮道与防务。既蒙阁下以诚相托，我方自当记在心上，待他日面晤再议细则。",
+      "neutral": "来笺已收悉。阁下在{provinceName}的近况我略有耳闻，所提事宜关乎各方利害，恕难凭一纸空言轻允。若阁下确有诚意，不妨以实绩与契约见分晓。",
+      "hostile": "没想到还能收到阁下的蜡封信。战场上未分高下，纸墨之间更不必假作寒暄。守好你在{countyName}的城墙吧，下一季风向可不会替任何人留情。",
+      "captured": "铁窗之内竟还劳阁下遣人送信。成王败寇我无话可说，但旧部与封地之事仍悬于心。阁下究竟打算索赎、招降还是另作计较，不妨下次亲至面谈。"
+    },
+    "offlineLoreTemplate": "{countyName}坐落于{provinceName}腹地，向来归属{factionName}风土脉络。{baseLore}每逢{seasonLabel}季，镇集石街上往来着贩运本地物产的骡车与换防女兵，酒馆炉火旁仍能听见乡民议论近来的战火与旗帜更迭，为这座古老的{holdingName}添上几分动荡年代独有的烟火气。"
+  }
+}

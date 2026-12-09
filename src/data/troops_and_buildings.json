@@ -1,0 +1,3884 @@
+{
+  "schemaVersion": "2.0.0",
+  "note": "艾洛希亚2.0兵种与建筑主数据合同（方案A + 8国独占8大兵种S级巅峰 + 23名城A级地域兵 + 双轨封建解锁定稿：常规兵营F→B封顶；8大国1对1独占8大作战兵种S级巅峰[日石重骑/深炉重步/黑曜长枪/圣座轻步/爱领散兵/西境弓手/碎牙轻骑/苍穹弓骑]；名城A级地域兵做要地/宗主国封臣且爵位>=伯爵可慢慢训至A级，本人实控占领解锁直接招募；王国S级兵做该国女王封臣且爵位>=公爵可慢慢晋升至S级，女王直招/玩家收服女王或吞并该国解锁直接招募）。",
+  "troopFormula": {
+    "archetypes": [
+      "征召兵",
+      "轻步兵",
+      "重步兵",
+      "长枪兵",
+      "散兵",
+      "弓箭手",
+      "轻骑兵",
+      "重骑兵",
+      "弓骑兵"
+    ],
+    "maxTroopTier": "S",
+    "tierBaseTotal": {
+      "F": 10,
+      "E": 40,
+      "D": 60,
+      "C": 100,
+      "B": 160,
+      "A": 260,
+      "S": 440
+    },
+    "qualityMultiplier": {
+      "残兵": 0.8,
+      "普通": 0.9,
+      "精锐": 1.0,
+      "王牌": 1.2,
+      "绝世": 1.5,
+      "超凡": 2.0
+    },
+    "costPerSoldier": {
+      "F": {
+        "recruit": 5,
+        "upkeep": 0.5
+      },
+      "E": {
+        "recruit": 15,
+        "upkeep": 1
+      },
+      "D": {
+        "recruit": 35,
+        "upkeep": 2
+      },
+      "C": {
+        "recruit": 60,
+        "upkeep": 4
+      },
+      "B": {
+        "recruit": 100,
+        "upkeep": 7
+      },
+      "A": {
+        "recruit": 180,
+        "upkeep": 12
+      },
+      "S": {
+        "recruit": 350,
+        "upkeep": 22
+      }
+    },
+    "archetypeWeights": {
+      "征召兵": {
+        "fixed": {
+          "atk": 3,
+          "def": 3,
+          "spd": 2,
+          "cov": 2
+        }
+      },
+      "轻步兵": {
+        "atk": [
+          0.2,
+          0.32
+        ],
+        "def": [
+          0.25,
+          0.38
+        ],
+        "spd": [
+          0.14,
+          0.24
+        ],
+        "cov": [
+          0.18,
+          0.3
+        ],
+        "mid": [
+          0.26,
+          0.32,
+          0.19,
+          0.23
+        ]
+      },
+      "重步兵": {
+        "atk": [
+          0.22,
+          0.33
+        ],
+        "def": [
+          0.48,
+          0.62
+        ],
+        "spd": [
+          0.03,
+          0.08
+        ],
+        "cov": [
+          0.04,
+          0.1
+        ],
+        "mid": [
+          0.27,
+          0.56,
+          0.06,
+          0.11
+        ]
+      },
+      "长枪兵": {
+        "atk": [
+          0.22,
+          0.33
+        ],
+        "def": [
+          0.38,
+          0.52
+        ],
+        "spd": [
+          0.05,
+          0.12
+        ],
+        "cov": [
+          0.12,
+          0.22
+        ],
+        "mid": [
+          0.28,
+          0.45,
+          0.09,
+          0.18
+        ]
+      },
+      "散兵": {
+        "atk": [
+          0.14,
+          0.23
+        ],
+        "def": [
+          0.14,
+          0.23
+        ],
+        "spd": [
+          0.24,
+          0.36
+        ],
+        "cov": [
+          0.28,
+          0.4
+        ],
+        "mid": [
+          0.19,
+          0.18,
+          0.3,
+          0.33
+        ]
+      },
+      "弓箭手": {
+        "atk": [
+          0.48,
+          0.62
+        ],
+        "def": [
+          0.1,
+          0.2
+        ],
+        "spd": [
+          0.08,
+          0.16
+        ],
+        "cov": [
+          0.08,
+          0.16
+        ],
+        "mid": [
+          0.56,
+          0.16,
+          0.14,
+          0.14
+        ]
+      },
+      "轻骑兵": {
+        "atk": [
+          0.12,
+          0.2
+        ],
+        "def": [
+          0.12,
+          0.2
+        ],
+        "spd": [
+          0.32,
+          0.42
+        ],
+        "cov": [
+          0.26,
+          0.36
+        ],
+        "mid": [
+          0.16,
+          0.16,
+          0.37,
+          0.31
+        ]
+      },
+      "重骑兵": {
+        "atk": [
+          0.3,
+          0.4
+        ],
+        "def": [
+          0.2,
+          0.28
+        ],
+        "spd": [
+          0.22,
+          0.3
+        ],
+        "cov": [
+          0.13,
+          0.2
+        ],
+        "mid": [
+          0.35,
+          0.24,
+          0.25,
+          0.16
+        ]
+      },
+      "弓骑兵": {
+        "atk": [
+          0.24,
+          0.33
+        ],
+        "def": [
+          0.12,
+          0.18
+        ],
+        "spd": [
+          0.22,
+          0.3
+        ],
+        "cov": [
+          0.3,
+          0.4
+        ],
+        "mid": [
+          0.28,
+          0.15,
+          0.25,
+          0.32
+        ]
+      }
+    },
+    "trainingRules": {
+      "F_to_E": {
+        "seasons": 1,
+        "costPerSoldier": 12,
+        "buildingId": "mil_grounds",
+        "buildingLv": 1,
+        "instructor": "none"
+      },
+      "E_to_D": {
+        "seasons": 1,
+        "costPerSoldier": 25,
+        "buildingId": "mil_barracks",
+        "buildingLv": 1,
+        "instructor": "good_or_D"
+      },
+      "D_to_C": {
+        "seasons": 2,
+        "costPerSoldier": 45,
+        "buildingId": "mil_elite_camp",
+        "buildingLv": 1,
+        "instructor": "excellent_or_C"
+      },
+      "C_to_B": {
+        "seasons": 2,
+        "costPerSoldier": 80,
+        "buildingId": "mil_war_academy",
+        "buildingLv": 1,
+        "instructor": "legendary_or_B"
+      }
+    },
+    "royalGuardSlots": {
+      "count": {
+        "name": "伯爵亲卫",
+        "tier": "A",
+        "quality": "王牌",
+        "slotCount": 1,
+        "seasonCap": 200,
+        "costMult": 1.5
+      },
+      "duke": {
+        "name": "公爵禁卫",
+        "tier": "A",
+        "quality": "王牌",
+        "slotCount": 2,
+        "seasonCap": 500,
+        "costMult": 1.2
+      },
+      "monarch": {
+        "name": "王室铁卫",
+        "tier": "S",
+        "quality": "绝世",
+        "slotCount": 1,
+        "seasonCap": 100,
+        "costMult": 2.0
+      },
+      "emperor": {
+        "name": "帝国禁军",
+        "tier": "S",
+        "quality": "绝世",
+        "slotCount": 2,
+        "seasonCap": 200,
+        "costMult": 2.0
+      }
+    },
+    "evolutionNamingRules": {
+      "note": "F->B树内训练直接换用下一阶预设名；B->A->S战后突破或RP编外兵种进化必更名（可由副API/主线按[61]赐名，离线由冷代码按阶位修饰池升级，且随时允许玩家手动赐名）。",
+      "offlineSuffixByTier": {
+        "E": [
+          "新锐",
+          "战卫"
+        ],
+        "D": [
+          "血誓卫",
+          "蜜刃营"
+        ],
+        "C": [
+          "誓约亲卫",
+          "炽欲精锐"
+        ],
+        "B": [
+          "血薇王牌卫",
+          "裂阵铁誓姬"
+        ],
+        "A": [
+          "炽焰誓约亲卫营",
+          "鎏金蜜蕊禁卫军"
+        ],
+        "S": [
+          "王冠绝顶圣誓亲卫",
+          "不灭炽蜜传奇铁卫"
+        ]
+      }
+    },
+    "noblePromotionRules": {
+      "note": "8大国各1支S级王室特色兵双轨解锁：①【贵族晋升 A→S】玩家为该国女王封臣(overlordFactionId匹配)且爵位>=duke(公爵)，或已收服该国女王/吞并该国势力时，可将对应贵族线A级兵在王级军事学院Lv.2慢慢晋升为该国S级特色兵；②【直接招募】各国女王可直接招募本国S级兵，玩家须收服对应女王(rulerHeroId入玩家麾下)或吞并其势力(subjugatedFactions含该国)后，才解锁跳过升级链直接按seasonCap招募成品S级兵。",
+      "promote_A_to_S": {
+        "seasons": 3,
+        "costPerSoldier": 220,
+        "buildingId": "mil_war_academy",
+        "buildingLv": 2,
+        "minTitleTier": "duke",
+        "allowAsVassalOfFaction": true
+      },
+      "directRecruit": {
+        "requireSubjugatedOrRulerRecruited": true,
+        "seasonCapPerFaction": 120,
+        "requireBuildingId": "mil_war_academy",
+        "requireBuildingLv": 2
+      }
+    },
+    "regionalRecruitRules": {
+      "note": "名城要地A级地域兵双轨解锁：①【训练晋升 B→A】玩家为该要地领主封臣(overlordCountyId匹配)或同属该宗主国封臣(overlordFactionId匹配)且爵位>=count(伯爵)，或本人实控该要地时，可将对应B级兵通过精锐训练营Lv.2慢慢训至A级；②【直接招募】唯有玩家本人实控占领该名城(countyId归属player且separatism<=30)时，方可跳过升级链按seasonCap直接招募成品A级兵。",
+      "promote_B_to_A": {
+        "seasons": 2,
+        "costPerSoldier": 130,
+        "buildingId": "mil_elite_camp",
+        "buildingLv": 2,
+        "minTitleTier": "count",
+        "allowAsVassalOfCountyOrFaction": true
+      },
+      "directRecruit": {
+        "requirePlayerControlCounty": true,
+        "maxSeparatism": 30,
+        "requireBuildingId": "mil_elite_camp",
+        "requireBuildingLv": 1
+      }
+    }
+  },
+  "troopTrees": {
+    "common": [
+      {
+        "id": "com_f_levy",
+        "name": "旧道农妇",
+        "archetype": "征召兵",
+        "tier": "F",
+        "quality": "残兵",
+        "bodyType": "丰腴型",
+        "stats": {
+          "atk": 3,
+          "def": 3,
+          "spd": 2,
+          "cov": 2
+        },
+        "upgradesTo": [
+          "com_e_light",
+          "com_e_pike",
+          "com_e_bow"
+        ]
+      },
+      {
+        "id": "com_e_light",
+        "name": "旧道轻刃",
+        "archetype": "轻步兵",
+        "tier": "E",
+        "quality": "普通",
+        "bodyType": "战姬型",
+        "stats": {
+          "atk": 10,
+          "def": 10,
+          "spd": 5,
+          "cov": 10
+        },
+        "upgradesTo": [
+          "com_d_heavy",
+          "com_d_skirm"
+        ]
+      },
+      {
+        "id": "com_e_pike",
+        "name": "荒原缨枪",
+        "archetype": "长枪兵",
+        "tier": "E",
+        "quality": "普通",
+        "bodyType": "丰腴型",
+        "stats": {
+          "atk": 10,
+          "def": 15,
+          "spd": 5,
+          "cov": 5
+        },
+        "upgradesTo": [
+          "com_d_pike",
+          "com_d_heavy"
+        ]
+      },
+      {
+        "id": "com_e_bow",
+        "name": "林野猎弓",
+        "archetype": "弓箭手",
+        "tier": "E",
+        "quality": "普通",
+        "bodyType": "玲珑型",
+        "stats": {
+          "atk": 20,
+          "def": 5,
+          "spd": 5,
+          "cov": 5
+        },
+        "upgradesTo": [
+          "com_d_bow",
+          "com_d_skirm"
+        ]
+      },
+      {
+        "id": "com_d_heavy",
+        "name": "灰石锁甲盾",
+        "archetype": "重步兵",
+        "tier": "D",
+        "quality": "精锐",
+        "bodyType": "丰腴型",
+        "stats": {
+          "atk": 15,
+          "def": 35,
+          "spd": 5,
+          "cov": 5
+        },
+        "upgradesTo": [
+          "com_c_heavy"
+        ]
+      },
+      {
+        "id": "com_d_pike",
+        "name": "旧道拒马枪",
+        "archetype": "长枪兵",
+        "tier": "D",
+        "quality": "精锐",
+        "bodyType": "战姬型",
+        "stats": {
+          "atk": 15,
+          "def": 30,
+          "spd": 5,
+          "cov": 10
+        },
+        "upgradesTo": [
+          "com_c_pike"
+        ]
+      },
+      {
+        "id": "com_d_skirm",
+        "name": "无旗夜魅哨",
+        "archetype": "散兵",
+        "tier": "D",
+        "quality": "精锐",
+        "bodyType": "玲珑型",
+        "stats": {
+          "atk": 10,
+          "def": 10,
+          "spd": 20,
+          "cov": 20
+        },
+        "upgradesTo": [
+          "com_c_lcav",
+          "com_c_skirm"
+        ]
+      },
+      {
+        "id": "com_d_bow",
+        "name": "旧驿穿羽弓",
+        "archetype": "弓箭手",
+        "tier": "D",
+        "quality": "精锐",
+        "bodyType": "玲珑型",
+        "stats": {
+          "atk": 35,
+          "def": 10,
+          "spd": 10,
+          "cov": 5
+        },
+        "upgradesTo": [
+          "com_c_bow"
+        ]
+      },
+      {
+        "id": "com_c_heavy",
+        "name": "自由铁乳重甲卫",
+        "archetype": "重步兵",
+        "tier": "C",
+        "quality": "精锐",
+        "bodyType": "丰腴型",
+        "stats": {
+          "atk": 25,
+          "def": 55,
+          "spd": 5,
+          "cov": 10
+        },
+        "upgradesTo": [
+          "com_b_heavy"
+        ]
+      },
+      {
+        "id": "com_c_pike",
+        "name": "银棘誓约枪阵姬",
+        "archetype": "长枪兵",
+        "tier": "C",
+        "quality": "精锐",
+        "bodyType": "战姬型",
+        "stats": {
+          "atk": 30,
+          "def": 45,
+          "spd": 10,
+          "cov": 15
+        },
+        "upgradesTo": [
+          "com_b_pike",
+          "com_b_hcav"
+        ]
+      },
+      {
+        "id": "com_c_skirm",
+        "name": "暗巷绯刃掠影娘",
+        "archetype": "散兵",
+        "tier": "C",
+        "quality": "精锐",
+        "bodyType": "玲珑型",
+        "stats": {
+          "atk": 20,
+          "def": 15,
+          "spd": 30,
+          "cov": 35
+        },
+        "upgradesTo": [
+          "com_b_skirm"
+        ]
+      },
+      {
+        "id": "com_c_lcav",
+        "name": "旧道绯鞍轻游骑",
+        "archetype": "轻骑兵",
+        "tier": "C",
+        "quality": "精锐",
+        "bodyType": "战姬型",
+        "stats": {
+          "atk": 15,
+          "def": 15,
+          "spd": 40,
+          "cov": 30
+        },
+        "upgradesTo": [
+          "com_b_lcav",
+          "com_b_hcav"
+        ]
+      },
+      {
+        "id": "com_c_bow",
+        "name": "裂隙惊弦精锐弓",
+        "archetype": "弓箭手",
+        "tier": "C",
+        "quality": "精锐",
+        "bodyType": "玲珑型",
+        "stats": {
+          "atk": 55,
+          "def": 15,
+          "spd": 15,
+          "cov": 15
+        },
+        "upgradesTo": [
+          "com_b_bow"
+        ]
+      },
+      {
+        "id": "com_b_heavy",
+        "name": "帝统遗风玄甲重卫",
+        "archetype": "重步兵",
+        "tier": "B",
+        "quality": "王牌",
+        "bodyType": "丰腴型",
+        "stats": {
+          "atk": 50,
+          "def": 110,
+          "spd": 10,
+          "cov": 20
+        },
+        "upgradesTo": []
+      },
+      {
+        "id": "com_b_pike",
+        "name": "帝统裂鞍铁棘枪姬",
+        "archetype": "长枪兵",
+        "tier": "B",
+        "quality": "王牌",
+        "bodyType": "战姬型",
+        "stats": {
+          "atk": 55,
+          "def": 85,
+          "spd": 15,
+          "cov": 35
+        },
+        "upgradesTo": [],
+        "regionalUpgradesTo": [
+          "reg_sun_shatterbone",
+          "reg_neu_ashcore"
+        ]
+      },
+      {
+        "id": "com_b_skirm",
+        "name": "旧道月夜断喉魅影",
+        "archetype": "散兵",
+        "tier": "B",
+        "quality": "王牌",
+        "bodyType": "玲珑型",
+        "stats": {
+          "atk": 35,
+          "def": 35,
+          "spd": 60,
+          "cov": 60
+        },
+        "upgradesTo": [],
+        "regionalUpgradesTo": [
+          "reg_lov_twilightbay",
+          "reg_neu_huntervalley"
+        ]
+      },
+      {
+        "id": "com_b_lcav",
+        "name": "荒原疾风血猎游骑",
+        "archetype": "轻骑兵",
+        "tier": "B",
+        "quality": "王牌",
+        "bodyType": "战姬型",
+        "stats": {
+          "atk": 30,
+          "def": 30,
+          "spd": 75,
+          "cov": 55
+        },
+        "upgradesTo": []
+      },
+      {
+        "id": "com_b_hcav",
+        "name": "旧道血薇破阵重骑",
+        "archetype": "重骑兵",
+        "tier": "B",
+        "quality": "王牌",
+        "bodyType": "战姬型",
+        "stats": {
+          "atk": 70,
+          "def": 45,
+          "spd": 50,
+          "cov": 25
+        },
+        "upgradesTo": [],
+        "regionalUpgradesTo": [
+          "reg_neu_silvertear"
+        ]
+      },
+      {
+        "id": "com_b_bow",
+        "name": "灰烬穿心王牌长弓",
+        "archetype": "弓箭手",
+        "tier": "B",
+        "quality": "王牌",
+        "bodyType": "玲珑型",
+        "stats": {
+          "atk": 110,
+          "def": 30,
+          "spd": 25,
+          "cov": 25
+        },
+        "upgradesTo": [],
+        "regionalUpgradesTo": [
+          "reg_neu_rustiron"
+        ]
+      },
+      {
+        "id": "tech_b_musket",
+        "name": "帝国黑火绳硝烟枪娘",
+        "archetype": "弓箭手",
+        "tier": "B",
+        "quality": "王牌",
+        "bodyType": "战姬型",
+        "stats": {
+          "atk": 125,
+          "def": 25,
+          "spd": 20,
+          "cov": 25
+        },
+        "techReq": "civ_t4_matchlock",
+        "upgradesTo": [],
+        "note": "常规科技《火绳枪大方阵》解锁，自带破甲弹幕牌。"
+      }
+    ],
+    "sunstone": [
+      {
+        "id": "sun_f_levy",
+        "name": "麦田农妇",
+        "archetype": "征召兵",
+        "tier": "F",
+        "quality": "残兵",
+        "bodyType": "丰腴型",
+        "stats": {
+          "atk": 3,
+          "def": 3,
+          "spd": 2,
+          "cov": 2
+        },
+        "upgradesTo": [
+          "sun_e_pike",
+          "sun_e_bow"
+        ]
+      },
+      {
+        "id": "sun_e_pike",
+        "name": "日芒缨枪",
+        "archetype": "长枪兵",
+        "tier": "E",
+        "quality": "普通",
+        "bodyType": "丰腴型",
+        "stats": {
+          "atk": 10,
+          "def": 15,
+          "spd": 5,
+          "cov": 5
+        },
+        "upgradesTo": [
+          "sun_d_heavy",
+          "sun_d_hcav"
+        ]
+      },
+      {
+        "id": "sun_e_bow",
+        "name": "南穗长弓",
+        "archetype": "弓箭手",
+        "tier": "E",
+        "quality": "普通",
+        "bodyType": "玲珑型",
+        "stats": {
+          "atk": 20,
+          "def": 5,
+          "spd": 5,
+          "cov": 5
+        },
+        "upgradesTo": [
+          "sun_d_bow"
+        ]
+      },
+      {
+        "id": "sun_d_heavy",
+        "name": "碎骨金盾卫",
+        "archetype": "重步兵",
+        "tier": "D",
+        "quality": "精锐",
+        "bodyType": "丰腴型",
+        "stats": {
+          "atk": 15,
+          "def": 35,
+          "spd": 5,
+          "cov": 5
+        },
+        "upgradesTo": [
+          "sun_c_heavy"
+        ]
+      },
+      {
+        "id": "sun_d_hcav",
+        "name": "东晖金鬃骑",
+        "archetype": "重骑兵",
+        "tier": "D",
+        "quality": "精锐",
+        "bodyType": "战姬型",
+        "stats": {
+          "atk": 20,
+          "def": 15,
+          "spd": 15,
+          "cov": 10
+        },
+        "upgradesTo": [
+          "sun_c_hcav"
+        ]
+      },
+      {
+        "id": "sun_d_bow",
+        "name": "日晖齐射弓",
+        "archetype": "弓箭手",
+        "tier": "D",
+        "quality": "精锐",
+        "bodyType": "玲珑型",
+        "stats": {
+          "atk": 35,
+          "def": 10,
+          "spd": 10,
+          "cov": 5
+        },
+        "upgradesTo": [
+          "sun_c_bow"
+        ]
+      },
+      {
+        "id": "sun_c_heavy",
+        "name": "日石荣光镀金步",
+        "archetype": "重步兵",
+        "tier": "C",
+        "quality": "精锐",
+        "bodyType": "丰腴型",
+        "stats": {
+          "atk": 25,
+          "def": 60,
+          "spd": 5,
+          "cov": 10
+        },
+        "upgradesTo": [
+          "sun_b_heavy"
+        ]
+      },
+      {
+        "id": "sun_c_hcav",
+        "name": "君都金枪女骑士",
+        "archetype": "重骑兵",
+        "tier": "C",
+        "quality": "王牌",
+        "bodyType": "战姬型",
+        "stats": {
+          "atk": 45,
+          "def": 30,
+          "spd": 30,
+          "cov": 15
+        },
+        "upgradesTo": [
+          "sun_b_hcav"
+        ]
+      },
+      {
+        "id": "sun_c_bow",
+        "name": "王冠破甲长弓营",
+        "archetype": "弓箭手",
+        "tier": "C",
+        "quality": "精锐",
+        "bodyType": "玲珑型",
+        "stats": {
+          "atk": 55,
+          "def": 15,
+          "spd": 15,
+          "cov": 15
+        },
+        "upgradesTo": []
+      },
+      {
+        "id": "sun_b_heavy",
+        "name": "北盾铁壁誓言重卫",
+        "archetype": "重步兵",
+        "tier": "B",
+        "quality": "王牌",
+        "bodyType": "丰腴型",
+        "stats": {
+          "atk": 50,
+          "def": 115,
+          "spd": 10,
+          "cov": 15
+        },
+        "upgradesTo": [],
+        "regionalUpgradesTo": [
+          "reg_sun_constantia"
+        ]
+      },
+      {
+        "id": "sun_b_hcav",
+        "name": "日石黄金冲阵圣骑",
+        "archetype": "重骑兵",
+        "tier": "B",
+        "quality": "王牌",
+        "bodyType": "战姬型",
+        "stats": {
+          "atk": 70,
+          "def": 45,
+          "spd": 50,
+          "cov": 25
+        },
+        "upgradesTo": [],
+        "regionalUpgradesTo": [
+          "reg_sun_eastdawn"
+        ]
+      },
+      {
+        "id": "sun_s_guard",
+        "name": "日轮蜜穴圣骑",
+        "archetype": "重骑兵",
+        "tier": "S",
+        "quality": "绝世",
+        "bodyType": "战姬型",
+        "stats": {
+          "atk": 265,
+          "def": 160,
+          "spd": 145,
+          "cov": 90
+        },
+        "royalExclusive": true,
+        "upgradesTo": [],
+        "unlockCondition": "promote_as_duke_vassal_or_subjugated_direct_recruit_as_ruler_or_subjugated",
+        "factionId": "sunstone",
+        "rulerHeroId": "victoria",
+        "noblePromotesFrom": [
+          "reg_sun_eastdawn"
+        ]
+      }
+    ],
+    "obsidian": [
+      {
+        "id": "obs_f_levy",
+        "name": "冻矿役妇",
+        "archetype": "征召兵",
+        "tier": "F",
+        "quality": "残兵",
+        "bodyType": "丰腴型",
+        "stats": {
+          "atk": 3,
+          "def": 3,
+          "spd": 2,
+          "cov": 2
+        },
+        "upgradesTo": [
+          "obs_e_heavy",
+          "obs_e_bow"
+        ]
+      },
+      {
+        "id": "obs_e_heavy",
+        "name": "霜棘寒步",
+        "archetype": "重步兵",
+        "tier": "E",
+        "quality": "精锐",
+        "bodyType": "丰腴型",
+        "stats": {
+          "atk": 10,
+          "def": 25,
+          "spd": 0,
+          "cov": 5
+        },
+        "upgradesTo": [
+          "obs_d_heavy",
+          "obs_d_pike"
+        ]
+      },
+      {
+        "id": "obs_e_bow",
+        "name": "黑曜重弩",
+        "archetype": "弓箭手",
+        "tier": "E",
+        "quality": "精锐",
+        "bodyType": "战姬型",
+        "stats": {
+          "atk": 25,
+          "def": 5,
+          "spd": 5,
+          "cov": 5
+        },
+        "upgradesTo": [
+          "obs_d_bow"
+        ]
+      },
+      {
+        "id": "obs_d_heavy",
+        "name": "齿轮玄盾手",
+        "archetype": "重步兵",
+        "tier": "D",
+        "quality": "精锐",
+        "bodyType": "丰腴型",
+        "stats": {
+          "atk": 15,
+          "def": 35,
+          "spd": 5,
+          "cov": 5
+        },
+        "upgradesTo": [
+          "obs_c_heavy"
+        ]
+      },
+      {
+        "id": "obs_d_pike",
+        "name": "南刃黑戟卫",
+        "archetype": "长枪兵",
+        "tier": "D",
+        "quality": "精锐",
+        "bodyType": "战姬型",
+        "stats": {
+          "atk": 15,
+          "def": 30,
+          "spd": 5,
+          "cov": 10
+        },
+        "upgradesTo": [
+          "obs_c_pike"
+        ]
+      },
+      {
+        "id": "obs_d_bow",
+        "name": "永冬黑矢弩",
+        "archetype": "弓箭手",
+        "tier": "D",
+        "quality": "精锐",
+        "bodyType": "战姬型",
+        "stats": {
+          "atk": 35,
+          "def": 10,
+          "spd": 5,
+          "cov": 10
+        },
+        "upgradesTo": [
+          "obs_c_bow"
+        ]
+      },
+      {
+        "id": "obs_c_heavy",
+        "name": "铁幕玄钢方阵卫",
+        "archetype": "重步兵",
+        "tier": "C",
+        "quality": "王牌",
+        "bodyType": "丰腴型",
+        "stats": {
+          "atk": 35,
+          "def": 70,
+          "spd": 5,
+          "cov": 10
+        },
+        "upgradesTo": [
+          "obs_b_heavy"
+        ]
+      },
+      {
+        "id": "obs_c_bow",
+        "name": "黑矿裂甲连弩营",
+        "archetype": "弓箭手",
+        "tier": "C",
+        "quality": "精锐",
+        "bodyType": "战姬型",
+        "stats": {
+          "atk": 55,
+          "def": 15,
+          "spd": 15,
+          "cov": 15
+        },
+        "upgradesTo": [
+          "obs_b_bow"
+        ]
+      },
+      {
+        "id": "obs_c_pike",
+        "name": "铁幕寒钢长戟卫",
+        "archetype": "长枪兵",
+        "tier": "C",
+        "quality": "王牌",
+        "bodyType": "战姬型",
+        "stats": {
+          "atk": 35,
+          "def": 55,
+          "spd": 10,
+          "cov": 20
+        },
+        "upgradesTo": [
+          "obs_b_pike"
+        ]
+      },
+      {
+        "id": "obs_b_heavy",
+        "name": "铁序黑曜重甲铁卫",
+        "archetype": "重步兵",
+        "tier": "B",
+        "quality": "王牌",
+        "bodyType": "丰腴型",
+        "stats": {
+          "atk": 50,
+          "def": 115,
+          "spd": 10,
+          "cov": 15
+        },
+        "upgradesTo": []
+      },
+      {
+        "id": "obs_b_bow",
+        "name": "霜狼狙心玄铁弩营",
+        "archetype": "弓箭手",
+        "tier": "B",
+        "quality": "王牌",
+        "bodyType": "战姬型",
+        "stats": {
+          "atk": 110,
+          "def": 30,
+          "spd": 25,
+          "cov": 25
+        },
+        "upgradesTo": [],
+        "regionalUpgradesTo": [
+          "reg_obs_gearcity"
+        ]
+      },
+      {
+        "id": "obs_b_pike",
+        "name": "铁序黑曜玄戟方阵",
+        "archetype": "长枪兵",
+        "tier": "B",
+        "quality": "王牌",
+        "bodyType": "战姬型",
+        "stats": {
+          "atk": 55,
+          "def": 90,
+          "spd": 15,
+          "cov": 30
+        },
+        "upgradesTo": [],
+        "regionalUpgradesTo": [
+          "reg_obs_despair"
+        ]
+      },
+      {
+        "id": "obs_s_guard",
+        "name": "永冬黑潮铁甲卫",
+        "archetype": "长枪兵",
+        "tier": "S",
+        "quality": "绝世",
+        "bodyType": "丰腴型",
+        "stats": {
+          "atk": 185,
+          "def": 320,
+          "spd": 50,
+          "cov": 105
+        },
+        "royalExclusive": true,
+        "upgradesTo": [],
+        "unlockCondition": "promote_as_duke_vassal_or_subjugated_direct_recruit_as_ruler_or_subjugated",
+        "factionId": "obsidian",
+        "rulerHeroId": "sevira",
+        "noblePromotesFrom": [
+          "reg_obs_despair"
+        ]
+      }
+    ],
+    "everlove": [
+      {
+        "id": "lov_f_levy",
+        "name": "花林民妇",
+        "archetype": "征召兵",
+        "tier": "F",
+        "quality": "残兵",
+        "bodyType": "丰腴型",
+        "stats": {
+          "atk": 3,
+          "def": 3,
+          "spd": 2,
+          "cov": 2
+        },
+        "upgradesTo": [
+          "lov_e_light",
+          "lov_e_bow"
+        ]
+      },
+      {
+        "id": "lov_e_light",
+        "name": "花缘藤哨",
+        "archetype": "轻步兵",
+        "tier": "E",
+        "quality": "普通",
+        "bodyType": "战姬型",
+        "stats": {
+          "atk": 10,
+          "def": 10,
+          "spd": 5,
+          "cov": 10
+        },
+        "upgradesTo": [
+          "lov_d_light",
+          "lov_d_skirm"
+        ]
+      },
+      {
+        "id": "lov_e_bow",
+        "name": "蜜谷花弓",
+        "archetype": "弓箭手",
+        "tier": "E",
+        "quality": "精锐",
+        "bodyType": "玲珑型",
+        "stats": {
+          "atk": 25,
+          "def": 5,
+          "spd": 5,
+          "cov": 5
+        },
+        "upgradesTo": [
+          "lov_d_bow",
+          "lov_d_hcav"
+        ]
+      },
+      {
+        "id": "lov_d_light",
+        "name": "棘冠藤剑姬",
+        "archetype": "轻步兵",
+        "tier": "D",
+        "quality": "精锐",
+        "bodyType": "战姬型",
+        "stats": {
+          "atk": 15,
+          "def": 20,
+          "spd": 10,
+          "cov": 15
+        },
+        "upgradesTo": [
+          "lov_c_light"
+        ]
+      },
+      {
+        "id": "lov_d_skirm",
+        "name": "迷雾魅步娘",
+        "archetype": "散兵",
+        "tier": "D",
+        "quality": "精锐",
+        "bodyType": "玲珑型",
+        "stats": {
+          "atk": 10,
+          "def": 10,
+          "spd": 20,
+          "cov": 20
+        },
+        "upgradesTo": [
+          "lov_c_skirm",
+          "lov_c_light"
+        ]
+      },
+      {
+        "id": "lov_d_bow",
+        "name": "铃兰眠香弓",
+        "archetype": "弓箭手",
+        "tier": "D",
+        "quality": "精锐",
+        "bodyType": "玲珑型",
+        "stats": {
+          "atk": 35,
+          "def": 10,
+          "spd": 10,
+          "cov": 5
+        },
+        "upgradesTo": [
+          "lov_c_bow"
+        ]
+      },
+      {
+        "id": "lov_d_hcav",
+        "name": "霜乳花奴骑",
+        "archetype": "弓骑兵",
+        "tier": "D",
+        "quality": "精锐",
+        "bodyType": "战姬型",
+        "stats": {
+          "atk": 15,
+          "def": 10,
+          "spd": 15,
+          "cov": 20
+        },
+        "upgradesTo": [
+          "lov_c_bow"
+        ]
+      },
+      {
+        "id": "lov_c_light",
+        "name": "棘冠硬藤誓剑卫",
+        "archetype": "轻步兵",
+        "tier": "C",
+        "quality": "精锐",
+        "bodyType": "战姬型",
+        "stats": {
+          "atk": 25,
+          "def": 35,
+          "spd": 20,
+          "cov": 20
+        },
+        "upgradesTo": [
+          "lov_b_light"
+        ]
+      },
+      {
+        "id": "lov_c_bow",
+        "name": "绯雾催情神射手",
+        "archetype": "弓箭手",
+        "tier": "C",
+        "quality": "王牌",
+        "bodyType": "玲珑型",
+        "stats": {
+          "atk": 70,
+          "def": 15,
+          "spd": 15,
+          "cov": 20
+        },
+        "upgradesTo": [
+          "lov_b_bow"
+        ]
+      },
+      {
+        "id": "lov_c_skirm",
+        "name": "绯藤迷香潜行娘",
+        "archetype": "散兵",
+        "tier": "C",
+        "quality": "精锐",
+        "bodyType": "玲珑型",
+        "stats": {
+          "atk": 20,
+          "def": 15,
+          "spd": 30,
+          "cov": 35
+        },
+        "upgradesTo": [
+          "lov_b_skirm"
+        ]
+      },
+      {
+        "id": "lov_b_light",
+        "name": "月蕊魅藤舞刃精锐",
+        "archetype": "轻步兵",
+        "tier": "B",
+        "quality": "王牌",
+        "bodyType": "战姬型",
+        "stats": {
+          "atk": 50,
+          "def": 65,
+          "spd": 35,
+          "cov": 40
+        },
+        "upgradesTo": [],
+        "regionalUpgradesTo": [
+          "reg_lov_thornfort"
+        ]
+      },
+      {
+        "id": "lov_b_bow",
+        "name": "永恒密林断魂弓姬",
+        "archetype": "弓箭手",
+        "tier": "B",
+        "quality": "王牌",
+        "bodyType": "玲珑型",
+        "stats": {
+          "atk": 115,
+          "def": 25,
+          "spd": 25,
+          "cov": 25
+        },
+        "upgradesTo": [],
+        "regionalUpgradesTo": [
+          "reg_lov_bloomhome"
+        ]
+      },
+      {
+        "id": "lov_b_skirm",
+        "name": "月蕊魅藤潜影魅娘",
+        "archetype": "散兵",
+        "tier": "B",
+        "quality": "王牌",
+        "bodyType": "玲珑型",
+        "stats": {
+          "atk": 35,
+          "def": 35,
+          "spd": 55,
+          "cov": 65
+        },
+        "upgradesTo": [],
+        "regionalUpgradesTo": [
+          "reg_lov_twilightbay"
+        ]
+      },
+      {
+        "id": "lov_s_guard",
+        "name": "不凋蜜藤缠花亲卫",
+        "archetype": "散兵",
+        "tier": "S",
+        "quality": "绝世",
+        "bodyType": "丰腴型",
+        "stats": {
+          "atk": 125,
+          "def": 125,
+          "spd": 195,
+          "cov": 215
+        },
+        "royalExclusive": true,
+        "upgradesTo": [],
+        "unlockCondition": "promote_as_duke_vassal_or_subjugated_direct_recruit_as_ruler_or_subjugated",
+        "factionId": "everlove",
+        "rulerHeroId": "emerienne",
+        "noblePromotesFrom": [
+          "reg_lov_twilightbay"
+        ]
+      }
+    ],
+    "sanctum": [
+      {
+        "id": "san_f_levy",
+        "name": "虔诚信女",
+        "archetype": "征召兵",
+        "tier": "F",
+        "quality": "普通",
+        "bodyType": "丰腴型",
+        "stats": {
+          "atk": 3,
+          "def": 3,
+          "spd": 2,
+          "cov": 2
+        },
+        "upgradesTo": [
+          "san_e_heavy",
+          "san_e_pike"
+        ]
+      },
+      {
+        "id": "san_e_heavy",
+        "name": "白羊锤卫",
+        "archetype": "重步兵",
+        "tier": "E",
+        "quality": "普通",
+        "bodyType": "丰腴型",
+        "stats": {
+          "atk": 10,
+          "def": 20,
+          "spd": 0,
+          "cov": 5
+        },
+        "upgradesTo": [
+          "san_d_heavy",
+          "san_d_hcav"
+        ]
+      },
+      {
+        "id": "san_e_pike",
+        "name": "曙光圣戟",
+        "archetype": "长枪兵",
+        "tier": "E",
+        "quality": "普通",
+        "bodyType": "丰腴型",
+        "stats": {
+          "atk": 10,
+          "def": 15,
+          "spd": 5,
+          "cov": 5
+        },
+        "upgradesTo": [
+          "san_d_heavy",
+          "san_d_light"
+        ]
+      },
+      {
+        "id": "san_d_heavy",
+        "name": "永辉贞锁姬",
+        "archetype": "重步兵",
+        "tier": "D",
+        "quality": "精锐",
+        "bodyType": "丰腴型",
+        "stats": {
+          "atk": 15,
+          "def": 35,
+          "spd": 5,
+          "cov": 5
+        },
+        "upgradesTo": [
+          "san_c_heavy"
+        ]
+      },
+      {
+        "id": "san_d_hcav",
+        "name": "白羊圣锤骑",
+        "archetype": "重骑兵",
+        "tier": "D",
+        "quality": "精锐",
+        "bodyType": "战姬型",
+        "stats": {
+          "atk": 20,
+          "def": 15,
+          "spd": 15,
+          "cov": 10
+        },
+        "upgradesTo": [
+          "san_c_hcav"
+        ]
+      },
+      {
+        "id": "san_d_light",
+        "name": "永辉誓剑姬",
+        "archetype": "轻步兵",
+        "tier": "D",
+        "quality": "精锐",
+        "bodyType": "战姬型",
+        "stats": {
+          "atk": 15,
+          "def": 20,
+          "spd": 10,
+          "cov": 15
+        },
+        "upgradesTo": [
+          "san_c_light"
+        ]
+      },
+      {
+        "id": "san_c_heavy",
+        "name": "圣辉殉道白甲卫",
+        "archetype": "重步兵",
+        "tier": "C",
+        "quality": "精锐",
+        "bodyType": "丰腴型",
+        "stats": {
+          "atk": 25,
+          "def": 60,
+          "spd": 5,
+          "cov": 10
+        },
+        "upgradesTo": [
+          "san_b_heavy"
+        ]
+      },
+      {
+        "id": "san_c_hcav",
+        "name": "赤火净世审判骑",
+        "archetype": "重骑兵",
+        "tier": "C",
+        "quality": "精锐",
+        "bodyType": "战姬型",
+        "stats": {
+          "atk": 35,
+          "def": 25,
+          "spd": 25,
+          "cov": 15
+        },
+        "upgradesTo": [
+          "san_b_hcav"
+        ]
+      },
+      {
+        "id": "san_c_light",
+        "name": "圣辉殉道誓剑卫",
+        "archetype": "轻步兵",
+        "tier": "C",
+        "quality": "精锐",
+        "bodyType": "战姬型",
+        "stats": {
+          "atk": 25,
+          "def": 35,
+          "spd": 20,
+          "cov": 20
+        },
+        "upgradesTo": [
+          "san_b_light"
+        ]
+      },
+      {
+        "id": "san_b_heavy",
+        "name": "静默圣言苦修铁壁",
+        "archetype": "重步兵",
+        "tier": "B",
+        "quality": "王牌",
+        "bodyType": "丰腴型",
+        "stats": {
+          "atk": 50,
+          "def": 115,
+          "spd": 10,
+          "cov": 15
+        },
+        "upgradesTo": []
+      },
+      {
+        "id": "san_b_hcav",
+        "name": "烈焰圣歌重锤圣骑",
+        "archetype": "重骑兵",
+        "tier": "B",
+        "quality": "王牌",
+        "bodyType": "战姬型",
+        "stats": {
+          "atk": 70,
+          "def": 45,
+          "spd": 50,
+          "cov": 25
+        },
+        "upgradesTo": [],
+        "regionalUpgradesTo": [
+          "reg_san_holycity"
+        ]
+      },
+      {
+        "id": "san_b_light",
+        "name": "静默圣言苦修剑卫",
+        "archetype": "轻步兵",
+        "tier": "B",
+        "quality": "王牌",
+        "bodyType": "战姬型",
+        "stats": {
+          "atk": 50,
+          "def": 65,
+          "spd": 35,
+          "cov": 40
+        },
+        "upgradesTo": [],
+        "regionalUpgradesTo": [
+          "reg_san_flameabbey"
+        ]
+      },
+      {
+        "id": "san_s_guard",
+        "name": "圣女贞锁净白卫",
+        "archetype": "轻步兵",
+        "tier": "S",
+        "quality": "绝世",
+        "bodyType": "丰腴型",
+        "stats": {
+          "atk": 185,
+          "def": 225,
+          "spd": 115,
+          "cov": 135
+        },
+        "royalExclusive": true,
+        "upgradesTo": [],
+        "unlockCondition": "promote_as_duke_vassal_or_subjugated_direct_recruit_as_ruler_or_subjugated",
+        "factionId": "sanctum",
+        "rulerHeroId": "clara",
+        "noblePromotesFrom": [
+          "reg_san_flameabbey"
+        ]
+      }
+    ],
+    "westmarch": [
+      {
+        "id": "wes_f_levy",
+        "name": "城邦民兵",
+        "archetype": "征召兵",
+        "tier": "F",
+        "quality": "普通",
+        "bodyType": "战姬型",
+        "stats": {
+          "atk": 3,
+          "def": 3,
+          "spd": 2,
+          "cov": 2
+        },
+        "upgradesTo": [
+          "wes_e_pike",
+          "wes_e_bow"
+        ]
+      },
+      {
+        "id": "wes_e_pike",
+        "name": "商盟长戟",
+        "archetype": "长枪兵",
+        "tier": "E",
+        "quality": "精锐",
+        "bodyType": "战姬型",
+        "stats": {
+          "atk": 10,
+          "def": 20,
+          "spd": 5,
+          "cov": 5
+        },
+        "upgradesTo": [
+          "wes_d_heavy",
+          "wes_d_hcav"
+        ]
+      },
+      {
+        "id": "wes_e_bow",
+        "name": "风暴港弩",
+        "archetype": "弓箭手",
+        "tier": "E",
+        "quality": "精锐",
+        "bodyType": "玲珑型",
+        "stats": {
+          "atk": 25,
+          "def": 5,
+          "spd": 5,
+          "cov": 5
+        },
+        "upgradesTo": [
+          "wes_d_bow",
+          "wes_d_skirm"
+        ]
+      },
+      {
+        "id": "wes_d_heavy",
+        "name": "天鹅碧钢盾",
+        "archetype": "重步兵",
+        "tier": "D",
+        "quality": "精锐",
+        "bodyType": "丰腴型",
+        "stats": {
+          "atk": 15,
+          "def": 35,
+          "spd": 5,
+          "cov": 5
+        },
+        "upgradesTo": [
+          "wes_c_heavy"
+        ]
+      },
+      {
+        "id": "wes_d_hcav",
+        "name": "狮心铁鞍骑",
+        "archetype": "重骑兵",
+        "tier": "D",
+        "quality": "精锐",
+        "bodyType": "战姬型",
+        "stats": {
+          "atk": 20,
+          "def": 15,
+          "spd": 15,
+          "cov": 10
+        },
+        "upgradesTo": [
+          "wes_c_hcav"
+        ]
+      },
+      {
+        "id": "wes_d_bow",
+        "name": "碧潮晶矢弓",
+        "archetype": "弓箭手",
+        "tier": "D",
+        "quality": "精锐",
+        "bodyType": "玲珑型",
+        "stats": {
+          "atk": 35,
+          "def": 10,
+          "spd": 10,
+          "cov": 5
+        },
+        "upgradesTo": [
+          "wes_c_bow"
+        ]
+      },
+      {
+        "id": "wes_d_skirm",
+        "name": "海岸月夜狐",
+        "archetype": "散兵",
+        "tier": "D",
+        "quality": "精锐",
+        "bodyType": "玲珑型",
+        "stats": {
+          "atk": 10,
+          "def": 10,
+          "spd": 20,
+          "cov": 20
+        },
+        "upgradesTo": [
+          "wes_c_bow"
+        ]
+      },
+      {
+        "id": "wes_c_heavy",
+        "name": "铁牙金饷重甲步",
+        "archetype": "重步兵",
+        "tier": "C",
+        "quality": "精锐",
+        "bodyType": "丰腴型",
+        "stats": {
+          "atk": 30,
+          "def": 55,
+          "spd": 5,
+          "cov": 10
+        },
+        "upgradesTo": [
+          "wes_b_heavy"
+        ]
+      },
+      {
+        "id": "wes_c_hcav",
+        "name": "冯艾森北境突骑",
+        "archetype": "重骑兵",
+        "tier": "C",
+        "quality": "精锐",
+        "bodyType": "战姬型",
+        "stats": {
+          "atk": 35,
+          "def": 25,
+          "spd": 25,
+          "cov": 15
+        },
+        "upgradesTo": [
+          "wes_b_hcav"
+        ]
+      },
+      {
+        "id": "wes_c_bow",
+        "name": "德雷克舰载穿弩",
+        "archetype": "弓箭手",
+        "tier": "C",
+        "quality": "精锐",
+        "bodyType": "战姬型",
+        "stats": {
+          "atk": 55,
+          "def": 15,
+          "spd": 15,
+          "cov": 15
+        },
+        "upgradesTo": [
+          "wes_b_bow"
+        ]
+      },
+      {
+        "id": "wes_b_heavy",
+        "name": "万商联席镀银重卫",
+        "archetype": "重步兵",
+        "tier": "B",
+        "quality": "王牌",
+        "bodyType": "丰腴型",
+        "stats": {
+          "atk": 55,
+          "def": 110,
+          "spd": 10,
+          "cov": 15
+        },
+        "upgradesTo": [],
+        "regionalUpgradesTo": [
+          "reg_wes_swanport"
+        ]
+      },
+      {
+        "id": "wes_b_hcav",
+        "name": "断脊狮心重装枪骑",
+        "archetype": "重骑兵",
+        "tier": "B",
+        "quality": "王牌",
+        "bodyType": "战姬型",
+        "stats": {
+          "atk": 70,
+          "def": 45,
+          "spd": 50,
+          "cov": 25
+        },
+        "upgradesTo": [],
+        "regionalUpgradesTo": [
+          "reg_wes_lionheart"
+        ]
+      },
+      {
+        "id": "wes_b_bow",
+        "name": "碧潮学院共鸣弩营",
+        "archetype": "弓箭手",
+        "tier": "B",
+        "quality": "王牌",
+        "bodyType": "玲珑型",
+        "stats": {
+          "atk": 115,
+          "def": 25,
+          "spd": 25,
+          "cov": 25
+        },
+        "upgradesTo": [],
+        "regionalUpgradesTo": [
+          "reg_wes_azuretide"
+        ]
+      },
+      {
+        "id": "wes_s_guard",
+        "name": "碧潮星海天鹅女皇卫",
+        "archetype": "弓箭手",
+        "tier": "S",
+        "quality": "绝世",
+        "bodyType": "战姬型",
+        "stats": {
+          "atk": 370,
+          "def": 105,
+          "spd": 95,
+          "cov": 90
+        },
+        "royalExclusive": true,
+        "unlockCondition": "promote_as_duke_vassal_or_subjugated_direct_recruit_as_ruler_or_subjugated",
+        "factionId": "westmarch",
+        "rulerHeroId": "lisette",
+        "noblePromotesFrom": [
+          "reg_wes_azuretide"
+        ],
+        "upgradesTo": []
+      }
+    ],
+    "deepforge": [
+      {
+        "id": "dep_e_heavy",
+        "name": "浅层矿卫",
+        "archetype": "重步兵",
+        "tier": "E",
+        "quality": "精锐",
+        "bodyType": "丰腴型",
+        "stats": {
+          "atk": 10,
+          "def": 25,
+          "spd": 0,
+          "cov": 5
+        },
+        "upgradesTo": [
+          "dep_d_heavy",
+          "dep_d_bow"
+        ]
+      },
+      {
+        "id": "dep_d_heavy",
+        "name": "铁门重盾娘",
+        "archetype": "重步兵",
+        "tier": "D",
+        "quality": "王牌",
+        "bodyType": "丰腴型",
+        "stats": {
+          "atk": 20,
+          "def": 45,
+          "spd": 5,
+          "cov": 5
+        },
+        "upgradesTo": [
+          "dep_c_heavy"
+        ]
+      },
+      {
+        "id": "dep_d_bow",
+        "name": "发条齿轮弩",
+        "archetype": "弓箭手",
+        "tier": "D",
+        "quality": "王牌",
+        "bodyType": "丰腴型",
+        "stats": {
+          "atk": 40,
+          "def": 15,
+          "spd": 5,
+          "cov": 10
+        },
+        "upgradesTo": [
+          "dep_c_bow"
+        ]
+      },
+      {
+        "id": "dep_c_heavy",
+        "name": "赤焰深铁震锤卫",
+        "archetype": "重步兵",
+        "tier": "C",
+        "quality": "王牌",
+        "bodyType": "丰腴型",
+        "stats": {
+          "atk": 35,
+          "def": 70,
+          "spd": 5,
+          "cov": 10
+        },
+        "upgradesTo": [
+          "dep_b_heavy"
+        ]
+      },
+      {
+        "id": "dep_c_bow",
+        "name": "秘银绞盘连发弩",
+        "archetype": "弓箭手",
+        "tier": "C",
+        "quality": "王牌",
+        "bodyType": "丰腴型",
+        "stats": {
+          "atk": 70,
+          "def": 20,
+          "spd": 15,
+          "cov": 15
+        },
+        "upgradesTo": []
+      },
+      {
+        "id": "dep_b_heavy",
+        "name": "七公会秘银铁山卫",
+        "archetype": "重步兵",
+        "tier": "B",
+        "quality": "绝世",
+        "bodyType": "丰腴型",
+        "stats": {
+          "atk": 70,
+          "def": 145,
+          "spd": 10,
+          "cov": 15
+        },
+        "upgradesTo": [],
+        "regionalUpgradesTo": [
+          "reg_dep_mainhall"
+        ]
+      },
+      {
+        "id": "dep_s_guard",
+        "name": "深炉铁壁锻甲卫",
+        "archetype": "重步兵",
+        "tier": "S",
+        "quality": "超凡",
+        "bodyType": "丰腴型",
+        "stats": {
+          "atk": 210,
+          "def": 545,
+          "spd": 35,
+          "cov": 90
+        },
+        "royalExclusive": true,
+        "upgradesTo": [],
+        "unlockCondition": "promote_as_duke_vassal_or_subjugated_direct_recruit_as_ruler_or_subjugated",
+        "factionId": "deepforge",
+        "rulerHeroId": "hildegard",
+        "noblePromotesFrom": [
+          "reg_dep_mainhall"
+        ]
+      }
+    ],
+    "shatterfang": [
+      {
+        "id": "sha_f_levy",
+        "name": "沼泽猎奴",
+        "archetype": "征召兵",
+        "tier": "F",
+        "quality": "残兵",
+        "bodyType": "战姬型",
+        "stats": {
+          "atk": 3,
+          "def": 3,
+          "spd": 2,
+          "cov": 2
+        },
+        "upgradesTo": [
+          "sha_e_skirm",
+          "sha_e_lcav"
+        ]
+      },
+      {
+        "id": "sha_e_skirm",
+        "name": "毒沼兽娘",
+        "archetype": "散兵",
+        "tier": "E",
+        "quality": "普通",
+        "bodyType": "战姬型",
+        "stats": {
+          "atk": 5,
+          "def": 5,
+          "spd": 15,
+          "cov": 10
+        },
+        "upgradesTo": [
+          "sha_d_skirm",
+          "sha_d_light"
+        ]
+      },
+      {
+        "id": "sha_e_lcav",
+        "name": "荒原猪骑",
+        "archetype": "轻骑兵",
+        "tier": "E",
+        "quality": "普通",
+        "bodyType": "战姬型",
+        "stats": {
+          "atk": 5,
+          "def": 5,
+          "spd": 15,
+          "cov": 10
+        },
+        "upgradesTo": [
+          "sha_d_lcav",
+          "sha_d_hcav"
+        ]
+      },
+      {
+        "id": "sha_d_light",
+        "name": "红牙双斧姬",
+        "archetype": "轻步兵",
+        "tier": "D",
+        "quality": "精锐",
+        "bodyType": "战姬型",
+        "stats": {
+          "atk": 20,
+          "def": 15,
+          "spd": 15,
+          "cov": 10
+        },
+        "upgradesTo": [
+          "sha_c_light"
+        ]
+      },
+      {
+        "id": "sha_d_skirm",
+        "name": "群岛赤帆手",
+        "archetype": "散兵",
+        "tier": "D",
+        "quality": "精锐",
+        "bodyType": "丰腴型",
+        "stats": {
+          "atk": 10,
+          "def": 10,
+          "spd": 20,
+          "cov": 20
+        },
+        "upgradesTo": [
+          "sha_c_light"
+        ]
+      },
+      {
+        "id": "sha_d_lcav",
+        "name": "黑豹发情骑",
+        "archetype": "轻骑兵",
+        "tier": "D",
+        "quality": "精锐",
+        "bodyType": "战姬型",
+        "stats": {
+          "atk": 10,
+          "def": 10,
+          "spd": 25,
+          "cov": 15
+        },
+        "upgradesTo": [
+          "sha_c_lcav"
+        ]
+      },
+      {
+        "id": "sha_d_hcav",
+        "name": "荒原弯弓骑",
+        "archetype": "弓骑兵",
+        "tier": "D",
+        "quality": "精锐",
+        "bodyType": "战姬型",
+        "stats": {
+          "atk": 15,
+          "def": 10,
+          "spd": 15,
+          "cov": 20
+        },
+        "upgradesTo": [
+          "sha_c_hcav"
+        ]
+      },
+      {
+        "id": "sha_c_light",
+        "name": "灰沼冻爪撕甲卫",
+        "archetype": "轻步兵",
+        "tier": "C",
+        "quality": "精锐",
+        "bodyType": "战姬型",
+        "stats": {
+          "atk": 30,
+          "def": 30,
+          "spd": 20,
+          "cov": 20
+        },
+        "upgradesTo": [
+          "sha_b_lcav"
+        ]
+      },
+      {
+        "id": "sha_c_lcav",
+        "name": "叹息巨蜥毒矛骑",
+        "archetype": "轻骑兵",
+        "tier": "C",
+        "quality": "精锐",
+        "bodyType": "战姬型",
+        "stats": {
+          "atk": 15,
+          "def": 15,
+          "spd": 40,
+          "cov": 30
+        },
+        "upgradesTo": [
+          "sha_b_lcav"
+        ]
+      },
+      {
+        "id": "sha_c_hcav",
+        "name": "风嚎毒羽游牧骑",
+        "archetype": "弓骑兵",
+        "tier": "C",
+        "quality": "精锐",
+        "bodyType": "战姬型",
+        "stats": {
+          "atk": 30,
+          "def": 15,
+          "spd": 25,
+          "cov": 30
+        },
+        "upgradesTo": []
+      },
+      {
+        "id": "sha_b_lcav",
+        "name": "铁甲犀群狂暴冲骑",
+        "archetype": "轻骑兵",
+        "tier": "B",
+        "quality": "王牌",
+        "bodyType": "战姬型",
+        "stats": {
+          "atk": 35,
+          "def": 30,
+          "spd": 75,
+          "cov": 50
+        },
+        "upgradesTo": [],
+        "regionalUpgradesTo": [
+          "reg_sha_redfang"
+        ]
+      },
+      {
+        "id": "sha_s_guard",
+        "name": "碎牙嚎月亲牙卫",
+        "archetype": "轻骑兵",
+        "tier": "S",
+        "quality": "绝世",
+        "bodyType": "战姬型",
+        "stats": {
+          "atk": 100,
+          "def": 100,
+          "spd": 275,
+          "cov": 185
+        },
+        "royalExclusive": true,
+        "upgradesTo": [],
+        "unlockCondition": "promote_as_duke_vassal_or_subjugated_direct_recruit_as_ruler_or_subjugated",
+        "factionId": "shatterfang",
+        "rulerHeroId": "maruka",
+        "noblePromotesFrom": [
+          "reg_sha_redfang"
+        ]
+      }
+    ],
+    "skyfree": [
+      {
+        "id": "sky_e_bow",
+        "name": "云脊羽弓",
+        "archetype": "弓骑兵",
+        "tier": "E",
+        "quality": "精锐",
+        "bodyType": "玲珑型",
+        "stats": {
+          "atk": 10,
+          "def": 5,
+          "spd": 10,
+          "cov": 15
+        },
+        "upgradesTo": [
+          "sky_d_bow",
+          "sky_d_lcav"
+        ]
+      },
+      {
+        "id": "sky_d_bow",
+        "name": "苍穹颤弦弓",
+        "archetype": "弓骑兵",
+        "tier": "D",
+        "quality": "精锐",
+        "bodyType": "玲珑型",
+        "stats": {
+          "atk": 15,
+          "def": 10,
+          "spd": 15,
+          "cov": 20
+        },
+        "upgradesTo": [
+          "sky_c_bow"
+        ]
+      },
+      {
+        "id": "sky_d_lcav",
+        "name": "暴风疾翼哨",
+        "archetype": "轻骑兵",
+        "tier": "D",
+        "quality": "精锐",
+        "bodyType": "战姬型",
+        "stats": {
+          "atk": 10,
+          "def": 10,
+          "spd": 25,
+          "cov": 15
+        },
+        "upgradesTo": [
+          "sky_c_lcav"
+        ]
+      },
+      {
+        "id": "sky_c_bow",
+        "name": "星坠矿晶高空弓",
+        "archetype": "弓骑兵",
+        "tier": "C",
+        "quality": "王牌",
+        "bodyType": "玲珑型",
+        "stats": {
+          "atk": 35,
+          "def": 15,
+          "spd": 30,
+          "cov": 40
+        },
+        "upgradesTo": [
+          "sky_b_bow"
+        ]
+      },
+      {
+        "id": "sky_c_lcav",
+        "name": "月隐无声俯冲刃",
+        "archetype": "轻骑兵",
+        "tier": "C",
+        "quality": "王牌",
+        "bodyType": "战姬型",
+        "stats": {
+          "atk": 20,
+          "def": 15,
+          "spd": 50,
+          "cov": 35
+        },
+        "upgradesTo": []
+      },
+      {
+        "id": "sky_b_bow",
+        "name": "风语台云端凝晶翼",
+        "archetype": "弓骑兵",
+        "tier": "B",
+        "quality": "王牌",
+        "bodyType": "战姬型",
+        "stats": {
+          "atk": 55,
+          "def": 25,
+          "spd": 50,
+          "cov": 60
+        },
+        "upgradesTo": [],
+        "regionalUpgradesTo": [
+          "reg_sky_starfall"
+        ]
+      },
+      {
+        "id": "sky_s_guard",
+        "name": "六翼苍穹天射亲卫",
+        "archetype": "弓骑兵",
+        "tier": "S",
+        "quality": "绝世",
+        "bodyType": "战姬型",
+        "stats": {
+          "atk": 170,
+          "def": 80,
+          "spd": 145,
+          "cov": 265
+        },
+        "royalExclusive": true,
+        "upgradesTo": [],
+        "unlockCondition": "promote_as_duke_vassal_or_subjugated_direct_recruit_as_ruler_or_subjugated",
+        "factionId": "skyfree",
+        "rulerHeroId": "seraphina",
+        "noblePromotesFrom": [
+          "reg_sky_starfall"
+        ]
+      }
+    ]
+  },
+  "regionalUnits": [
+    {
+      "id": "reg_sun_constantia",
+      "legacyId": "sun_a_guard",
+      "name": "黄金垂蜜誓卫",
+      "archetype": "重步兵",
+      "tier": "A",
+      "quality": "王牌",
+      "bodyType": "丰腴型",
+      "stats": {
+        "atk": 70,
+        "def": 190,
+        "spd": 20,
+        "cov": 30
+      },
+      "factionOrigin": "sunstone",
+      "provinceId": "sun_sunbeam",
+      "countyId": "sun_sunbeam_1",
+      "landmarkName": "君士坦提娅",
+      "seasonCap": 200,
+      "regionalPerk": "王城三重城墙守城防+15%",
+      "upgradesTo": [],
+      "promotesFrom": [
+        "sun_b_heavy"
+      ]
+    },
+    {
+      "id": "reg_sun_eastdawn",
+      "name": "晨辉金鬃圣枪骑",
+      "archetype": "重骑兵",
+      "tier": "A",
+      "quality": "王牌",
+      "bodyType": "战姬型",
+      "stats": {
+        "atk": 110,
+        "def": 75,
+        "spd": 80,
+        "cov": 45
+      },
+      "factionOrigin": "sunstone",
+      "provinceId": "sun_eastdawn",
+      "countyId": "sun_eastdawn_1",
+      "landmarkName": "晨辉堡与金鬃草原",
+      "seasonCap": 180,
+      "regionalPerk": "金鬃战马平原冲锋动能+20%",
+      "upgradesTo": [],
+      "promotesFrom": [
+        "sun_b_hcav"
+      ],
+      "nobleUpgradesTo": [
+        "sun_s_guard"
+      ]
+    },
+    {
+      "id": "reg_sun_shatterbone",
+      "name": "碎骨关铁戟破骑营",
+      "archetype": "长枪兵",
+      "tier": "A",
+      "quality": "王牌",
+      "bodyType": "战姬型",
+      "stats": {
+        "atk": 90,
+        "def": 140,
+        "spd": 30,
+        "cov": 50
+      },
+      "factionOrigin": "sunstone",
+      "provinceId": "sun_northshield",
+      "countyId": "sun_northshield_1",
+      "landmarkName": "碎骨关要塞",
+      "seasonCap": 200,
+      "regionalPerk": "关隘反骑枪阵对骑兵伤害+25%",
+      "upgradesTo": [],
+      "promotesFrom": [
+        "com_b_pike"
+      ]
+    },
+    {
+      "id": "reg_obs_despair",
+      "legacyId": "obs_a_guard",
+      "name": "绝境城寒铁执法官",
+      "archetype": "长枪兵",
+      "tier": "A",
+      "quality": "王牌",
+      "bodyType": "战姬型",
+      "stats": {
+        "atk": 90,
+        "def": 150,
+        "spd": 25,
+        "cov": 45
+      },
+      "factionOrigin": "obsidian",
+      "provinceId": "obs_core",
+      "countyId": "obs_core_1",
+      "landmarkName": "绝境城",
+      "seasonCap": 200,
+      "regionalPerk": "铁序督战反骑枪阵：对骑兵伤害+25%，本阵士气稳定",
+      "upgradesTo": [],
+      "promotesFrom": [
+        "obs_b_pike"
+      ],
+      "nobleUpgradesTo": [
+        "obs_s_guard"
+      ]
+    },
+    {
+      "id": "reg_obs_gearcity",
+      "name": "齿轮城地热连发重弩",
+      "archetype": "弓箭手",
+      "tier": "A",
+      "quality": "王牌",
+      "bodyType": "战姬型",
+      "stats": {
+        "atk": 175,
+        "def": 45,
+        "spd": 45,
+        "cov": 45
+      },
+      "factionOrigin": "obsidian",
+      "provinceId": "obs_core",
+      "countyId": "obs_core_2",
+      "landmarkName": "齿轮城军工区",
+      "seasonCap": 180,
+      "regionalPerk": "地热锻弩：对重步兵破甲+20%",
+      "upgradesTo": [],
+      "promotesFrom": [
+        "obs_b_bow"
+      ]
+    },
+    {
+      "id": "reg_lov_bloomhome",
+      "legacyId": "lov_a_guard",
+      "name": "繁花堕梦弓蕊射手",
+      "archetype": "弓箭手",
+      "tier": "A",
+      "quality": "王牌",
+      "bodyType": "玲珑型",
+      "stats": {
+        "atk": 185,
+        "def": 45,
+        "spd": 30,
+        "cov": 50
+      },
+      "factionOrigin": "everlove",
+      "provinceId": "lov_heart",
+      "countyId": "lov_heart_1",
+      "landmarkName": "花之乡",
+      "seasonCap": 200,
+      "regionalPerk": "花粉毒矢：命中额外叠加敌军崩溃槽",
+      "upgradesTo": [],
+      "promotesFrom": [
+        "lov_b_bow"
+      ]
+    },
+    {
+      "id": "reg_lov_thornfort",
+      "name": "棘冠堡圣藤誓剑卫",
+      "archetype": "轻步兵",
+      "tier": "A",
+      "quality": "王牌",
+      "bodyType": "战姬型",
+      "stats": {
+        "atk": 85,
+        "def": 100,
+        "spd": 60,
+        "cov": 65
+      },
+      "factionOrigin": "everlove",
+      "provinceId": "lov_edge",
+      "countyId": "lov_edge_2",
+      "landmarkName": "棘冠堡防线",
+      "seasonCap": 180,
+      "regionalPerk": "密林边防战全属性+15%",
+      "upgradesTo": [],
+      "promotesFrom": [
+        "lov_b_light"
+      ]
+    },
+    {
+      "id": "reg_lov_twilightbay",
+      "name": "暮光湾绯雾诱捕魅影",
+      "archetype": "散兵",
+      "tier": "A",
+      "quality": "王牌",
+      "bodyType": "玲珑型",
+      "stats": {
+        "atk": 60,
+        "def": 55,
+        "spd": 95,
+        "cov": 100
+      },
+      "factionOrigin": "everlove",
+      "provinceId": "lov_edge",
+      "countyId": "lov_edge_1",
+      "landmarkName": "暮光湾外贸港",
+      "seasonCap": 180,
+      "regionalPerk": "战后俘虏率额外+10%",
+      "upgradesTo": [],
+      "promotesFrom": [
+        "lov_b_skirm",
+        "com_b_skirm"
+      ],
+      "nobleUpgradesTo": [
+        "lov_s_guard"
+      ]
+    },
+    {
+      "id": "reg_san_flameabbey",
+      "name": "烈焰修院焚异重锤姬",
+      "archetype": "轻步兵",
+      "tier": "A",
+      "quality": "王牌",
+      "bodyType": "战姬型",
+      "stats": {
+        "atk": 90,
+        "def": 105,
+        "spd": 55,
+        "cov": 60
+      },
+      "factionOrigin": "sanctum",
+      "provinceId": "san_southash",
+      "countyId": "san_southash_1",
+      "landmarkName": "烈焰修道院",
+      "seasonCap": 180,
+      "regionalPerk": "狂信圣战团：高原林地灵活推进，免疫初次AE精神魅惑",
+      "upgradesTo": [],
+      "promotesFrom": [
+        "san_b_light"
+      ],
+      "nobleUpgradesTo": [
+        "san_s_guard"
+      ]
+    },
+    {
+      "id": "reg_san_holycity",
+      "legacyId": "san_a_guard",
+      "name": "炽阳烙印审判骑",
+      "archetype": "重骑兵",
+      "tier": "A",
+      "quality": "王牌",
+      "bodyType": "战姬型",
+      "stats": {
+        "atk": 115,
+        "def": 70,
+        "spd": 80,
+        "cov": 45
+      },
+      "factionOrigin": "sanctum",
+      "provinceId": "san_holy",
+      "countyId": "san_holy_1",
+      "landmarkName": "永辉圣城",
+      "seasonCap": 180,
+      "regionalPerk": "圣焰冲锋首回合破防+20%",
+      "upgradesTo": [],
+      "promotesFrom": [
+        "san_b_hcav"
+      ]
+    },
+    {
+      "id": "reg_wes_azuretide",
+      "name": "碧潮学院圣晶穿云弩",
+      "archetype": "弓箭手",
+      "tier": "A",
+      "quality": "王牌",
+      "bodyType": "玲珑型",
+      "stats": {
+        "atk": 180,
+        "def": 45,
+        "spd": 40,
+        "cov": 45
+      },
+      "factionOrigin": "westmarch",
+      "provinceId": "wes_inland",
+      "countyId": "wes_inland_2",
+      "landmarkName": "碧潮镇学府区",
+      "seasonCap": 160,
+      "regionalPerk": "AE晶能连射破甲+20%",
+      "upgradesTo": [],
+      "promotesFrom": [
+        "wes_b_bow"
+      ],
+      "nobleUpgradesTo": [
+        "wes_s_guard"
+      ]
+    },
+    {
+      "id": "reg_wes_lionheart",
+      "legacyId": "wes_a_guard2",
+      "name": "狮心堡铁牙突骑",
+      "archetype": "重骑兵",
+      "tier": "A",
+      "quality": "王牌",
+      "bodyType": "战姬型",
+      "stats": {
+        "atk": 110,
+        "def": 80,
+        "spd": 75,
+        "cov": 45
+      },
+      "factionOrigin": "westmarch",
+      "provinceId": "wes_north",
+      "countyId": "wes_north_1",
+      "landmarkName": "狮心堡",
+      "seasonCap": 180,
+      "regionalPerk": "平原反冲锋与侧翼突击+15%",
+      "upgradesTo": [],
+      "promotesFrom": [
+        "wes_b_hcav"
+      ]
+    },
+    {
+      "id": "reg_wes_swanport",
+      "legacyId": "wes_a_guard1",
+      "name": "天鹅港镜潮卫",
+      "archetype": "重步兵",
+      "tier": "A",
+      "quality": "王牌",
+      "bodyType": "丰腴型",
+      "stats": {
+        "atk": 80,
+        "def": 180,
+        "spd": 20,
+        "cov": 30
+      },
+      "factionOrigin": "westmarch",
+      "provinceId": "wes_harbor",
+      "countyId": "wes_harbor_1",
+      "landmarkName": "天鹅港",
+      "seasonCap": 200,
+      "regionalPerk": "海岸与港口战攻防+15%",
+      "upgradesTo": [],
+      "promotesFrom": [
+        "wes_b_heavy"
+      ]
+    },
+    {
+      "id": "reg_dep_crimsonpit",
+      "name": "赤焰坑秘银火铳娘",
+      "archetype": "弓箭手",
+      "tier": "A",
+      "quality": "王牌",
+      "bodyType": "丰腴型",
+      "stats": {
+        "atk": 180,
+        "def": 55,
+        "spd": 35,
+        "cov": 40
+      },
+      "factionOrigin": "deepforge",
+      "provinceId": "dep_deep",
+      "countyId": "dep_deep_1",
+      "landmarkName": "赤焰坑冶炼区",
+      "seasonCap": 150,
+      "regionalPerk": "秘银火铳齐射附带震慑崩心",
+      "upgradesTo": []
+    },
+    {
+      "id": "reg_dep_mainhall",
+      "legacyId": "dep_a_guard",
+      "name": "深炉轰鸣炮锤队",
+      "archetype": "重步兵",
+      "tier": "A",
+      "quality": "王牌",
+      "bodyType": "丰腴型",
+      "stats": {
+        "atk": 100,
+        "def": 170,
+        "spd": 15,
+        "cov": 25
+      },
+      "factionOrigin": "deepforge",
+      "provinceId": "dep_shallow",
+      "countyId": "dep_shallow_1",
+      "landmarkName": "深炉主城",
+      "seasonCap": 160,
+      "regionalPerk": "攻城破门与地道战伤害+25%",
+      "upgradesTo": [],
+      "promotesFrom": [
+        "dep_b_heavy"
+      ],
+      "nobleUpgradesTo": [
+        "dep_s_guard"
+      ]
+    },
+    {
+      "id": "reg_sha_redfang",
+      "legacyId": "sha_a_guard",
+      "name": "腐沼嚎叫骑手",
+      "archetype": "轻骑兵",
+      "tier": "A",
+      "quality": "王牌",
+      "bodyType": "战姬型",
+      "stats": {
+        "atk": 45,
+        "def": 45,
+        "spd": 125,
+        "cov": 95
+      },
+      "factionOrigin": "shatterfang",
+      "provinceId": "sha_swamp",
+      "countyId": "sha_swamp_2",
+      "landmarkName": "红牙营王帐",
+      "seasonCap": 200,
+      "regionalPerk": "沼泽与密林免除减速惩罚",
+      "upgradesTo": [],
+      "promotesFrom": [
+        "sha_b_lcav"
+      ],
+      "nobleUpgradesTo": [
+        "sha_s_guard"
+      ]
+    },
+    {
+      "id": "reg_sha_redtide",
+      "name": "红潮母港赤帆跳帮团",
+      "archetype": "轻步兵",
+      "tier": "A",
+      "quality": "王牌",
+      "bodyType": "丰腴型",
+      "stats": {
+        "atk": 95,
+        "def": 95,
+        "spd": 60,
+        "cov": 60
+      },
+      "factionOrigin": "shatterfang",
+      "provinceId": "sha_isles",
+      "countyId": "sha_isles_1",
+      "landmarkName": "红潮母港",
+      "seasonCap": 180,
+      "regionalPerk": "掠夺战利品+30%，渡河/海战加成",
+      "upgradesTo": []
+    },
+    {
+      "id": "reg_sky_frostplume",
+      "legacyId": "sky_a_guard",
+      "name": "霜翎堡寒流俯冲骑",
+      "archetype": "轻骑兵",
+      "tier": "A",
+      "quality": "王牌",
+      "bodyType": "战姬型",
+      "stats": {
+        "atk": 45,
+        "def": 40,
+        "spd": 130,
+        "cov": 95
+      },
+      "factionOrigin": "skyfree",
+      "provinceId": "sky_frostplume",
+      "countyId": "sky_frostplume_1",
+      "landmarkName": "霜翎堡",
+      "seasonCap": 160,
+      "regionalPerk": "高空俯冲无视前排护盾直击后排",
+      "upgradesTo": []
+    },
+    {
+      "id": "reg_sky_starfall",
+      "name": "星坠峰晶翼狙空卫",
+      "archetype": "弓骑兵",
+      "tier": "A",
+      "quality": "王牌",
+      "bodyType": "玲珑型",
+      "stats": {
+        "atk": 90,
+        "def": 45,
+        "spd": 75,
+        "cov": 100
+      },
+      "factionOrigin": "skyfree",
+      "provinceId": "sky_outerpeaks",
+      "countyId": "sky_outerpeaks_3",
+      "landmarkName": "星坠谷矿峰城",
+      "seasonCap": 150,
+      "regionalPerk": "AE晶矢远程狙杀将领/精锐+20%",
+      "upgradesTo": [],
+      "promotesFrom": [
+        "sky_b_bow"
+      ],
+      "nobleUpgradesTo": [
+        "sky_s_guard"
+      ]
+    },
+    {
+      "id": "reg_neu_rustiron",
+      "name": "锈铁港黑帆火枪佣兵",
+      "archetype": "弓箭手",
+      "tier": "A",
+      "quality": "王牌",
+      "bodyType": "战姬型",
+      "stats": {
+        "atk": 175,
+        "def": 45,
+        "spd": 45,
+        "cov": 45
+      },
+      "factionOrigin": "neutral",
+      "provinceId": "sha_graymarsh",
+      "countyId": "sha_graymarsh_1",
+      "landmarkName": "锈铁港黑市",
+      "seasonCap": 180,
+      "regionalPerk": "走私黑火药齐射无视普通护甲",
+      "upgradesTo": [],
+      "promotesFrom": [
+        "com_b_bow"
+      ]
+    },
+    {
+      "id": "reg_neu_ashcore",
+      "name": "灰烬废墟旧帝遗卫",
+      "archetype": "长枪兵",
+      "tier": "A",
+      "quality": "王牌",
+      "bodyType": "丰腴型",
+      "stats": {
+        "atk": 90,
+        "def": 140,
+        "spd": 30,
+        "cov": 50
+      },
+      "factionOrigin": "wasteland",
+      "provinceId": "was_ashplain",
+      "countyId": "was_ashplain_2",
+      "landmarkName": "中枢废墟核心",
+      "seasonCap": 150,
+      "regionalPerk": "古董AE长戟对高AE敌军抗性+20%",
+      "upgradesTo": [],
+      "promotesFrom": [
+        "com_b_pike"
+      ]
+    },
+    {
+      "id": "reg_neu_huntervalley",
+      "name": "猎人之谷断喉游侠",
+      "archetype": "散兵",
+      "tier": "A",
+      "quality": "王牌",
+      "bodyType": "玲珑型",
+      "stats": {
+        "atk": 65,
+        "def": 50,
+        "spd": 95,
+        "cov": 100
+      },
+      "factionOrigin": "wasteland",
+      "provinceId": "was_huntervalley",
+      "countyId": "was_huntervalley_1",
+      "landmarkName": "猎人之谷军设",
+      "seasonCap": 180,
+      "regionalPerk": "伏击战与山地夜战全属性+20%",
+      "upgradesTo": [],
+      "promotesFrom": [
+        "com_b_skirm"
+      ]
+    },
+    {
+      "id": "reg_neu_silvertear",
+      "name": "帝国旧道银泪铁骑",
+      "archetype": "重骑兵",
+      "tier": "A",
+      "quality": "王牌",
+      "bodyType": "战姬型",
+      "stats": {
+        "atk": 110,
+        "def": 75,
+        "spd": 80,
+        "cov": 45
+      },
+      "factionOrigin": "wasteland",
+      "provinceId": "was_oldroad",
+      "countyId": "was_oldroad_1",
+      "landmarkName": "银泪修道院",
+      "seasonCap": 160,
+      "regionalPerk": "旧帝国正统骑枪冲锋士气打击+20%",
+      "upgradesTo": [],
+      "promotesFrom": [
+        "com_b_hcav"
+      ]
+    }
+  ],
+  "buildings": [
+    {
+      "id": "mil_grounds",
+      "category": "military",
+      "name": "军事训练场",
+      "maxLv": 3,
+      "minTier": "village",
+      "costs": [
+        800,
+        2200,
+        5000
+      ],
+      "seasons": [
+        1,
+        1,
+        2
+      ],
+      "upkeep": [
+        20,
+        50,
+        100
+      ],
+      "effects": {
+        "unlockTrain": "F_to_E",
+        "trainCap": [
+          300,
+          600,
+          1200
+        ],
+        "recruitBonusPct": [
+          5,
+          10,
+          18
+        ]
+      },
+      "desc": "解锁F→E征召转正规训练并提升当地季征兵容量。"
+    },
+    {
+      "id": "mil_barracks",
+      "category": "military",
+      "name": "专业训练营",
+      "maxLv": 3,
+      "minTier": "town",
+      "costs": [
+        2500,
+        6000,
+        14000
+      ],
+      "seasons": [
+        1,
+        2,
+        2
+      ],
+      "upkeep": [
+        60,
+        140,
+        280
+      ],
+      "effects": {
+        "unlockTrain": "E_to_D",
+        "trainCap": [
+          200,
+          450,
+          900
+        ],
+        "defaultQualityBonus": [
+          0,
+          0.1,
+          0.1
+        ]
+      },
+      "desc": "解锁E→D正规兵晋升，Lv.2+出产新兵升为精锐基准。"
+    },
+    {
+      "id": "mil_elite_camp",
+      "category": "military",
+      "name": "精锐训练营",
+      "maxLv": 3,
+      "minTier": "city",
+      "costs": [
+        8000,
+        18000,
+        36000
+      ],
+      "seasons": [
+        2,
+        2,
+        3
+      ],
+      "upkeep": [
+        180,
+        380,
+        700
+      ],
+      "effects": {
+        "unlockTrain": "D_to_C",
+        "trainCap": [
+          150,
+          350,
+          700
+        ],
+        "armyUpkeepDiscountPct": [
+          3,
+          6,
+          10
+        ]
+      },
+      "desc": "解锁D→C职业军进化并降低本据点驻军维持费。"
+    },
+    {
+      "id": "mil_war_academy",
+      "category": "military",
+      "name": "王级军事学院",
+      "maxLv": 3,
+      "minTier": "city",
+      "costs": [
+        25000,
+        55000,
+        110000
+      ],
+      "seasons": [
+        3,
+        3,
+        4
+      ],
+      "upkeep": [
+        500,
+        1000,
+        1800
+      ],
+      "effects": {
+        "unlockTrain": "C_to_B",
+        "trainCap": [
+          100,
+          250,
+          500
+        ],
+        "evolveBonusPct": [
+          1,
+          2,
+          4
+        ]
+      },
+      "desc": "解锁C→B王牌精锐训练，并提高本军团战后AE觉醒率。"
+    },
+    {
+      "id": "mil_walls",
+      "category": "military",
+      "name": "石砌城墙与棱堡",
+      "maxLv": 3,
+      "minTier": "village",
+      "costs": [
+        1500,
+        6000,
+        20000
+      ],
+      "seasons": [
+        1,
+        2,
+        3
+      ],
+      "upkeep": [
+        30,
+        100,
+        300
+      ],
+      "effects": {
+        "fortLevel": [
+          1,
+          2,
+          4
+        ],
+        "siegeDefAdv": [
+          2,
+          4,
+          6
+        ]
+      },
+      "desc": "显著提升据点城防等级与守城战ADVANTAGE。"
+    },
+    {
+      "id": "mil_siege_works",
+      "category": "military",
+      "name": "攻城器械工坊",
+      "maxLv": 3,
+      "minTier": "town",
+      "costs": [
+        4000,
+        12000,
+        28000
+      ],
+      "seasons": [
+        1,
+        2,
+        2
+      ],
+      "upkeep": [
+        80,
+        220,
+        480
+      ],
+      "effects": {
+        "unlockSiegeTier": [
+          1,
+          2,
+          3
+        ],
+        "siegeCostDiscountPct": [
+          10,
+          20,
+          30
+        ]
+      },
+      "desc": "建造投石机、冲城锤、火药臼炮等重型攻城器械。"
+    },
+    {
+      "id": "mil_stables",
+      "category": "military",
+      "name": "皇家战马场",
+      "maxLv": 3,
+      "minTier": "village",
+      "costs": [
+        2000,
+        5500,
+        14000
+      ],
+      "seasons": [
+        1,
+        2,
+        2
+      ],
+      "upkeep": [
+        50,
+        130,
+        280
+      ],
+      "effects": {
+        "cavRecruitDiscountPct": [
+          15,
+          25,
+          35
+        ],
+        "marchSpeedPct": [
+          5,
+          10,
+          15
+        ]
+      },
+      "desc": "降低骑兵征召费用并加快本省出发军团行军速度。"
+    },
+    {
+      "id": "sci_ae_workshop",
+      "category": "research",
+      "name": "基础AE工坊",
+      "maxLv": 3,
+      "minTier": "town",
+      "costs": [
+        3000,
+        8000,
+        18000
+      ],
+      "seasons": [
+        1,
+        2,
+        2
+      ],
+      "upkeep": [
+        80,
+        180,
+        360
+      ],
+      "effects": {
+        "aeFacilityTier": 1,
+        "techCostDiscountPct": [
+          5,
+          10,
+          15
+        ]
+      },
+      "desc": "满足4.0-4.2阶AE科技研发前置，略降科研费用。"
+    },
+    {
+      "id": "sci_foundry",
+      "category": "research",
+      "name": "精炼冶坊",
+      "maxLv": 3,
+      "minTier": "city",
+      "costs": [
+        12000,
+        28000,
+        60000
+      ],
+      "seasons": [
+        2,
+        2,
+        3
+      ],
+      "upkeep": [
+        260,
+        520,
+        950
+      ],
+      "effects": {
+        "aeFacilityTier": 2,
+        "craftDiscountPct": [
+          10,
+          20,
+          30
+        ],
+        "techDcBonus": [
+          0,
+          1,
+          2
+        ]
+      },
+      "desc": "满足4.2-4.6阶AE研发前置，降低卓越/大师装备锻造成本。"
+    },
+    {
+      "id": "sci_academy",
+      "category": "research",
+      "name": "魔法与AE学院",
+      "maxLv": 3,
+      "minTier": "city",
+      "costs": [
+        18000,
+        42000,
+        88000
+      ],
+      "seasons": [
+        2,
+        3,
+        4
+      ],
+      "upkeep": [
+        380,
+        760,
+        1400
+      ],
+      "effects": {
+        "aeFacilityTier": 2,
+        "techDcBonus": [
+          1,
+          2,
+          3
+        ],
+        "civTechDiscountPct": [
+          10,
+          18,
+          25
+        ]
+      },
+      "desc": "满足4.2-4.6阶AE及高阶常规科技前置，稳定提升研发成功率。"
+    },
+    {
+      "id": "sci_scriptorium",
+      "category": "research",
+      "name": "古籍抄经档案馆",
+      "maxLv": 3,
+      "minTier": "town",
+      "costs": [
+        2500,
+        7000,
+        16000
+      ],
+      "seasons": [
+        1,
+        2,
+        2
+      ],
+      "upkeep": [
+        50,
+        120,
+        240
+      ],
+      "effects": {
+        "civTechDcBonus": [
+          1,
+          2,
+          3
+        ],
+        "relicDecodeBonus": [
+          1,
+          2,
+          3
+        ]
+      },
+      "desc": "提升常规科技研发与旧帝国遗物解析检定修正。"
+    },
+    {
+      "id": "prod_watermill",
+      "category": "production",
+      "name": "水磨庄园",
+      "maxLv": 3,
+      "minTier": "village",
+      "costs": [
+        600,
+        1800,
+        4500
+      ],
+      "seasons": [
+        1,
+        1,
+        2
+      ],
+      "upkeep": [
+        10,
+        25,
+        60
+      ],
+      "effects": {
+        "localTaxPct": [
+          15,
+          30,
+          50
+        ],
+        "popGrowthPct": [
+          1,
+          2,
+          3
+        ]
+      },
+      "desc": "稳步提高据点月净税与季度人口繁衍速率。"
+    },
+    {
+      "id": "prod_mine",
+      "category": "production",
+      "name": "深脉采矿冶铁坊",
+      "maxLv": 3,
+      "minTier": "village",
+      "costs": [
+        1800,
+        5000,
+        13000
+      ],
+      "seasons": [
+        1,
+        2,
+        2
+      ],
+      "upkeep": [
+        40,
+        110,
+        250
+      ],
+      "effects": {
+        "flatMonthlyTax": [
+          600,
+          1800,
+          4500
+        ],
+        "stableOre": true
+      },
+      "desc": "提供稳定月税与矿产前置（4.5+AE研发必备）。"
+    },
+    {
+      "id": "prod_smithy",
+      "category": "production",
+      "name": "军械锻造炉",
+      "maxLv": 3,
+      "minTier": "town",
+      "costs": [
+        2200,
+        6500,
+        16000
+      ],
+      "seasons": [
+        1,
+        2,
+        2
+      ],
+      "upkeep": [
+        50,
+        140,
+        300
+      ],
+      "effects": {
+        "equipCraftBonus": [
+          1,
+          2,
+          3
+        ],
+        "armyAtkBonusPct": [
+          2,
+          4,
+          7
+        ]
+      },
+      "desc": "量产制式军备与个人武器，提高本地编制攻击力。"
+    },
+    {
+      "id": "prod_textile",
+      "category": "production",
+      "name": "AE纤维织造坊",
+      "maxLv": 3,
+      "minTier": "town",
+      "costs": [
+        3500,
+        9500,
+        22000
+      ],
+      "seasons": [
+        1,
+        2,
+        2
+      ],
+      "upkeep": [
+        70,
+        180,
+        380
+      ],
+      "effects": {
+        "localTaxPct": [
+          12,
+          24,
+          38
+        ],
+        "armyDefBonusPct": [
+          2,
+          4,
+          7
+        ]
+      },
+      "desc": "织造高附加值丝绸与AE战斗丝袜甲衬，兼顾财税与韧性。"
+    },
+    {
+      "id": "com_market",
+      "category": "commerce",
+      "name": "领地集市",
+      "maxLv": 3,
+      "minTier": "village",
+      "costs": [
+        1000,
+        3200,
+        8500
+      ],
+      "seasons": [
+        1,
+        1,
+        2
+      ],
+      "upkeep": [
+        20,
+        60,
+        150
+      ],
+      "effects": {
+        "localTaxPct": [
+          18,
+          35,
+          55
+        ],
+        "tradeProfitPct": [
+          5,
+          10,
+          18
+        ]
+      },
+      "desc": "聚集四乡行商，显著放大当地商业税收。"
+    },
+    {
+      "id": "com_guildhall",
+      "category": "commerce",
+      "name": "商会大厅与钱庄",
+      "maxLv": 3,
+      "minTier": "city",
+      "costs": [
+        9000,
+        22000,
+        50000
+      ],
+      "seasons": [
+        2,
+        2,
+        3
+      ],
+      "upkeep": [
+        180,
+        400,
+        800
+      ],
+      "effects": {
+        "tradeRouteSlots": [
+          1,
+          2,
+          3
+        ],
+        "tradeProfitPct": [
+          15,
+          28,
+          45
+        ]
+      },
+      "desc": "增加常设跨国商路槽位并大幅提升贸易净利。"
+    },
+    {
+      "id": "com_harbor",
+      "category": "commerce",
+      "name": "海港与内河码头",
+      "maxLv": 3,
+      "minTier": "town",
+      "costs": [
+        4500,
+        13000,
+        32000
+      ],
+      "seasons": [
+        2,
+        2,
+        3
+      ],
+      "upkeep": [
+        90,
+        240,
+        520
+      ],
+      "effects": {
+        "flatMonthlyTax": [
+          1200,
+          3600,
+          9000
+        ],
+        "tradeRiskReduce": [
+          1,
+          2,
+          3
+        ]
+      },
+      "desc": "大幅提高水运商税并降低商路遇袭风险DC。"
+    },
+    {
+      "id": "com_posthouse",
+      "category": "commerce",
+      "name": "帝国官道驿站",
+      "maxLv": 3,
+      "minTier": "village",
+      "costs": [
+        1200,
+        3600,
+        9000
+      ],
+      "seasons": [
+        1,
+        1,
+        2
+      ],
+      "upkeep": [
+        25,
+        70,
+        160
+      ],
+      "effects": {
+        "marchSpeedPct": [
+          8,
+          16,
+          25
+        ],
+        "intelAccuracyBonus": [
+          5,
+          10,
+          15
+        ]
+      },
+      "desc": "加速军情快马传递与领地间行军补给。"
+    },
+    {
+      "id": "civ_court",
+      "category": "civic",
+      "name": "治安法庭与巡夜亭",
+      "maxLv": 3,
+      "minTier": "village",
+      "costs": [
+        900,
+        2600,
+        6500
+      ],
+      "seasons": [
+        1,
+        1,
+        2
+      ],
+      "upkeep": [
+        30,
+        80,
+        180
+      ],
+      "effects": {
+        "publicOrder": [
+          10,
+          20,
+          32
+        ],
+        "separatismDecay": [
+          4,
+          8,
+          14
+        ]
+      },
+      "desc": "大幅压低新占领地分离主义与盗匪叛乱风险。"
+    },
+    {
+      "id": "civ_granary",
+      "category": "civic",
+      "name": "石砌粮仓与医馆",
+      "maxLv": 3,
+      "minTier": "village",
+      "costs": [
+        1000,
+        2800,
+        7000
+      ],
+      "seasons": [
+        1,
+        1,
+        2
+      ],
+      "upkeep": [
+        25,
+        65,
+        150
+      ],
+      "effects": {
+        "siegeSupplySeasons": [
+          1,
+          2,
+          4
+        ],
+        "famineResistPct": [
+          30,
+          60,
+          90
+        ]
+      },
+      "desc": "延长围城坚持季数并抵御战乱饥荒减税。"
+    },
+    {
+      "id": "civ_tax_office",
+      "category": "civic",
+      "name": "领地总督府",
+      "maxLv": 3,
+      "minTier": "city",
+      "costs": [
+        10000,
+        25000,
+        58000
+      ],
+      "seasons": [
+        2,
+        2,
+        3
+      ],
+      "upkeep": [
+        200,
+        460,
+        900
+      ],
+      "effects": {
+        "devGrowthPerSeason": [
+          2,
+          4,
+          7
+        ],
+        "vassalTributeBonusPct": [
+          2,
+          4,
+          6
+        ]
+      },
+      "desc": "推动领地发展度成长，并略微提高附庸纳贡效率。"
+    },
+    {
+      "id": "elo_sanatorium",
+      "category": "elohia",
+      "name": "精元疗养院",
+      "maxLv": 3,
+      "minTier": "village",
+      "costs": [
+        1600,
+        4800,
+        12000
+      ],
+      "seasons": [
+        1,
+        2,
+        2
+      ],
+      "upkeep": [
+        45,
+        120,
+        260
+      ],
+      "effects": {
+        "woundedRecoverPct": [
+          25,
+          50,
+          85
+        ],
+        "heroRecoverCutSeasons": [
+          0,
+          1,
+          1
+        ]
+      },
+      "desc": "艾洛希亚核心军医设施：加速崩溃伤员复原与重伤女英雄康复。"
+    },
+    {
+      "id": "elo_taming_camp",
+      "category": "elohia",
+      "name": "战俘驯化营",
+      "maxLv": 3,
+      "minTier": "town",
+      "costs": [
+        2200,
+        6000,
+        15000
+      ],
+      "seasons": [
+        1,
+        2,
+        2
+      ],
+      "upkeep": [
+        60,
+        150,
+        320
+      ],
+      "effects": {
+        "captiveConvertPct": [
+          15,
+          30,
+          50
+        ],
+        "laborDiscountPct": [
+          8,
+          15,
+          25
+        ]
+      },
+      "desc": "提高敌方崩心俘虏收编为己方编制的成功率，并增强劳役减费。"
+    },
+    {
+      "id": "elo_seed_hall",
+      "category": "elohia",
+      "name": "采集馆与欢愉酒馆",
+      "maxLv": 3,
+      "minTier": "village",
+      "costs": [
+        1400,
+        4200,
+        10500
+      ],
+      "seasons": [
+        1,
+        1,
+        2
+      ],
+      "upkeep": [
+        35,
+        95,
+        210
+      ],
+      "effects": {
+        "flatMonthlyTax": [
+          450,
+          1400,
+          3500
+        ],
+        "publicOrder": [
+          6,
+          12,
+          20
+        ],
+        "moraleBonus": [
+          3,
+          6,
+          10
+        ]
+      },
+      "desc": "艾洛希亚最具人气的采集沙龙与酒馆，兼收丰厚精瓶税与军民士气。"
+    },
+    {
+      "id": "elo_spy_cell",
+      "category": "elohia",
+      "name": "暗鸦密探站",
+      "maxLv": 3,
+      "minTier": "town",
+      "costs": [
+        3000,
+        8500,
+        20000
+      ],
+      "seasons": [
+        1,
+        2,
+        2
+      ],
+      "upkeep": [
+        90,
+        220,
+        480
+      ],
+      "effects": {
+        "fogRevealRadius": [
+          1,
+          2,
+          3
+        ],
+        "counterSpyBonus": [
+          2,
+          4,
+          6
+        ]
+      },
+      "desc": "掀开周边行省战争迷雾并降低敌方间谍渗透成功率。"
+    }
+  ]
+}

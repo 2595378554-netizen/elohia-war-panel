@@ -1,0 +1,311 @@
+{
+  "schemaVersion": "2.0.0",
+  "note": "艾洛希亚2.0英雄主数据合同：含20位正史核心角色、8位仅限开局向导选用的初始随从女将、以及RP野生英雄冷代码自动入册公式。",
+  "canonicalHeroes": [
+    {
+      "id": "victoria", "name": "维多利亚", "factionId": "sunstone", "title": "英雄王 · 黄金平原之主",
+      "grade": "S", "class": "重骑兵", "bodyType": "战姬型", "race": "人类", "ageText": "34岁",
+      "stats": { "atk": 5400, "def": 4200, "spd": 3800, "cov": 2800 },
+      "homeProvinceId": "sun_sunbeam", "homeCountyId": "sun_sunbeam_1",
+      "cabinetRole": "military", "cabinetTier": "mythic", "isRuler": true, "isNonCombat": false,
+      "portraitSlug": "victoria", "legacyPortraitUrl": "https://files.catbox.moe/4rc9z2.png",
+      "brief": "日石王国女皇般威严的铜金短发君王，崇尚正面重骑决战、厌恶阴谋，肩扛中原正统法统与南穗流失之忧。"
+    },
+    {
+      "id": "alicia", "name": "艾莉希亚", "factionId": "sunstone", "title": "女王侍从长 · 日轮传令官",
+      "grade": "A", "class": "散兵", "bodyType": "战姬型", "race": "人类", "ageText": "25岁",
+      "stats": { "atk": 1600, "def": 1400, "spd": 2600, "cov": 2000 },
+      "homeProvinceId": "sun_sunbeam", "homeCountyId": "sun_sunbeam_1",
+      "cabinetRole": "intel", "cabinetTier": "legendary", "isRuler": false, "isNonCombat": false,
+      "portraitSlug": "alicia", "legacyPortraitUrl": "https://files.catbox.moe/9lso3p.png",
+      "brief": "亚麻金双马尾的笑面侍从长，明面蹦跳无害、暗地替维多利亚处理脏活与情报暗网，眼神不笑时冷如铜钉。"
+    },
+    {
+      "id": "sevira", "name": "塞薇拉", "factionId": "obsidian", "title": "大独裁官 · 北冠女王",
+      "grade": "S", "class": "重步兵", "bodyType": "丰腴型", "race": "人类", "ageText": "外表23岁（实50+）",
+      "stats": { "atk": 4600, "def": 5800, "spd": 2400, "cov": 3600 },
+      "homeProvinceId": "obs_core", "homeCountyId": "obs_core_1",
+      "cabinetRole": "domestic", "cabinetTier": "mythic", "isRuler": true, "isNonCombat": false,
+      "portraitSlug": "sevira", "legacyPortraitUrl": "https://files.catbox.moe/cfvnlv.png",
+      "brief": "一米九五乌黑长发、从不露笑的永冬铁腕独裁官，以精密消耗战与国营精元体系统治黑曜霸权。"
+    },
+    {
+      "id": "nocturna", "name": "诺克图娜", "factionId": "obsidian", "title": "绝境城晚祷官 · 大独裁官之舌",
+      "grade": "A", "class": "散兵", "bodyType": "丰腴型", "race": "夜血种", "ageText": "外表25岁（实137岁）",
+      "stats": { "atk": 1800, "def": 1600, "spd": 2400, "cov": 2000 },
+      "homeProvinceId": "obs_core", "homeCountyId": "obs_core_1",
+      "cabinetRole": "diplomacy", "cabinetTier": "legendary", "isRuler": false, "isNonCombat": false,
+      "portraitSlug": "nocturna", "legacyPortraitUrl": "https://files.catbox.moe/3yatho.png",
+      "brief": "纯白长发、红瞳犬齿的稀有夜血种吸血鬼，歪戴军衔章、喋喋不休，是冷寂绝境城里唯一的聒噪暗面。"
+    },
+    {
+      "id": "emerienne", "name": "艾梅莉恩", "factionId": "everlove", "title": "爱王 · 永恒之母",
+      "grade": "S", "class": "轻步兵", "bodyType": "丰腴型", "race": "精灵", "ageText": "外表27岁（实400+）",
+      "stats": { "atk": 2200, "def": 4800, "spd": 3600, "cov": 5200 },
+      "homeProvinceId": "lov_heart", "homeCountyId": "lov_heart_1",
+      "cabinetRole": "medical", "cabinetTier": "mythic", "isRuler": true, "isNonCombat": false,
+      "portraitSlug": "emerienne", "legacyPortraitUrl": "https://files.catbox.moe/qlccb4.png",
+      "brief": "栖居三千年世界树心的精灵女王，温柔母性笑容之下握有瓦解一切敌意的庞大精神共振场。"
+    },
+    {
+      "id": "veronelle", "name": "薇洛涅尔", "factionId": "everlove", "title": "棘冠将军 · 爱领之盾",
+      "grade": "A", "class": "轻步兵", "bodyType": "战姬型", "race": "精灵", "ageText": "外表26岁（实230岁）",
+      "stats": { "atk": 2400, "def": 1800, "spd": 2000, "cov": 1600 },
+      "homeProvinceId": "lov_edge", "homeCountyId": "lov_edge_2",
+      "cabinetRole": "military", "cabinetTier": "legendary", "isRuler": false, "isNonCombat": false,
+      "portraitSlug": "veronelle", "legacyPortraitUrl": "https://files.catbox.moe/xig97e.png",
+      "brief": "爱王长女、银发单辫冷眸的实用主义将军，独自掌管棘冠堡边防军，警惕母亲过度天真的和平幻想。"
+    },
+    {
+      "id": "ansera", "name": "安瑟菈", "factionId": "everlove", "title": "蜜声圣女 · 欲望福音首席",
+      "grade": "A", "class": "散兵", "bodyType": "丰腴型", "race": "精灵", "ageText": "外表19岁（实70岁）",
+      "stats": { "atk": 1600, "def": 1800, "spd": 2200, "cov": 1800 },
+      "homeProvinceId": "lov_petal", "homeCountyId": "lov_petal_1",
+      "cabinetRole": "diplomacy", "cabinetTier": "legendary", "isRuler": false, "isNonCombat": false,
+      "portraitSlug": "ansera", "legacyPortraitUrl": "https://files.catbox.moe/cvvh3d.png",
+      "brief": "爱王次女、蜜粉长卷发间缀着活体花苞的狂热传教士，把放纵与欢愉宣讲成救世福音。"
+    },
+    {
+      "id": "clara", "name": "克拉拉", "factionId": "sanctum", "title": "圣女 · 永辉之声",
+      "grade": "S", "class": "重步兵", "bodyType": "丰腴型", "race": "人类", "ageText": "26岁",
+      "stats": { "atk": 3200, "def": 5600, "spd": 2000, "cov": 4800 },
+      "homeProvinceId": "san_holy", "homeCountyId": "san_holy_1",
+      "cabinetRole": "domestic", "cabinetTier": "mythic", "isRuler": true, "isNonCombat": false,
+      "portraitSlug": "clara", "legacyPortraitUrl": "https://files.catbox.moe/heok7r.png",
+      "brief": "永辉圣座神圣冰冷的银发圣女，层层束带白袍压住神像般丰腴肉体，在虔诚禁欲与深埋悸动间如履薄冰。"
+    },
+    {
+      "id": "ignacia", "name": "伊格纳西娅", "factionId": "sanctum", "title": "炽阳大团长 · 圣火执行者",
+      "grade": "S", "class": "重步兵", "bodyType": "丰腴型", "race": "人类", "ageText": "31岁",
+      "stats": { "atk": 4800, "def": 5200, "spd": 2400, "cov": 3400 },
+      "homeProvinceId": "san_southash", "homeCountyId": "san_southash_1",
+      "cabinetRole": "military", "cabinetTier": "mythic", "isRuler": false, "isNonCombat": false,
+      "portraitSlug": "ignacia", "legacyPortraitUrl": "https://files.catbox.moe/fakqxd.png",
+      "brief": "薰衣草长发冰蓝瞳的炽阳教团大团长，签发火刑处决令与品尝甜点时挂着同一种浅笑。"
+    },
+    {
+      "id": "lisette", "name": "莉赛特", "factionId": "westmarch", "title": "天鹅商会会长 · 联席代表",
+      "grade": "NONE", "class": "非英雄", "bodyType": "丰腴型", "race": "人类", "ageText": "22岁",
+      "stats": { "atk": 0, "def": 0, "spd": 0, "cov": 0 },
+      "homeProvinceId": "wes_harbor", "homeCountyId": "wes_harbor_1",
+      "cabinetRole": "finance", "cabinetTier": "mythic", "isRuler": true, "isNonCombat": true,
+      "portraitSlug": "lisette", "legacyPortraitUrl": "https://files.catbox.moe/1ezzgh.png",
+      "brief": "蜂蜜卷发婴儿肥、看似好骗实则精明如狐的埃斯塔家族继承人，纯商业政治奇才（非战斗英雄，但具神话级财政手腕）。"
+    },
+    {
+      "id": "brunhilde", "name": "布伦希尔德", "factionId": "westmarch", "title": "狮心堡大公 · 北境铁壁",
+      "grade": "A", "class": "重骑兵", "bodyType": "战姬型", "race": "人类", "ageText": "24岁",
+      "stats": { "atk": 2600, "def": 2400, "spd": 1600, "cov": 1000 },
+      "homeProvinceId": "wes_north", "homeCountyId": "wes_north_1",
+      "cabinetRole": "military", "cabinetTier": "legendary", "isRuler": false, "isNonCombat": false,
+      "portraitSlug": "brunhilde", "legacyPortraitUrl": "https://files.catbox.moe/tvtp8b.png",
+      "brief": "右眼下留着旧刀疤的铜发年轻女大公，世守狮心堡抵御永冬南侵，鄙视天鹅港商人们的扯皮内斗。"
+    },
+    {
+      "id": "selena", "name": "瑟琳娜·德雷克", "factionId": "westmarch", "title": "风暴城提督 · 西海笑面阎王",
+      "grade": "A", "class": "弓骑兵", "bodyType": "丰腴型", "race": "人类", "ageText": "28岁",
+      "stats": { "atk": 2200, "def": 1200, "spd": 1800, "cov": 2600 },
+      "homeProvinceId": "wes_harbor", "homeCountyId": "wes_harbor_2",
+      "cabinetRole": "military", "cabinetTier": "legendary", "isRuler": false, "isNonCombat": false,
+      "portraitSlug": "selena", "legacyPortraitUrl": "https://files.catbox.moe/s1i6s0.png",
+      "brief": "用旧缆绳束深蓝马尾的海军女提督，敞着最上两颗军服纽扣笑谈炮火，掌控西陆最强远洋舰队。"
+    },
+    {
+      "id": "fiona", "name": "菲奥娜", "factionId": "westmarch", "title": "碧潮学院首席学者",
+      "grade": "A", "class": "弓箭手", "bodyType": "玲珑型", "race": "人类", "ageText": "20岁",
+      "stats": { "atk": 3600, "def": 1000, "spd": 1400, "cov": 1600 },
+      "homeProvinceId": "wes_harbor", "homeCountyId": "wes_harbor_1",
+      "cabinetRole": "academic", "cabinetTier": "legendary", "isRuler": false, "isNonCombat": false,
+      "portraitSlug": "fiona", "legacyPortraitUrl": "https://files.catbox.moe/86xjpu.png",
+      "brief": "顶着浓重黑眼圈与浅紫乱发的金蓝异瞳天才，发间常夹铅笔碎纸，是当今AE共振理论的奠基者。"
+    },
+    {
+      "id": "hildegard", "name": "希尔德嘉德", "factionId": "deepforge", "title": "锻炉议长 · 铸甲会长",
+      "grade": "S", "class": "重步兵", "bodyType": "丰腴型", "race": "矮人", "ageText": "89岁（矮人壮年）",
+      "stats": { "atk": 3600, "def": 6200, "spd": 1400, "cov": 4800 },
+      "homeProvinceId": "dep_shallow", "homeCountyId": "dep_shallow_1",
+      "cabinetRole": "engineering", "cabinetTier": "mythic", "isRuler": true, "isNonCombat": false,
+      "portraitSlug": "hildegard", "legacyPortraitUrl": "https://files.catbox.moe/ih6iip.png",
+      "brief": "一米五二却如铁山般不可撼动的矮人宗师议长，深红铜发缠秘银链，手握大陆第一坚韧属性与5.2顶峰锻造术。"
+    },
+    {
+      "id": "maruka", "name": "玛露卡", "factionId": "shatterfang", "title": "兽王 · 月亮湾的猫",
+      "grade": "S", "class": "轻骑兵", "bodyType": "玲珑型", "race": "兽人", "ageText": "14岁（兽人成年）",
+      "stats": { "atk": 4400, "def": 2800, "spd": 5600, "cov": 3200 },
+      "homeProvinceId": "sha_swamp", "homeCountyId": "sha_swamp_2",
+      "cabinetRole": "military", "cabinetTier": "legendary", "isRuler": true, "isNonCombat": false,
+      "portraitSlug": "maruka", "legacyPortraitUrl": "https://files.catbox.moe/ifyw90.png",
+      "brief": "凶巴巴的猫科小个子兽王，乱发夹骨片羽毛，靠惊悚狩猎速度与铁拳让桀骜的碎牙众酋长俯首。"
+    },
+    {
+      "id": "pandora", "name": "潘多拉", "factionId": "shatterfang", "title": "红潮女王 · 六十帆的赤发",
+      "grade": "A", "class": "弓箭手", "bodyType": "丰腴型", "race": "人类", "ageText": "29岁",
+      "stats": { "atk": 3200, "def": 1200, "spd": 1600, "cov": 1800 },
+      "homeProvinceId": "sha_isles", "homeCountyId": "sha_isles_1",
+      "cabinetRole": "finance", "cabinetTier": "legendary", "isRuler": false, "isNonCombat": false,
+      "portraitSlug": "pandora", "legacyPortraitUrl": "https://files.catbox.moe/mlu6kx.png",
+      "brief": "赤发如血旗、别着金骷髅发夹的破碎群岛海盗女王，率六十帆红潮舰队横行东海、名义臣服玛露卡实则自雄。"
+    },
+    {
+      "id": "seraphina", "name": "塞拉菲娜", "factionId": "skyfree", "title": "六翼圣主 · 天顶的沉默者",
+      "grade": "S", "class": "弓骑兵", "bodyType": "战姬型", "race": "翼民", "ageText": "外表24岁（实117岁）",
+      "stats": { "atk": 3800, "def": 2400, "spd": 4200, "cov": 5000 },
+      "homeProvinceId": "sky_windwhisper", "homeCountyId": "sky_windwhisper_1",
+      "cabinetRole": "intel", "cabinetTier": "mythic", "isRuler": true, "isNonCombat": false,
+      "portraitSlug": "seraphina", "legacyPortraitUrl": "https://files.catbox.moe/lrsmcj.png",
+      "brief": "金发垂踝、忘却面部表情的稀有六翼仲裁者，俯瞰万米之下的地面纷争，暗中警觉黑曜霸权的高空威慑。"
+    },
+    {
+      "id": "serenia", "name": "赛蕾妮娅", "factionId": "wasteland", "title": "银泪大团长 · 帝统最后的剑",
+      "grade": "S", "class": "重骑兵", "bodyType": "战姬型", "race": "人类", "ageText": "外表26岁（实45+）",
+      "stats": { "atk": 5200, "def": 4400, "spd": 3400, "cov": 2600 },
+      "homeProvinceId": "was_oldroad", "homeCountyId": "was_oldroad_1",
+      "cabinetRole": "military", "cabinetTier": "mythic", "isRuler": false, "isNonCombat": false,
+      "portraitSlug": "serenia", "legacyPortraitUrl": "https://files.catbox.moe/l57uvn.png",
+      "brief": "纯银长发灰银古镜瞳的银泪骑士团大团长，驻守旧道银泪修道院，不臣任何女王、苦守旧帝国法统与失落遗物。"
+    },
+    {
+      "id": "violetta", "name": "维奥蕾塔", "factionId": "wasteland", "title": "虚无回响首席 · 大魔女",
+      "grade": "S", "class": "散兵", "bodyType": "丰腴型", "race": "人类", "ageText": "38岁",
+      "stats": { "atk": 3200, "def": 2800, "spd": 4600, "cov": 4800 },
+      "homeProvinceId": "was_evernight", "homeCountyId": "was_evernight_2",
+      "cabinetRole": "academic", "cabinetTier": "mythic", "isRuler": false, "isNonCombat": false,
+      "portraitSlug": "violetta", "legacyPortraitUrl": "https://files.catbox.moe/b4h0hy.png",
+      "brief": "深紫乱发插紫晶簪的慵懒大魔女，执掌隐秘学者组织虚无回响，熟知无精之夜真相线索与命定之种预言。"
+    },
+    {
+      "id": "elnia", "name": "爱尔妮雅", "factionId": "wasteland", "title": "恶龙诡计团团长 · 粉色灾厄",
+      "grade": "S", "class": "散兵", "bodyType": "玲珑型", "race": "龙族", "ageText": "外表17岁（实300+）",
+      "stats": { "atk": 3400, "def": 2600, "spd": 4800, "cov": 4400 },
+      "homeProvinceId": "was_ashplain", "homeCountyId": "was_ashplain_4",
+      "cabinetRole": "intel", "cabinetTier": "mythic", "isRuler": false, "isNonCombat": false,
+      "portraitSlug": "elnia", "legacyPortraitUrl": "https://files.catbox.moe/65kfm6.png",
+      "brief": "当世唯一粉晶幼龙化形，圆脸小尖牙却怀拥荒唐乳量，专接天价谍杀绑架脏活、只认辉银与乐子。"
+    }
+  ],
+  "starterCompanions": [
+    {
+      "id": "starter_gerda", "name": "格尔达", "title": "旧道铁盾老兵",
+      "grade": "D", "class": "重步兵", "bodyType": "丰腴型", "race": "人类", "ageText": "27岁",
+      "stats": { "atk": 250, "def": 520, "spd": 60, "cov": 120 },
+      "cabinetRole": "engineering", "cabinetTier": "good",
+      "recommendedOrigins": ["commoner", "knight", "baron"],
+      "personaBrief": "在碎骨关外墙熬满三年兵役的退役女盾手，左肩留着黑曜破甲箭的旧疤，脱下军籍后靠替旧道商队押车攒养老钱。身量敦实高挑，手掌糙得能直接拧弯铁扣，却习惯随身带一盒猪油膏细心擦拭盾面与皮带。说话直来直去、从不兜弯子，对贵族繁文缛节只觉得费事；认定了东家后便本能地把你按在自己阔盾后半步，哪怕你在谈正事她也先替你检查门口插销和茶碗烫不烫口。",
+      "quote": "“别往前凑，前头那几个女匪腰里别着生锈短斧。你站我肩后头数钱就行，挨砍这活我干顺手了。”",
+      "startingBonus": "开局自带 1 面标准精铁塔盾；领地城防与基础建筑工期小幅加速。"
+    },
+    {
+      "id": "starter_lyra", "name": "莱拉·冯·格雷", "title": "失邑女骑士",
+      "grade": "D", "class": "长枪兵", "bodyType": "战姬型", "race": "人类", "ageText": "22岁",
+      "stats": { "atk": 300, "def": 420, "spd": 90, "cov": 140 },
+      "cabinetRole": "military", "cabinetTier": "good",
+      "recommendedOrigins": ["knight", "baron", "viscount"],
+      "personaBrief": "祖父那辈因站错派系被剥夺男爵采邑的落魄女骑士，一身拼凑了三代旧铁的链板甲擦得比银器还亮，唯独披风边角磨出了毛边。骨子里死抠骑士契约与体面——穷得连麦酒都只点最淡的一杯，却绝不肯接劫道脏活。面上端着世家女武士的矜持，一见军阵散乱或农奴征召兵连长矛都握反就急得亲自下场掰手腕，打心底盼着跟一位有野心的领主重新挣回家族纹章。",
+      "quote": "“契约落蜡即不可反悔。你若真能带着这帮泥腿子打出片封地，我这杆旧铁枪就替你捅穿第一排骑墙。”",
+      "startingBonus": "开局附赠 20 名 E 级正规长枪新兵；军事训练与反骑战术有加成。"
+    },
+    {
+      "id": "starter_silvi", "name": "希尔薇", "title": "花缘叛逃弓手",
+      "grade": "D", "class": "弓箭手", "bodyType": "玲珑型", "race": "精灵", "ageText": "外表19岁（实42岁）",
+      "stats": { "atk": 530, "def": 140, "spd": 140, "cov": 140 },
+      "cabinetRole": "intel", "cabinetTier": "good",
+      "recommendedOrigins": ["commoner", "mercenary", "knight"],
+      "personaBrief": "从不凋之爱领花缘圈偷溜出来的孤僻精灵混血女猎手，厌烦蜜露谷终日甜得发腻的花粉与成群结队的赞歌，偏爱在北方冷风里独自伏在树梢盯梢。身材纤瘦矫健，爱拿小刀把每支箭的翎羽修剪到分毫不差，账算得极细——射出去的箭只要没断杆就非得绕回去拔出来。性子冷淡毒舌，但只要雇主肯准时发钱、不拿她当传教花瓶使唤，便是最可靠的千里眼与冷箭手。",
+      "quote": "“三百步外左边第二个哨兵在打盹。先把这轮斥候费结了，我顺手替你把她手里那盏灯笼射灭。”",
+      "startingBonus": "开局即掀开周边一圈战争迷雾；侦察、伏击与远程爆发占优。"
+    },
+    {
+      "id": "starter_mira", "name": "米拉·克劳斯", "title": "破产商行女掌柜",
+      "grade": "C", "class": "散兵", "bodyType": "丰腴型", "race": "人类", "ageText": "24岁",
+      "stats": { "atk": 380, "def": 360, "spd": 560, "cov": 600 },
+      "cabinetRole": "finance", "cabinetTier": "excellent",
+      "recommendedOrigins": ["baron", "viscount", "merchant"],
+      "personaBrief": "西境天鹅港某老牌粮行破产后的二小姐，趁债主封门前卷走半本秘传客户账册、三枚真假难辨的商会印章和一把防身短匕连夜出逃。圆润鹅蛋脸笑起来自带三分讨喜的市井精明，哪怕落魄到住旧道通铺也能半个时辰摸清全镇黑面包进价和税官胃口。正面对砍一塌糊涂，但翻墙溜号与敲算盘的本事一流，坚信只要傍上一个肯听她管账的潜力领主，迟早杀回天鹅港买下债主的老宅。",
+      "quote": "“先别急着征重税，把过桥抽成砍一半、给商队腾两间干草库，下个月你金库里多出来的辉银才叫真钱。”",
+      "startingBonus": "开局额外带来 1,200 辉银启动资金；自带优秀级财政统筹能力。"
+    },
+    {
+      "id": "starter_kaela", "name": "凯拉", "title": "流亡战地修女",
+      "grade": "D", "class": "轻步兵", "bodyType": "丰腴型", "race": "人类", "ageText": "21岁",
+      "stats": { "atk": 250, "def": 310, "spd": 180, "cov": 210 },
+      "cabinetRole": "medical", "cabinetTier": "good",
+      "recommendedOrigins": ["commoner", "knight", "baron"],
+      "personaBrief": "原永辉圣座南烬教区的见习战地修女，因私自把圣泉稀释液喂给两名快熬死在苦役营的崩溃女俘，被炽阳裁判官记了异端黑账，连夜扯掉圣徽逃下白石高原。身段丰满柔韧，仍留着吃饭前垂眼默祷、听见粗话耳根发红的旧习，可一旦进了伤兵棚拿起缝针和止血草，手比老铁匠还稳。对精元滋养疗伤既羞赧又忍不住钻研药理，是早期稳住伤员与民心的定心丸。",
+      "quote": "“教廷说溃散的躯壳不配用圣水……可她们还有呼吸啊。如果你肯腾出两间暖棚，我能把这些姑娘全救回来。”",
+      "startingBonus": "伤员与崩溃俘虏恢复速度加速；接管新领地时分离主义消退加快。"
+    },
+    {
+      "id": "starter_vorga", "name": "沃尔加", "title": "灰沼混血马匪",
+      "grade": "C", "class": "轻骑兵", "bodyType": "战姬型", "race": "亚人", "ageText": "20岁",
+      "stats": { "atk": 340, "def": 300, "spd": 720, "cov": 540 },
+      "cabinetRole": "military", "cabinetTier": "good",
+      "recommendedOrigins": ["mercenary", "bandit", "baron"],
+      "personaBrief": "碎牙女猎手与人类边民所生的半兽人姑娘，一对毛茸茸的尖耳总被破皮帽压着，在兽人营嫌她血不纯、在人类镇嫌她露獠牙，索性牵着一匹脾气极臭的独眼黑马在东境荒原跑单帮。嗓门大、吃肉不吐骨、打完架爱抢敌人最好的酒袋和马靴，唯独对不拿眼神扎她的雇主意外护短。擅长夜袭烧粮与追杀溃兵，只要有肉吃、有硬仗打，便肯替你把敌人后勤搅得鸡犬不宁。",
+      "quote": "“磨磨唧唧写什么战书？给我二十匹快马，天亮前我把对面粮车烧成灰，顺手给你拎两个细皮嫩肉的女军官回来！”",
+      "startingBonus": "开局附赠 12 名 E 级游骑轻骑兵；掠夺收益与追击斩获显著提升。"
+    },
+    {
+      "id": "starter_tessa", "name": "苔丝·铜锤", "title": "出走矮人匠徒",
+      "grade": "D", "class": "重步兵", "bodyType": "丰腴型", "race": "矮人", "ageText": "36岁（矮人青年）",
+      "stats": { "atk": 280, "def": 500, "spd": 60, "cov": 110 },
+      "cabinetRole": "engineering", "cabinetTier": "excellent",
+      "recommendedOrigins": ["baron", "viscount", "mercenary"],
+      "personaBrief": "因擅自给深炉传统塔盾加装滑轮弹簧机关，被顽固师父砸烂图纸赶出浅层工坊的年轻矮人女匠徒。身高一米五出头却前凸后翘、两臂抡起三十斤锻锤毫不费力，嗜麦酒如命，看地面人类打出来的铁剑总忍不住啧嘴嫌杂质太多。嘴上天天念叨要攒够秘银打件惊世杰作回去打师父的脸，实际是个给座像样打铁炉就能熬通宵的可靠工头。",
+      "quote": "“就拿这种脆生铁给姑娘们打胸甲？你出炭火和铁锭，给我半季工夫，我让你手底下那群菜鸟穿上能扛重骑冲锋的硬货。”",
+      "startingBonus": "装备锻造与军事建筑造价降低；自带优秀级工程与器械维护能力。"
+    },
+    {
+      "id": "starter_celine", "name": "塞琳·德·瓦尔", "title": "抄家宫廷女书记",
+      "grade": "C", "class": "弓骑兵", "bodyType": "玲珑型", "race": "人类", "ageText": "23岁",
+      "stats": { "atk": 540, "def": 280, "spd": 480, "cov": 600 },
+      "cabinetRole": "diplomacy", "cabinetTier": "excellent",
+      "recommendedOrigins": ["knight", "baron", "viscount"],
+      "personaBrief": "曾在日石某倒台伯爵府担任机要书记兼贴身传令骑手的娇小贵族旁支女官，主家抄家那夜烧毁密账、骑着驿马独自冲出封锁线。写得一手令大贵族都挑不出毛病的漂亮花体契约字，熟知八国宫廷称谓、蜡封暗语和贵族妇人间的隐私把柄；真要上马也能拉弓边跑边放冷箭。平时安静递茶磨墨、滴水不漏，只在深夜整理情报时偶尔透出一丝对权力游戏的冷静痴迷。",
+      "quote": "“那位女男爵表面骂你僭越，落款却用了亲戚才用的淡金蜡印——她在等我们开价呢。要我替你拟回信吗？”",
+      "startingBonus": "自带优秀级外交与文书能力；初期声望获取加快，外交谈判额外加值。"
+    }
+  ],
+  "wildHeroRules": {
+    "statBudgets": {
+      "D": { "min": 900, "default": 950, "max": 1000 },
+      "C": { "min": 1800, "default": 1900, "max": 2000 },
+      "B": { "min": 3600, "default": 3800, "max": 4000 },
+      "A": { "min": 7500, "default": 7800, "max": 8200 },
+      "S": { "min": 15000, "default": 16000, "max": 17000 },
+      "SS": { "min": 32000, "default": 34000, "max": 37000 },
+      "SSS": { "min": 65000, "default": 70000, "max": 75000 }
+    },
+    "classStatWeights": {
+      "重骑兵": { "atk": 0.35, "def": 0.25, "spd": 0.25, "cov": 0.15 },
+      "轻骑兵": { "atk": 0.18, "def": 0.15, "spd": 0.38, "cov": 0.29 },
+      "弓骑兵": { "atk": 0.28, "def": 0.15, "spd": 0.25, "cov": 0.32 },
+      "重步兵": { "atk": 0.27, "def": 0.55, "spd": 0.06, "cov": 0.12 },
+      "轻步兵": { "atk": 0.26, "def": 0.32, "spd": 0.19, "cov": 0.23 },
+      "长枪兵": { "atk": 0.28, "def": 0.45, "spd": 0.09, "cov": 0.18 },
+      "散兵": { "atk": 0.19, "def": 0.19, "spd": 0.30, "cov": 0.32 },
+      "弓箭手": { "atk": 0.55, "def": 0.15, "spd": 0.14, "cov": 0.16 }
+    },
+    "defaultCabinetTierByGrade": {
+      "D": "mediocre",
+      "C": "good",
+      "B": "excellent",
+      "A": "legendary",
+      "S": "mythic",
+      "SS": "mythic",
+      "SSS": "mythic"
+    },
+    "holyPactCooldownSeasons": {
+      "D_to_C": { "cooldownSeasons": 0, "dc": 0, "guaranteed": true },
+      "C_to_B": { "cooldownSeasons": 4, "dc": 0, "guaranteed": true },
+      "B_to_A": { "cooldownSeasons": 8, "dc": 0, "guaranteed": true },
+      "A_to_S": { "cooldownSeasons": 4, "dc": 16, "guaranteed": false },
+      "S_to_SS": { "cooldownSeasons": 4, "dc": 20, "guaranteed": false },
+      "SS_to_SSS": { "cooldownSeasons": 999, "dc": 99, "guaranteed": false, "loreOnly": true }
+    },
+    "fallbackPortraitSlots": [
+      "plump_heavy_inf", "plump_polearm", "plump_light", "plump_ranged",
+      "valkyrie_cavalry", "valkyrie_polearm", "valkyrie_light", "valkyrie_ranged",
+      "petite_skirmisher", "petite_archer", "petite_cavalry", "petite_magic"
+    ]
+  }
+}
