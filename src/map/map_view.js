@@ -92,8 +92,10 @@ export function mapPage(s,ctx) {
     wonders:'金菱　AE 奇观　／　交剑　边境热点',military:'战旗　兵力与随军英雄　／　虚线箭头　行军目标　／　阴影　情报误差'};
   stage.insertBefore(el('details',{class:'map-key'},el('summary',{},'图例'),el('p',{},legends[m.layer])),drawer);
   function drill(id){m.province=id;m.selected=null;m.camera=defaultCamera();ctx.update();}
+  // The page is built detached on re-render (e.g. 定位领主), so re-sync once it is attached to the panel.
+  function syncReading(){stage.getRootNode()?.querySelector?.('.panel')?.classList.toggle('map-reading',!!m.selected && stage.isConnected);}
   function setSelected(id) {
-    m.selected=id;drawer.replaceChildren();stage.getRootNode()?.querySelector?.('.panel')?.classList.toggle('map-reading',!!id);
+    m.selected=id;drawer.replaceChildren();syncReading();if(!stage.isConnected) requestAnimationFrame(syncReading);
     for(const g of regions.querySelectorAll('[data-region]')) g.classList.toggle('chosen',id===g.dataset.region);
     if(id) drawer.append(gazetteer(s,ctx,id,drill,()=>setSelected(null)));
   }
