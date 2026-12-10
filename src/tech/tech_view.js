@@ -1,6 +1,7 @@
 import { TECH_NODES_BY_ID as nodes,CIV_BRANCHES,CIV_ERAS,AE_BRANCHES,TECH_RULES as rules,TROOPS_BY_ID } from '../core/static_data.js';
 import { getResearchOverview,getCustomResearchStatus,hostHeroBonus,attemptTechResearch,attemptCustomResearch,abandonActiveProject } from './tech_engine.js';
-import { el,btn,row,field,note,select,check,input,getUnlocks,lockCard,section } from '../ui/dom.js';
+import { el,btn,row,field,note,select,check,input,getUnlocks,lockCard,section,icon} from '../ui/dom.js';
+const TECH_IC={agri:'wheat',metal:'hammer',fort:'castle',trade:'coin',gov:'crown',armaments:'bolt',vitality:'drop',leyline:'gem',valkyrie:'crown'};
 
 const names={civ:'常规文明',ae:'AE 超自然',custom:'自由研发槽'};
 const states={locked:'未解锁',available:'可立项',active:'研发中',unlocked:'已掌握'};
@@ -67,7 +68,7 @@ function canvas(ui,overview,choose) {
   Object.assign(board.style,{width:width+'px',height:height+'px',transform:'scale('+ui.scale+')'});
   for(const plan of plans){
     for(const head of plan.headers) board.append(position(el('div',{class:'tech-ruler'},head.title),head.x,head.y,head.width-8));
-    plan.branches.forEach((b,i)=>board.append(position(el('div',{class:'tech-branch'},el('b',{},b.icon),b.name),8,plan.y+50+i*ROW,92)));
+    plan.branches.forEach((b,i)=>board.append(position(el('div',{class:'tech-branch'},el('b',{},icon(TECH_IC[b.id] || 'flask')),b.name),8,plan.y+50+i*ROW,92)));
   }
   for(const [id,b] of positions){
     const {node,state,quote}=overview.statuses.get(id);
@@ -158,7 +159,7 @@ export function techPage(s,ctx) {
     btn(ui.wide?'⛶ 还原':'⛶ 宽屏展开',()=>change(()=>ui.wide=!ui.wide)));
   const progress=track=>[...overview.statuses.values()].filter(x=>x.node.track===track && x.state==='unlocked').length;
   const tabs=el('nav',{class:'tech-tabs','aria-label':'研发轨道'},...Object.entries(names).map(([id,label])=>
-    btn(({civ:'🌾 ',ae:'⚡ ',custom:'📜 '}[id])+label+(id==='custom'?'':'　'+progress(id)+' / '+(id==='ae'?28:42)),
+    btn(({civ:'',ae:'',custom:''}[id])+label+(id==='custom'?'':'　'+progress(id)+' / '+(id==='ae'?28:42)),
       ()=>change(()=>{ui.track=id;ui.left=ui.top=0;}),{'aria-pressed':ui.track===id,'data-track':id})));
   if(active) {
     const title=active.customName || nodes.get(active.nodeId)?.name;
@@ -182,7 +183,7 @@ export function techPage(s,ctx) {
     const paid=q.paidGold,blocked=[...data.reasons];
     if(isCustom && !(n.name && n.desc)) blocked.push('请填写课题名称与效果简述');
     if(paid>s.player.treasury && data.state!=='unlocked') blocked.push('金库尚缺 '+money(paid-s.player.treasury)+' 辉银');
-    const attempt=btn(data.failStreak?'🔁 追加补研重验':'🔬 立即立项验收',async()=>{
+    const attempt=btn(data.failStreak?'追加补研重验':'立即立项验收',async()=>{
       attempt.disabled=true;
       const args=isCustom?{...ui.draft,...options}:{nodeId:n.id,...options};
       const result=await ctx.act(d=>isCustom?attemptCustomResearch(d,args):attemptTechResearch(d,args));

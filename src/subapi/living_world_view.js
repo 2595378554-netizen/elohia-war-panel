@@ -8,7 +8,7 @@ import { generateCrowReport,applyBorderShift,letterRecipients,sendSealedLetter,r
 const tabs={crow:'暗鸦季报',letters:'蜡封密信',market:'酒馆与黑市',blueprints:'工程院蓝图',chronicle:'编年史铭刻'};
 const local=ctx=>ctx.state.world ??= {tab:'crow',busy:new Set()};
 const dated=e=>'千后 '+e.year+' 年 · '+'春夏秋冬'[e.season-1]+'季';
-function action(ctx,key,label,job,{recent=false,disabled=false,done}={}) {
+function action(ctx,key,label,job,{recent=false,disabled=false,done,cls}={}) {
   const ui=local(ctx),pending=ui.busy.has(key);
   return btn(pending?'办理中…':label,async event=>{
     if(ui.busy.has(key)) return;
@@ -24,18 +24,18 @@ function action(ctx,key,label,job,{recent=false,disabled=false,done}={}) {
         if(result.warning || message) ctx.notify([result.warning,message].filter(Boolean).join('　'));
       }
     } finally {ui.busy.delete(key);if(ctx.state.world===ui) ctx.update();}
-  },{disabled:disabled || pending,'aria-busy':pending});
+  },{disabled:disabled || pending,'aria-busy':pending,...(cls?{class:cls}:{})});
 }
 function pinButton(save,ctx,source,title,text) {
   const pinned=save.livingWorld.pinnedForMain.find(p=>p.source===source && p.title===title);
-  return action(ctx,'pin:'+source+title,pinned?'📌 已置顶 · 取消':'📌 置顶推送主线',async d=>{
+  return action(ctx,'pin:'+source+title,pinned?'已置顶 · 取消':'置顶推送主线',async d=>{
     if(pinned) return unpinForMain(d,pinned.id);
     return pinForMain(d,{source,title,text,...await ctx.getLatestFloor()});
   });
 }
 export function countyLoreControls(save,ctx,id) {
   const lore=save.territories[id]?.localLoreOverride;
-  return row(action(ctx,'lore:'+id,'📖 探访风土志',(d,opts)=>exploreCountyLore(d,id,opts),{done:()=>'已永久记入本郡地志。'}),
+  return row(action(ctx,'lore:'+id,'探访风土志',(d,opts)=>exploreCountyLore(d,id,opts),{done:()=>'已永久记入本郡地志。'}),
     lore?pinButton(save,ctx,'lore',COUNTIES_BY_ID.get(id).name,lore):null);
 }
 function newsPage(s,ctx) {
@@ -43,10 +43,13 @@ function newsPage(s,ctx) {
     const shift=r.borderShift;
     return box(row(el('h4',{},r.headline),el('small',{},dated(r))),note(r.region),el('p',{},r.brief),note(r.impactHint),
       shift?row(note(COUNTIES_BY_ID.get(shift.countyId)?.name+' → '+FACTIONS_BY_ID.get(shift.newOwnerFactionId)?.name+' · '+shift.reason),
-        action(ctx,'border:'+r.id,r.applied?'已同步版图':'🗺️ 应用到地图版图',d=>applyBorderShift(d,r.id),{disabled:r.applied})):null,
+        action(ctx,'border:'+r.id,r.applied?'已同步版图':'应用到地图版图',d=>applyBorderShift(d,r.id),{disabled:r.applied})):null,
       pinButton(s,ctx,'crow',r.headline,r.brief));
   });
-  return section('暗鸦季报',action(ctx,'crow','编发本季暗鸦季报',generateCrowReport,{recent:true}),...cards);
+  const hero=el('div',{class:'crow-hero'},el('div',{},el('h4',{},'暗鸦季报 · 天下动静'),
+    note('遣暗鸦探听八国边境、商路与王庭风声，每季一报；可将要闻置顶推送进主线剧情。')),
+    action(ctx,'crow','编发本季暗鸦季报',generateCrowReport,{recent:true,cls:'primary'}));
+  return section('暗鸦季报',hero,...(cards.length?cards:[el('p',{class:'crow-empty'},'尚无季报。编发第一份暗鸦季报后，将按季收录于此。')]));
 }
 function lettersPage(s,ctx) {
   const ui=local(ctx),heroes=letterRecipients(s);
@@ -105,11 +108,11 @@ export function livingWorldPage(s,ctx) {
   const ui=local(ctx),config=loadSubApiConfig(),online=s.meta.subApiEnabled && configured(config);
   const pages={crow:newsPage,letters:lettersPage,market:marketPage,blueprints:engineeringPage,chronicle:chroniclePage};
   const pins=s.livingWorld.pinnedForMain;
-  return section('活世界',row(el('span',{class:'badge'},online?'✨ 副 API 已启用（'+config.model+'）':'🪶 离线模板模式'),
+  return section('活世界',row(el('span',{class:'badge'},online?'副 API 已启用（'+config.model+'）':'离线模板模式'),
     btn('副 API 设置',()=>ctx.openTab('settings'))),
-    box(el('h4',{},'📌 本轮置顶 · '+pins.length+' / 3'),...pins.map(p=>row(el('span',{},p.text),btn('取消置顶',()=>ctx.act(d=>unpinForMain(d,p.id)))))),
+    box(el('h4',{},'本轮置顶 · '+pins.length+' / 3'),...pins.map(p=>row(el('span',{},p.text),btn('取消置顶',()=>ctx.act(d=>unpinForMain(d,p.id)))))),
     el('nav',{class:'world-tabs','aria-label':'活世界子页'},Object.entries(tabs).map(([id,name])=>
-      btn((id==='blueprints' && !getUnlocks(s).blueprints?'🔒 ':'')+name,()=>{ui.tab=id;ctx.update();},{'aria-pressed':ui.tab===id}))),
+      btn((id==='blueprints' && !getUnlocks(s).blueprints?'':'')+name,()=>{ui.tab=id;ctx.update();},{'aria-pressed':ui.tab===id}))),
     (pages[ui.tab] || newsPage)(s,ctx));
 }
 export function subApiSettings(s,ctx) {

@@ -9,7 +9,7 @@ import { resolveProvinceVisual,resolveCountyVisual,computeLayerOverlay,estimateM
 import { svg,mapDefs,compass } from './map_skins.js';
 import { countyLoreControls } from '../subapi/living_world_view.js';
 
-const layers={political:'👑 势力',vassals:'🛡️ 封臣',routes:'🛣️ 通路',wonders:'✨ 奇观',military:'⚔️ 军团'};
+const layers={political:'势力',vassals:'封臣',routes:'通路',wonders:'奇观',military:'军团'};
 const defaultCamera=()=>({zoom:1,x:0,y:0});
 const macroPos=id=>MACRO_GEOMETRY.get(id).labelPos;
 const pathData=polys=>polys.map(p=>'M'+p.map(v=>v.join(' ')).join('L')+'Z').join(' ');
@@ -39,7 +39,7 @@ function gazetteer(s,ctx,id,drill,close) {
     row(el('small',{},nation.name+'　·　'+(county?nation.countyTerm:'行省志')),btn('×',close,{'aria-label':'合上地志'})),
     el('h3',{},(county || p).name),note('现属 '+factionName(s,fid)+(visual.fillMode==='enclave'?'　⚑ 玩家飞地':'')),
     el('p',{},county?(t?.localLoreOverride || c.lore):p.lore));
-  if(!county) sheet.append(btn('🔍 进入行省详图',()=>drill(p.id)));
+  if(!county) sheet.append(btn('进入行省详图',()=>drill(p.id)));
   sheet.append(el('h4',{},county?'地产':'辖下'+nation.countyTerm),note(county?[...new Set([c.canonicalHolding,...c.holdings,...(t?.customHoldings || []).map(h=>h.name)])].join(' · '):p.counties.map(c=>c.name).join(' · ')));
   const wonders=[...WONDERS_BY_ID.values()].filter(w=>localIds.includes(w.countyId));
   for(const w of wonders) sheet.append(el('h4',{},'◇ '+w.name),note('AE '+w.minAe+'+　'+w.note));
@@ -60,9 +60,9 @@ function gazetteer(s,ctx,id,drill,close) {
   picker.onchange=updateTrip;updateTrip();
   const recon=el('div',{}), partner=fid==='player'?p.factionId:fid;
   sheet.append(el('h4',{},'向'+c.canonicalHolding+'下令'),field('调遣军团',picker),forecast,
-    btn('🧭 调兵行军至此',async()=>{
+    btn('调兵行军至此',async()=>{
       const r=await ctx.act(d=>orderArmyMarch(d,picker.value,c.id));if(r) ctx.notify('行军令已下达 · '+r.daysTotal+' 日后抵达'+c.name);
-    },{disabled:!armies.length}),btn('🕵️ 派遣斥候',()=>{
+    },{disabled:!armies.length}),btn('派遣斥候',()=>{
       const error=s.diplomacy.relations[fid]?.intelErrorPct ?? (fid==='player'?0:40);
       const cmd='派遣斥候前往'+p.name+'的'+c.name+'，侦察当地驻军、通路与补给，返报领主。';
       const input=el('textarea',{readOnly:true,value:cmd,'aria-label':'斥候行动指令'});
@@ -70,8 +70,8 @@ function gazetteer(s,ctx,id,drill,close) {
         try{await navigator.clipboard.writeText(cmd);ctx.notify('斥候指令已复制');}
         catch{input.focus();input.select();ctx.notify('指令已选中，可直接复制');}
       }));
-    }),recon,btn('💰 开辟商路',()=>ctx.openTab('diplomacy',partner),{disabled:!s.diplomacy.relations[partner],title:s.diplomacy.relations[partner]?'前往外交总署':'无主之地暂无外交对象'}));
-  if(direct(t)) sheet.append(btn('🏰 治理此郡',()=>ctx.openTab('land',c.id)));
+    }),recon,btn('开辟商路',()=>ctx.openTab('diplomacy',partner),{disabled:!s.diplomacy.relations[partner],title:s.diplomacy.relations[partner]?'前往外交总署':'无主之地暂无外交对象'}));
+  if(direct(t)) sheet.append(btn('治理此郡',()=>ctx.openTab('land',c.id)));
   if(county) sheet.append(countyLoreControls(s,ctx,c.id));
   return sheet;
 }
@@ -255,7 +255,7 @@ export function mapPage(s,ctx) {
   paint();setSelected(m.selected);
   const breadcrumbs=row(btn('艾洛希亚大陆',()=>drill(null)),micro?el('strong',{},'› '+provinces.get(m.province).name):null);
   const controls=row(btn('−',()=>zoom(1/1.2),{'aria-label':'缩小'}),pct,btn('+',()=>zoom(1.2),{'aria-label':'放大'}),
-    btn('🎯 定位领主',()=>ctx.openTab('map',s.player.location.countyId)),btn(m.wide?'⛶ 还原':'⛶ 宽屏展开',()=>{m.wide=!m.wide;ctx.update();}));
+    btn('定位领主',()=>ctx.openTab('map',s.player.location.countyId),{'data-act':'locate'}),btn(m.wide?'还原':'宽屏展开',()=>{m.wide=!m.wide;ctx.update();},{'data-act':'wide'}));
   const bar=el('nav',{class:'map-layers','aria-label':'战略图层'},Object.entries(layers).map(([id,text])=>
     btn(text,()=>{m.layer=id;ctx.update();},{'aria-pressed':id===m.layer,'data-layer':id})));
   return el('section',{class:'atlas'},el('div',{class:'map-tools'},breadcrumbs,controls),bar,stage);

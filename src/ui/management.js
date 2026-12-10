@@ -8,7 +8,7 @@ import { renderHeroPortrait,heroCountyId } from './portraits.js';
 const mine=s=>Object.entries(s.territories).filter(([,c])=>direct(c));
 const heroes=s=>Object.values(s.heroes).filter(h=>h.factionId==='player');
 const choices=rows=>rows.map(r=>[r.id,r.name]);
-const none=name=>el('p',{class:'note'},name);
+const none=(name,ic='scroll')=>el('div',{class:'empty-state'},el('span',{class:'empty-ico'},icon(ic)),el('p',{},name));
 
 export function cabinetPage(s,act) {
   if (!getUnlocks(s).cabinet) {
@@ -44,7 +44,7 @@ export function landPage(s,ctx) {
     return section('领地总览',lockCard('领地治理 · 未解锁',
       '你当前尚未拥有任何庄园飞地或直辖郡。可在舆图游历探索各地风土，待剧情受封或攻占领地后开启领地治理。',
       '通过剧情获得首处飞地或直辖领地',
-      btn('🗺️ 打开双层舆图',()=>ctx.openTab('map',s.player.location.countyId),{class:'primary sm'})));
+      btn('打开双层舆图',()=>ctx.openTab('map',s.player.location.countyId),{class:'primary sm'})));
   }
   const id=state.land || ids[0] || s.player.location.countyId, c=s.territories[id], info=counties.get(id);
   if (!info) return none('未找到目标郡');
@@ -53,7 +53,7 @@ export function landPage(s,ctx) {
     rowB(el('h4',{},info.name),badge(tierName(c?.tier || info.tier),direct(c)?'ok':'')),
     note(info.lore),
     rowB(note('人口 '+(c?.population || info.basePopulation).toLocaleString()+' · '+info.specialty),
-      btn('🗺️ 地图定位',()=>ctx.openTab('map',id),{class:'sm'})));
+      btn('地图定位',()=>ctx.openTab('map',id),{class:'sm'})));
   if (state.target===id) {headCard.classList.add('selected');headCard.dataset.focus='1';headCard.tabIndex=-1;}
   const page=section('领地总览',field('切换查看郡',picker),headCard);
   if (!c) return page;
@@ -69,7 +69,7 @@ export function landPage(s,ctx) {
     const cap=E.SLOT_CAP_BY_TIER[c.tier];
     const building=select(choices([...buildings.values()]));
     const plans=s.tech.customBlueprints.filter(bp=>!c.buildings.some(b=>b.buildingId===bp.id) && !c.constructionQueue.some(q=>q.buildingId===bp.id));
-    if(plans.length) building.append(el('optgroup',{label:'📐 工程院自定义蓝图'},plans.map(bp=>el('option',{value:bp.id},bp.name))));
+    if(plans.length) building.append(el('optgroup',{label:'工程院自定义蓝图'},plans.map(bp=>el('option',{value:bp.id},bp.name))));
     building.value=state.building || 'mil_grounds';if(!building.value) building.selectedIndex=0;
     const quote=note(''), queue=btn('列入建造队列',()=>act(d=>E.queueBuilding(d,id,building.value)),{class:'primary'});
     function pricing() {
@@ -82,7 +82,7 @@ export function landPage(s,ctx) {
     page.append(section('郡内建设 · '+c.buildings.length+'/'+cap+' 槽',box(
       meterBar(c.buildings.length,cap,'gold'),
       el('div',{class:'bonus-tags'},c.buildings.length?c.buildings.map(x=>badge(E.buildingName(x)+' Lv'+x.lv,'ok')):[note('尚无已建成建筑')]),
-      c.constructionQueue.length?note('🔨 在建：'+c.constructionQueue.map(x=>E.buildingName(x)+'（余'+x.seasonsLeft+'季）').join('、')):null,
+      c.constructionQueue.length?note('在建：'+c.constructionQueue.map(x=>E.buildingName(x)+'（余'+x.seasonsLeft+'季）').join('、')):null,
       row(field('新建或升级',building),queue),quote)));
 
     const mode=select([['canonical','册封麾下英雄'],['promoted','提拔军中女将'],['native','册封本土贵族'],['governor','委任总督']]);
@@ -106,7 +106,7 @@ export function landPage(s,ctx) {
       rowB(el('h4',{},v.name+' · '+v.title),badge('纳贡 '+Math.round(v.tributeRate*100)+'%')),
       note('忠诚 '+v.loyalty+' / 100 · 可征召 '+v.levyPool+' 人'),
       meterBar(v.loyalty,100,v.loyalty<35?'crimson':'green'),
-      v.loyalty<35?el('p',{class:'alert'},'⚠ 抗税/跋扈 · 纳贡减半'):null,
+      v.loyalty<35?el('p',{class:'alert'},'抗税/跋扈 · 纳贡减半'):null,
       v.source==='governor'?btn('撤换总督',()=>act(d=>E.dismissGovernor(d,id)),{class:'sm'}):
       row(btn('征召至主力军团',()=>act(d=>E.callVassalLevy(d,v.id)),{class:'primary sm',disabled:v.levyPool<=0}),
         btn('遣返征召兵',()=>act(d=>E.dismissLevy(d,v.id)),{class:'sm'})))));
@@ -166,7 +166,7 @@ export function armiesPage(s,ctx) {
     if (!cid) {
       page.append(section('常规兵营招募（F → B）',lockCard('常规兵营招募 · 未解锁',
         '无直辖领地无法设立兵营征训常规部队。游历期可在「活世界 · 酒馆与黑市」雇佣佣兵或通过剧情招兵。',
-        '拥有至少 1 座整郡直辖领地',btn('🍺 前往酒馆与黑市',()=>ctx.openTab('livingWorld','market'),{class:'sm'}))));
+        '拥有至少 1 座整郡直辖领地',btn('前往酒馆与黑市',()=>ctx.openTab('livingWorld','market'),{class:'sm'}))));
     } else {
       const used=s.time.seasonRecruitUsed['standard:'+cid] || 0, cap=E.recruitmentCap(s,cid);
       const available=[...troops.values()].filter(u=>E.standardAvailable(s,cid,u)), standard=select(available.map(u=>[u.id,u.tier+'级 · '+u.name]));
@@ -236,10 +236,10 @@ function openHeroDetail(s,ctx,h) {
     if (h.auditFlag) nodes.push(badge('野生高阶 · 待审计','warn'));
   }
   const ops=el('div',{class:'row'});
-  if (county) ops.append(btn('🗺️ 定位驻地',closeAnd(()=>ctx.openTab('map',county.id)),{class:'sm'}));
+  if (county) ops.append(btn('定位驻地',closeAnd(()=>ctx.openTab('map',county.id)),{class:'sm'}));
   if (known && owned) {
-    ops.append(btn('🛡️ 武器配装',closeAnd(()=>ctx.openTab('armory',h.id)),{class:'sm'}),
-      btn('✨ 圣契破阶',closeAnd(()=>ctx.openTab('holyPact',h.id)),{class:'sm'}));
+    ops.append(btn('武器配装',closeAnd(()=>ctx.openTab('armory',h.id)),{class:'sm'}),
+      btn('圣契破阶',closeAnd(()=>ctx.openTab('holyPact',h.id)),{class:'sm'}));
     if (h.status==='active' && h.grade!=='NONE') {
       ops.append(btn(army?'撤离随军':'加入主力军团',async()=>{
         await ctx.act(d=>{
@@ -257,9 +257,9 @@ function openHeroDetail(s,ctx,h) {
 
 export function heroesPage(s,ctx) {
   const {state,update}=ctx;
-  const mode=state.heroMode || 'roster', filter=state.heroFaction || '';
-  const pool=new Map([...CANONICAL_HEROES_BY_ID,...Object.entries(s.heroes)]);
   const ownedCount=Object.values(s.heroes).filter(h=>h.factionId==='player').length;
+  const mode=state.heroMode || (ownedCount?'roster':'canonical'), filter=state.heroFaction || '';
+  const pool=new Map([...CANONICAL_HEROES_BY_ID,...Object.entries(s.heroes)]);
   const list=[...pool.values()].filter(h=>{
     if(mode==='roster' && h.factionId!=='player') return false;
     if(mode==='canonical' && !CANONICAL_HEROES_BY_ID.has(h.id)) return false;

@@ -27,7 +27,7 @@ const DOCK_GROUPS=[
 const GROUP_BY_TAB=Object.fromEntries(DOCK_GROUPS.flatMap(g=>g.tabs.map(([id])=>[id,g.id])));
 
 function fmtGold(n) {
-  const x=Number(n)||0,a=Math.abs(x),sg=x<0?'-':'';
+  const x=Math.round(Number(n)||0),a=Math.abs(x),sg=x<0?'-':'';
   return a>=100000?sg+(a/10000).toFixed(1).replace(/\.0$/,'')+'万':sg+a.toLocaleString();
 }
 function homePage(s,ctx,seasonFn) {
@@ -52,9 +52,9 @@ function homePage(s,ctx,seasonFn) {
       el('span',{class:'banner-tag'},'声望 '+p.reputation),
       el('span',{class:'banner-tag'},'AE '+s.tech.aeLevel.toFixed(1))),
     el('div',{class:'banner-ops'},
-      btn('⏭️ 推进一季',seasonFn,{class:'gold-cta'}),
-      btn('🗺️ 定位驻地',()=>ctx.openTab('map',p.location.countyId)),
-      btn('🕊️ 暗鸦与密信',()=>ctx.openTab('livingWorld','crow'))));
+      btn([icon('pin'),'定位驻地'],()=>ctx.openTab('map',p.location.countyId)),
+      btn([icon('quill'),'暗鸦与密信'],()=>ctx.openTab('livingWorld','crow')),
+      btn([icon('scroll'),'编年史'],()=>ctx.openTab('livingWorld','chronicle'))));
 
   const kpis=el('div',{class:'kpi-grid'},
     btn([el('small',{},'国库辉银'),el('b',{},fmtGold(p.treasury)),el('span',{},'月净 '+(f.netMonthly>=0?'+':'')+fmtGold(f.netMonthly))],
@@ -71,37 +71,24 @@ function homePage(s,ctx,seasonFn) {
       ()=>ctx.openTab('heroes'),{class:'kpi-card'}));
 
   const todos=[];
-  if (ctx.state.battle && !ctx.state.battle.settled) todos.push(['⚔️ 崩心沙盘有未结算会战','返回战局','battle',true]);
-  if (ctx.state.duel && !ctx.state.duel.settled) todos.push(['🗡️ 阵前斗将尚未结算','继续斗将','duel',true]);
-  if (f.overDomainPenaltyPct) todos.push(['⚠ 直辖领地超限，税收罚 −'+f.overDomainPenaltyPct+'%','前往分封','land',true]);
-  if (!u.hasDirectCounty) todos.push(['🎯 阶段目标：谋取首座整郡直辖领地，解锁内阁、建设、科研与国交','查看舆图','map',false]);
-  if (s.captives.vipHeroes.length) todos.push(['👑 当前有 '+s.captives.vipHeroes.length+' 位贵宾在押待处置','劝降 / 索赎','captives',false]);
+  if (ctx.state.battle && !ctx.state.battle.settled) todos.push(['sword','崩心沙盘有未结算会战','返回战局','battle',true]);
+  if (ctx.state.duel && !ctx.state.duel.settled) todos.push(['sword','阵前斗将尚未结算','继续斗将','duel',true]);
+  if (f.overDomainPenaltyPct) todos.push(['alert','直辖领地超限，税收罚 −'+f.overDomainPenaltyPct+'%','前往分封','land',true]);
+  if (!u.hasDirectCounty) todos.push(['target','阶段目标：谋取首座整郡直辖领地，解锁内阁、建设、科研与国交','查看舆图','map',false]);
+  if (s.captives.vipHeroes.length) todos.push(['crown','当前有 '+s.captives.vipHeroes.length+' 位贵宾在押待处置','劝降 / 索赎','captives',false]);
   const pactReady=owned.filter(h=>getHolyPactStatus(s,h.id).eligible).length;
-  if (pactReady) todos.push(['✨ '+pactReady+' 位麾下英雄满足圣契破阶条件','前往破阶','holyPact',false]);
+  if (pactReady) todos.push(['star',pactReady+' 位麾下英雄满足圣契破阶条件','前往破阶','holyPact',false]);
   const emptySeats=Object.keys(ROLES).filter(r=>!s.cabinet[r]?.heroId).length;
   const appointedIds=new Set(Object.values(s.cabinet).map(c=>c.heroId).filter(Boolean));
   if (u.cabinet && emptySeats && owned.some(h=>h.status==='active' && !appointedIds.has(h.id))) {
-    todos.push(['🏛️ 内阁尚有 '+emptySeats+' 席空缺，有闲置英雄可任命','任命大臣','cabinet',false]);
+    todos.push(['users','内阁尚有 '+emptySeats+' 席空缺，有闲置英雄可任命','任命大臣','cabinet',false]);
   }
   if (s.livingWorld.pinnedForMain.length) {
-    todos.push(['📌 本轮已置顶 '+s.livingWorld.pinnedForMain.length+' / 3 条活世界动态将送入主线','管理置顶','livingWorld',false]);
+    todos.push(['flag','本轮已置顶 '+s.livingWorld.pinnedForMain.length+' / 3 条活世界动态将送入主线','管理置顶','livingWorld',false]);
   }
-  const todoBox=todos.length?el('div',{class:'todo-strip'},todos.slice(0,4).map(([txt,actLabel,target,urgent])=>
-    btn([el('span',{},txt),el('small',{},actLabel+' ›')],()=>ctx.openTab(target),{class:'todo-item'+(urgent?' urgent':'')}))):null;
-
-  const tiles=[
-    ['内阁','cabinet','crown','seal-gd',!u.cabinet],
-    ['领地','land','castle','seal-cr',!u.land],
-    ['军团','armies','sword','seal-cr',false],
-    ['科技','tech','flask','seal-gd',!u.tech],
-    ['伤俘','captives','med','seal-cr',!u.captives],
-    ['武器库','armory','shield','seal-gd',false],
-    ['外交','diplomacy','scale','seal-gd',!u.diplomacyAct],
-    ['活世界','livingWorld','quill','seal-cr',false]
-  ];
-  const appGrid=el('div',{class:'app-grid'},tiles.map(([label,target,ic,seal,locked])=>
-    btn([locked?el('span',{class:'app-lock'},'🔒'):null,el('span',{class:'app-ico'},icon(ic)),el('span',{},label)],
-      ()=>ctx.openTab(target),{class:'app-tile '+seal+(locked?' locked':'')})));
+  const todoBox=section('御前奏报',todos.length?el('div',{class:'todo-strip'},todos.slice(0,5).map(([ic,txt,actLabel,target,urgent])=>
+    btn([el('span',{class:'todo-ico'},icon(ic)),el('span',{class:'todo-txt'},txt),el('small',{},actLabel+' ›')],()=>ctx.openTab(target),{class:'todo-item'+(urgent?' urgent':'')}))):
+    el('p',{class:'todo-calm'},'四境安宁，暂无急务。'));
 
   const recent=s.chronicle.slice(-3).reverse();
   const chronicleSec=section('近期帝国纪事',
@@ -110,7 +97,7 @@ function homePage(s,ctx,seasonFn) {
       note(e.location || ''),el('p',{},e.summary),e.epicLine?el('blockquote',{},e.epicLine):null)):[note('踏入艾洛希亚后的重要事件将铭刻于此。')]),
     btn('前往编年史铭刻与活世界 ›',()=>ctx.openTab('livingWorld','chronicle'),{class:'sm'}));
 
-  return el('div',{},banner,kpis,todoBox,appGrid,chronicleSec);
+  return el('div',{class:'home'},banner,kpis,el('div',{class:'home-cols'},todoBox,chronicleSec));
 }
 
 export function mountPanel(doc,adapter,hooks,sendOpening,sendReport,updater) {
@@ -121,8 +108,10 @@ export function mountPanel(doc,adapter,hooks,sendOpening,sendReport,updater) {
   const shadow=host.attachShadow({mode:'open'}), style=el('style',{},theme);
   const ball=btn('',()=>{if(!dragged) openPanel(); dragged=false;},{class:'ball','aria-label':'打开艾洛希亚面板'});
   const panel=el('div',{class:'panel',role:'region','aria-label':'艾洛希亚领主管理'}), view=el('div',{class:'content'});
+  view.addEventListener('scroll',()=>{const y=view.scrollTop;if(y>64)panel.classList.add('scrolled');else if(y<12)panel.classList.remove('scrolled');},{passive:true});
   const toast=el('div',{class:'toast',role:'status',hidden:true});
-  shadow.append(style,ball,panel,toast);doc.body.append(host);
+  const scrim=el('div',{class:'scrim',hidden:true,'aria-hidden':'true',onclick:()=>close()});
+  shadow.append(style,ball,scrim,panel,toast);doc.body.append(host);
   let tab='home', lastTab='', opened=false, wizard=null, wasInitialized=null, current=null, dragged=false, scroll=0, toastTimer=null;
   const state={};
   const lastGroupTab={gov:'home',mil:'armies',her:'heroes',map:'map',wld:'livingWorld'};
@@ -145,7 +134,7 @@ export function mountPanel(doc,adapter,hooks,sendOpening,sendReport,updater) {
     shadow.append(s);
     setTimeout(()=>s.remove(),960);
   }
-  function close() {opened=false;panel.classList.remove('opening');panel.hidden=true;ball.hidden=false;ball.focus();}
+  function close() {opened=false;panel.classList.remove('opening');panel.hidden=true;scrim.hidden=true;ball.hidden=false;ball.focus();}
   function openPanel() {
     const fresh=!opened;
     opened=true;render();
@@ -227,17 +216,41 @@ export function mountPanel(doc,adapter,hooks,sendOpening,sendReport,updater) {
         try {await adapter.resetCampaign();}catch(error){notify(error.message);}
       },{class:'sm'}));
   }
+  function seasonReport(report) {
+    const sl='春夏秋冬'[report.season-1], title='千后'+report.year+'年 · '+sl+'季报';
+    const sign=n=>(n>=0?'+':'−')+fmtGold(Math.abs(Number(n)||0));
+    const tr=report.trade || {}, cap=report.captives || {};
+    const line=(ic,text,tone='')=>el('li',{class:'rep-line'+(tone?' '+tone:'')},icon(ic),el('span',{},text));
+    const stat=(ic,label,value,tone='')=>el('li',{class:'rep-row'+(tone?' '+tone:'')},icon(ic),el('span',{},label),el('b',{},value));
+    const block=(name,rows)=>rows.length?el('div',{class:'rep-sec'},el('h4',{},name),el('ul',{},rows)):null;
+    const works=[
+      ...report.completedBuildings.map(n=>line('hammer','竣工 · '+n,'ok')),
+      ...report.completedTraining.map(n=>line('sword','结训 · '+n,'ok')),
+      ...(cap.returned?[line('med','伤员归队 '+cap.returned+' 人','ok')]:[]),
+      ...(cap.returnedHeroes || []).map(n=>line('heart',n+' 已康复归队','ok'))];
+    const events=[...report.arrivals.map(t=>line('flag',t)),...report.rebellionEvents.map(t=>line('alert',t,'bad')),
+      ...report.exhaustionWarnings.map(u=>line('alert',u+' · 精元衰竭预警','bad'))];
+    const trade=[...(tr.routes || []).map(r=>stat(r.check?.passed===false?'close':'check',r.name+'　检定 '+r.check.rawRoll+(r.check.mod?(r.check.mod>0?'+':'')+r.check.mod:'')+' / 难度 '+r.check.dc,'+'+fmtGold(r.income),r.check?.passed===false?'bad':'ok')),
+      ...(tr.expired || []).map(n=>line('close',n+' 商约到期'))];
+    let dlg;
+    const done=btn('合上季报',()=>dlg.close(),{class:'primary'});
+    dlg=showSheet(title,[
+      el('div',{class:'rep-head'},el('div',{class:'rep-seal'},sl),el('div',{},el('small',{},'御前季报 · 呈阅'),el('h3',{},title))),
+      el('div',{class:'rep-hero'},
+        el('div',{class:report.goldDelta>=0?'pos':'neg'},el('small',{},'金库变动'),el('b',{},sign(report.goldDelta)),el('span',{},'辉银')),
+        el('div',{class:report.operatingIncome>=0?'pos':'neg'},el('small',{},'本季营收净额'),el('b',{},sign(report.operatingIncome)),el('span',{},'辉银')),
+        el('div',{},el('small',{},'商路入账'),el('b',{},sign(tr.income || 0)),el('span',{},(tr.routes || []).length+' 条商路'))),
+      block('工事与军务',works),block('天下动静',events),block('商路账目',trade),
+      !works.length && !events.length && !trade.length?el('p',{class:'note rep-calm'},'本季四境无事，诸务平稳。'):null,
+      el('div',{class:'rep-foot'},done)]);
+    dlg.classList.add('report-sheet');
+    done.focus();
+  }
   async function season() {
     const report=await act(d=>advanceSeason(d));
     if(report) {
       showStamp('千后'+report.year+' · '+'春夏秋冬'[report.season-1]+'季');
-      modal('千后'+report.year+'年 · '+'春夏秋冬'[report.season-1]+'季报',[
-      '金库变动　'+report.goldDelta.toLocaleString()+' 辉银','本季营收净额　'+report.operatingIncome.toLocaleString(),
-      '竣工　'+(report.completedBuildings.join('、') || '无'),'结训　'+(report.completedTraining.join('、') || '无'),
-      ...report.arrivals,...report.rebellionEvents,...report.exhaustionWarnings.map(u=>u+' · 精元衰竭预警'),
-      '伤员归队　'+(report.captives?.returned || 0)+' 人',...(report.captives?.returnedHeroes || []).map(n=>n+' 已康复'),
-      '商路入账　'+(report.trade?.income || 0)+' 辉银',...(report.trade?.routes || []).map(r=>r.name+'　d20 '+r.check.rawRoll+' / DC '+r.check.dc+'　+'+r.income),
-      ...(report.trade?.expired || []).map(n=>n+' 到期')]);
+      setTimeout(()=>seasonReport(report),520);
     }
     return report;
   }
@@ -249,8 +262,10 @@ export function mountPanel(doc,adapter,hooks,sendOpening,sendReport,updater) {
   function render() {
     const s=current || adapter.getSave(), f=s.player.financeCache, seasonLabel='春夏秋冬'[s.time.season-1];
     if (wasInitialized!==s.meta.initialized) {wizard=null;wasInitialized=s.meta.initialized;}
-    ball.replaceChildren('⚔️ 艾洛希亚',el('small',{},seasonLabel+'季'));ball.hidden=opened;panel.hidden=!opened;
+    ball.replaceChildren(el('span',{class:'ball-crest'},flagSvg(s.player.bannerIcon,s.player.factionColor)),el('small',{},seasonLabel));
+    ball.title='艾洛希亚 · 千后'+s.time.year+'年'+seasonLabel+'季';ball.hidden=opened;panel.hidden=!opened;scrim.hidden=!opened;
     if (!opened) return;
+    panel.classList.toggle('is-wizard',!s.meta.initialized);
     panel.classList.toggle('map-active',tab==='map' && s.meta.initialized);
     panel.classList.toggle('map-wide',panel.classList.contains('map-active') && !!state.map?.wide);
     panel.classList.toggle('tech-wide',tab==='tech' && s.meta.initialized && !!state.tech?.wide);
@@ -284,9 +299,9 @@ export function mountPanel(doc,adapter,hooks,sendOpening,sendReport,updater) {
       el('div',{class:'econ-strip'},
         el('span',{class:'econ-chip',title:ledger},'辉银 ',el('b',{},fmtGold(s.player.treasury))),
         el('span',{class:'econ-chip '+(f.netMonthly>=0?'pos':'neg')},'月净 ',el('b',{},(f.netMonthly>=0?'+':'')+fmtGold(f.netMonthly))),
-        u.hasAnyLand?el('span',{class:'econ-chip'+(f.overDomainPenaltyPct?' over':'')},'直辖 ',el('b',{},f.directDomainCount+'/'+f.directDomainCap)):
+        u.hasAnyLand?el('span',{class:'econ-chip'+(f.overDomainPenaltyPct?' over':''),title:'直辖领地：当前 / 上限'},'直辖 ',el('b',{},f.directDomainCount+'/'+f.directDomainCap)):
           el('span',{class:'econ-chip'},'声望 ',el('b',{},String(s.player.reputation))),
-        btn('⏭️ 推进一季',season,{class:'primary season-btn'})));
+        btn([icon('hourglass'),'推进一季'],season,{class:'primary season-btn'})));
 
     const activeGroup=GROUP_BY_TAB[tab];
     const groupObj=DOCK_GROUPS.find(g=>g.id===activeGroup);
@@ -297,10 +312,10 @@ export function mountPanel(doc,adapter,hooks,sendOpening,sendReport,updater) {
         if (id==='battle') return !!state.battle || tab==='battle';
         if (id==='duel') return !!state.duel || tab==='duel';
         return true;
-      }).map(([id,label])=>[id,lockMap[id]?'🔒 '+label:(id==='battle'?'⚔️ 会战':id==='duel'?'🗡️ 斗将':label)]);
+      }).map(([id,label])=>[id,lockMap[id]?[icon('lock','ic ic-xs'),label]:label]);
       subnav=el('div',{class:'subnav-bar'},pills(visibleTabs,tab,id=>openTab(id)));
     } else if (tab==='settings') {
-      subnav=el('div',{class:'subnav-bar'},rowB(el('strong',{},'⚙️ 系统设置与存档'),btn('返回总览',()=>openTab('home'),{class:'sm'})));
+      subnav=el('div',{class:'subnav-bar'},rowB(el('strong',{class:'subnav-title'},icon('gear'),'系统设置与存档'),btn('返回总览',()=>openTab('home'),{class:'sm'})));
     }
 
     const ctx=context();
@@ -322,14 +337,16 @@ export function mountPanel(doc,adapter,hooks,sendOpening,sendReport,updater) {
 
     const milDot=(state.battle && !state.battle.settled?1:0)+(state.duel && !state.duel.settled?1:0)+s.captives.vipHeroes.length;
     const wldDot=s.livingWorld.pinnedForMain.length;
-    const dock=el('nav',{class:'dock','aria-label':'底部主导航'},DOCK_GROUPS.map(g=>{
+    const brand=el('div',{class:'dock-brand'},el('span',{class:'crest-dot'},flagSvg(s.player.bannerIcon,s.player.factionColor)),
+      el('span',{},el('b',{},'艾洛希亚'),el('small',{},'御案 · 千后'+s.time.year+'年')));
+    const dock=el('nav',{class:'dock','aria-label':'主导航'},brand,DOCK_GROUPS.map(g=>{
       const badgeCount=g.id==='mil'?milDot:g.id==='wld'?wldDot:0;
       const nextTab=(lastGroupTab[g.id]==='battle' && !state.battle) || (lastGroupTab[g.id]==='duel' && !state.duel)?'armies':lastGroupTab[g.id];
       return btn([icon(g.ic),el('span',{},g.label),badgeCount?el('span',{class:'dock-dot'},String(badgeCount)):null],
         ()=>openTab(activeGroup===g.id?g.tabs[0][0]:nextTab),{'aria-pressed':activeGroup===g.id});
     }));
 
-    panel.replaceChildren(top,subnav,view,dock);
+    panel.replaceChildren(...[top,subnav,view,dock].filter(Boolean));
     view.scrollTop=scroll;
   }
 

@@ -102,7 +102,7 @@ export function holyPactPage(s,ctx) {
           note(desc+' · 已缔结 '+p.pactCount+' 次'))),
       statsPills(h.stats),
       p.awakenedPassives.length?el('div',{class:'bonus-tags'},p.awakenedPassives.map(x=>badge(x,'royal'))):null,
-      action('✨ 缔结圣契',async()=>{
+      action('缔结圣契',async()=>{
         const r=await ctx.act(d=>executeHolyPact(d,h.id));if (!r) return;
         const info=(r.passed?h.name+' 升至 '+r.nextGrade+' 级':'本次未破阶')+(r.awakened?' · '+r.awakened:'');
         if (r.check) ctx.dice('圣契破阶 · '+h.name,r.check,info);else ctx.notify(info);
@@ -127,10 +127,11 @@ export function armoryPage(s,ctx) {
       el('div',{class:'seat-head'},renderHeroPortrait(h,{size:'sm'}),
         el('div',{class:'seat-meta'},el('h4',{},h.name+' · 有效四维'),note(bonusText(stats.equipmentBonuses)+(stats.campaignPenaltyApplied?' · 兼任出征 −10%':'')))),
       statsPills(stats),
-      ...Object.entries(EQUIPMENT_SLOTS).map(([label,key])=>{
+      el('div',{class:'equip-slots'},...Object.entries(EQUIPMENT_SLOTS).map(([label,key])=>{
         const item=s.inventory.items.find(i=>i.id===h.equipment[key]);
-        return rowB(note(label+'：'+(item?.name || '空')),item?action('卸下',()=>ctx.act(d=>unequipItem(d,h.id,key))):null);
-      })));
+        return el('div',{class:'equip-slot'+(item?' filled':'')},el('small',{},label),el('b',{},item?.name || '空槽'),
+          item?action('卸下',()=>ctx.act(d=>unequipItem(d,h.id,key))):el('span',{class:'equip-hint'},'从下方库存穿戴'));
+      }))));
   }
   const items=s.inventory.items.map(i=>{
     const owner=s.heroes[i.equippedByHeroId],wearable=Object.hasOwn(EQUIPMENT_SLOTS,i.slot);
@@ -186,5 +187,5 @@ export function diplomacyPage(s,ctx) {
       routes.length?el('div',{class:'grid'},routes.map(route=>box(
         rowB(el('h4',{},route.name),badge('DC '+route.riskDc)),
         note('投资 '+route.investGold+' · 季度基础利润 '+route.baseProfit),
-        action('🎲 试摇风险骰',()=>ctx.dice('商路风险 · 试摇',D.checkTradeRisk(s,route),'试摇仅预览风险，季度结算单独投骰入账。'))))):null));
+        action('试摇风险骰',()=>ctx.dice('商路风险 · 试摇',D.checkTradeRisk(s,route),'试摇仅预览风险，季度结算单独投骰入账。'))))):null));
 }

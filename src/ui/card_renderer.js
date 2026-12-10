@@ -6,8 +6,8 @@ import { ORIGINS, displayTitle } from '../core/schema.js';
 import { createWizard,flagSvg } from './wizard.js';
 import theme from './theme.css';
 
-const epicStyles={英雄:['♜','#b9852b'],领地:['⚑','#236d4a'],进化:['✦','#9a2228'],装备:['⚒','#8f5d24'],科技:['✧','#b88228'],
-  外交:['⚖','#9a2228'],陨落:['†','#a92429'],天下:['◎','#a67924'],季报:['◷','#b37c2e']};
+const epicStyles={英雄:['♜','#b9852b'],领地:['⚑','#236d4a'],进化:['✦','#9a2228'],装备:['','#8f5d24'],科技:['✧','#b88228'],
+  外交:['','#9a2228'],陨落:['†','#a92429'],天下:['◎','#a67924'],季报:['◷','#b37c2e']};
 const cardCss=':host{display:block;margin:8px 0}.story{background:var(--pp);border:1px solid var(--ln);border-left:4px solid var(--accent,var(--cr));border-radius:16px;padding:14px 16px;box-shadow:var(--sh)}.story summary{cursor:pointer;color:var(--gd);font-weight:700}.story blockquote{margin:8px 0;padding:9px 12px;background:var(--pa);border-left:3.5px solid var(--gb);border-radius:10px;color:var(--mu);font-style:italic}.story .row{justify-content:space-between}.critical{box-shadow:inset 0 0 22px rgba(212,164,78,.24),var(--sh);border-color:var(--gb)}.critical .badge{color:var(--gd);border-color:var(--gb)}';
 function textOf(node) {
   if (node.nodeType===3) return node.data;
@@ -41,7 +41,7 @@ function upgrade(mount,kind,raw,openTab,hooks,hosts) {
     card.append(header,el('p',{},data.摘要 || ''),details('史诗铭文',el('blockquote',{},data.铭文 || data.标题 || '—')));
   } else {
     const battle=kind==='BATTLE_DATA';
-    card.append(el('h3',{},battle?'⚔️ 军团会战':'🗡️ 阵前斗将'));
+    card.append(el('h3',{},battle?'军团会战':'阵前斗将'));
     if (battle) for (const [side,entries] of Object.entries(data.armies)) {
       const names=entries.filter(x=>/^(HERO|NAME|FACTION)$/i.test(x.key)).map(x=>x.value);
       card.append(el('p',{},(side==='PLAYER'?'我方':'敌方')+'：'+(names.join(' · ') || '待部署')));
@@ -72,7 +72,7 @@ function renderInlineWizard(box,save,wizardHost) {
     const season='春夏秋冬'[save.time.season-1];
     box.className='inline-charter';
     box.replaceChildren(
-      row(el('h3',{},'⚔️ 艾洛希亚 2.0 · 启程铭牌'),btn('打开帝国沙盘 ↗',()=>wizardHost.openPanel(),{class:'primary sm'})),
+      row(el('h3',{},'艾洛希亚 2.0 · 启程铭牌'),btn('打开帝国沙盘 ↗',()=>wizardHost.openPanel(),{class:'primary sm'})),
       el('p',{},p.name+' · '+displayTitle(p)+'（'+origin+'出身 · '+p.heroClass+' · '+p.seedTier+'精元）'),
       note('千后 '+save.time.year+' 年 · '+season+'季 ｜ 起兵地：'+faction+' · '+(prov?.name || '')+' · '+(c?.name || '')+' · '+p.location.holdingName)
     );

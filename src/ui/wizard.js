@@ -39,7 +39,7 @@ export function createWizard(finish) {
       box(grid(option('heroClass',Object.keys(wildHeroRules.classStatWeights),'英雄职业'),
         option('seedTier',['微光','恒焰','烈阳','星辰'],'精元品阶'),
         option('difficulty',[['story','故事'],['realistic','写实'],['ironman','铁人']],'战役难度'),
-        field('国色',input(o.factionColor,{type:'color',onchange:e=>{o.factionColor=e.target.value;render();}}))),
+        field('国色',el('div',{class:'swatches',role:'radiogroup','aria-label':'国色'},...['#9e1b24','#c39b58','#1f5f4a','#24427a','#5b2a6e','#2b2b30','#b5541c','#6f7f2a'].map(c=>el('button',{type:'button',class:'swatch',role:'radio','aria-checked':String(o.factionColor===c),style:'--sw:'+c,title:c,onclick:()=>{o.factionColor=c;render();}})),el('label',{class:'swatch swatch-custom',title:'自定义'},input(o.factionColor,{type:'color',onchange:e=>{o.factionColor=e.target.value;render();}}))))),
         check('命定之种（解锁圣契破阶潜力）',o.isFatedSeed,v=>o.isFatedSeed=v)),
       box(el('h4',{},'帝国旗徽'),el('div',{class:'flags'},Object.entries(flags).map(([id,[name]])=>
         btn(flagSvg(id,o.factionColor),()=>{o.bannerIcon=id;render();},{title:name,'aria-label':name,'aria-pressed':o.bannerIcon===id})))));
@@ -66,7 +66,7 @@ export function createWizard(finish) {
   }
   function starters() {
     const cards=[
-      btn(el('div',{class:'starter-body'},el('strong',{},'⚔️ 孤身启程'),note('不携带预设随从，独自率领初始军团闯荡艾洛希亚。')),
+      btn(el('div',{class:'starter-body'},el('strong',{},'孤身启程'),note('不携带预设随从，独自率领初始军团闯荡艾洛希亚。')),
         ()=>{o.starterId='';render();},{class:'choice','aria-pressed':o.starterId===''}),
       ...[...STARTERS_BY_ID.values()].map(h=>btn(el('div',{class:'starter-choice'},
         renderHeroPortrait(h,{size:'sm'}),
@@ -104,7 +104,7 @@ export function createWizard(finish) {
     }
     root.replaceChildren(stepper,page,error); root.scrollTop=0;
     footer.replaceChildren(btn('上一步',()=>{step--;render();},{disabled:step===0 || busy}),
-      btn(step===3?'⚔️ 踏入艾洛希亚':'下一步 · '+pages[step+1],async()=>{
+      btn(step===3?'踏入艾洛希亚':'下一步 · '+pages[step+1],async()=>{
         if (busy) return;
         if (step<3) { step++; render(); return; }
         try { busy=true; await finish(o,send); } catch(e) { error.textContent=e.message; error.hidden=false; } finally { busy=false; }
