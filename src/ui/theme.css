@@ -311,3 +311,8 @@ button.choice .row{justify-content:space-between;flex-wrap:nowrap}
   .map-scroll>.row:first-child button{min-width:40px;min-height:36px;font-size:18px;border-radius:12px}
 }
 @keyframes elohia-sheet-up{from{transform:translateY(24px);opacity:.4}to{transform:none;opacity:1}}
+/* 2.4 手机地志阅读时：隐藏顶栏与地图浮条，卷宗占满 */
+@media(max-width:600px){
+  .panel.map-active.map-reading>.topbar,.panel.map-active.map-reading>.subnav-bar,.panel.map-active.map-reading .map-tools,.panel.map-active.map-reading .map-layers,.panel.map-active.map-reading .map-key{display:none}
+  .panel.map-active.map-reading .map-scroll>.row:first-child{padding-top:max(10px,env(safe-area-inset-top))}
+}
