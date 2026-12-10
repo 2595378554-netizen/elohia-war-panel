@@ -367,6 +367,8 @@ export function mountPanel(doc,adapter,hooks,sendOpening,sendReport,updater) {
   ball.addEventListener('lostpointercapture',()=>drag=null);
   panel.addEventListener('keydown',e=>{if(e.key==='Escape'){close();e.stopPropagation();}});
   return {openPanel,openTab,advanceSeason:season,notify,backupControls,
+    destroy:()=>{clearTimeout(toastTimer);host.remove();},
+    setActive:on=>{host.hidden=!on;if(!on && opened) close();},
     clearEncounters:()=>{delete state.battle;delete state.duel;},
     update:s=>{scroll=view.scrollTop;current=s;render();},resetView:()=>{
       wasInitialized=null;wizard=null;tab='home';lastTab='';toast.hidden=true;view.scrollTop=0;

@@ -12,7 +12,9 @@ function boot() {
   let surface=here;
   try {if (here.parent!==here && here.parent.document.body) surface=here.parent;} catch { /* cross-origin host */ }
   const doc=surface.document;
-  if (doc.getElementById('elohia-panel-host')) return;
+  // A previous instance (e.g. from a script iframe that was reloaded) must be torn down, not reused.
+  try {surface.__ELOHIA_TEARDOWN__?.();} catch { /* stale realm */ }
+  doc.getElementById('elohia-panel-host')?.remove();
   const helper=here.TavernHelper || surface.TavernHelper || {};
   const context=()=>surface.SillyTavern?.getContext?.();
   function method(name) {
@@ -28,6 +30,7 @@ function boot() {
   for (const key of ['openMap','openTech','openBattle','openDuel','openLivingWorld']) hooks[key] ??= null;
   let shell, cards;
   const adapter=createAdapter(host,(s,change)=>{
+    shell?.setActive(!!host.getCurrentChatId());
     if (change?.changedChat) shell?.resetView();
     else if(change?.rewound) shell?.clearEncounters();
     shell?.update(s);
@@ -63,6 +66,19 @@ function boot() {
       if (send) try {await sendOpening(options);} catch(error){shell.notify('开局已保存，发送指令失败 · '+error.message);}
     }
   });
+  let tornDown=false;
+  const teardown=()=>{
+    if (tornDown) return;tornDown=true;
+    try {cards?.stop();} catch { /* ignore */ }
+    try {adapter.dispose();} catch { /* ignore */ }
+    try {shell?.destroy();} catch { /* ignore */ }
+    if (surface.__ELOHIA_TEARDOWN__===teardown) delete surface.__ELOHIA_TEARDOWN__;
+    if (surface.__ELOHIA_APP__===api) delete surface.__ELOHIA_APP__;
+  };
+  surface.__ELOHIA_TEARDOWN__=teardown;
+  // 酒馆助手 runs this script in an iframe and unloads it when the chat/character changes; the panel lives in the parent page, so remove it with the iframe.
+  if (surface!==here) {here.addEventListener('pagehide',teardown,{once:true});here.addEventListener('unload',teardown,{once:true});}
+  shell.setActive(!!host.getCurrentChatId());
   const api=Object.freeze({version:'2.0.0',getSave:adapter.getSave,openPanel:shell.openPanel,openTab:shell.openTab,advanceSeason:shell.advanceSeason});
   Object.defineProperty(surface,'__ELOHIA_APP__',{value:api,configurable:true});
   if (surface!==here) {here.__ELOHIA_APP__=api;here.__ELOHIA_HOOKS__=hooks;}
