@@ -36,7 +36,7 @@ function upgrade(mount,kind,raw,openTab,hooks,hosts) {
     card.style.setProperty('--accent',color);
     const header=row(el('h3',{},symbol+' '+(data.标题 || data.类型 || '史诗播报')));
     const [category,...target]=(data.跳转 || '').split(':');
-    const tab={hero:'heroes',county:'land',army:'armies',item:'armory',tech:'tech',faction:'diplomacy',diplo:'diplomacy',world:'livingWorld'}[category];
+    const tab={hero:'heroes',county:'land',army:'armies',item:'armory',tech:'tech',faction:'diplomacy',diplo:'diplomacy',world:'home'}[category];
     if (tab) header.append(btn('查看详情 ↗',()=>openTab(tab,target.join(':')),{class:'sm'}));
     card.append(header,el('p',{},data.摘要 || ''),details('史诗铭文',el('blockquote',{},data.铭文 || data.标题 || '—')));
   } else {

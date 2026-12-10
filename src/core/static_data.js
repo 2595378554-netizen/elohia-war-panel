@@ -15,7 +15,7 @@ function freeze(value) {
 [geo, people, units, tech, battle, world].forEach(freeze);
 export const LIVING_WORLD_PROMPTS=world;
 export const {heroVoices:HERO_VOICES,independentOrgs:INDEPENDENT_ORGS,blueprintRules:BLUEPRINT_RULES,
-  blackMarketCatalog:BLACK_MARKET_CATALOG,offlineTemplates:OFFLINE_TEMPLATES}=world;
+  blackMarketCatalog:BLACK_MARKET_CATALOG}=world;
 class ReadOnlyMap extends Map {
   constructor(entries) {
     super();

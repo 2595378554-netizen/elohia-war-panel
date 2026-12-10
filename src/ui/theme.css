@@ -316,3 +316,6 @@ button.choice .row{justify-content:space-between;flex-wrap:nowrap}
   .panel.map-active.map-reading>.topbar,.panel.map-active.map-reading>.subnav-bar,.panel.map-active.map-reading .map-tools,.panel.map-active.map-reading .map-layers,.panel.map-active.map-reading .map-key{display:none}
   .panel.map-active.map-reading .map-scroll>.row:first-child{padding-top:max(10px,env(safe-area-inset-top))}
 }
+/* 2.5 活世界拆分：独立 API 提示条与往期折叠 */
+.api-notice{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:6px 0 12px;padding:10px 12px;border-radius:12px;border:1px dashed var(--ls);background:var(--ps);color:var(--mu);font-size:13px;line-height:1.55}
+.crow-more>summary{cursor:pointer;color:var(--mu);margin:10px 0 6px;font-size:13px}

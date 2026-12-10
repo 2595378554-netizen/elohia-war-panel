@@ -897,6 +897,7 @@ await test(30,'三体态斗将、破防反击、AE 必杀、失神活捉、切�
   const lost=War.createArmyBattle(s);War.applyMidBattleDuelOutcome(lost,'defeat');assert.equal(lost.player.morale,p-20);
 });
 const subConfig={apiKey:'sk-elohia-secret-999',model:'elohia-test-model',baseUrl:'https://subapi.invalid/v1'};
+const CROW=[{factionId:'sunstone',region:'碎骨关北线',headline:'日石重骑加强北盾关防巡逻',brief:'维多利亚下令增调南穗粮车驰援碎骨关，黄金平原各郡征召农税如期入库，北线对峙趋紧。',impactHint:'北境军粮市价微涨'},{factionId:'obsidian',region:'绝境城与黑矿镇',headline:'黑曜霸权启动新一轮地热扩铸',brief:'塞薇拉签署冬季战备令，北壁矿区延长炉火轮班，铁幕要塞重步兵换装加厚冷钢盾。',impactHint:'黑曜北境战备提升'},{factionId:'everlove',region:'花缘圈棘冠防线',headline:'棘冠堡再度截获圣座潜行斥候',brief:'薇洛涅尔亲自封锁暮光湾外围林道，而花之乡内春宴依旧，安瑟菈率传教队赴旧道散发花露。',impactHint:'爱领与圣座边境暗流涌动'}];
 const completion=data=>Response.json({choices:[{message:{content:'```json\n'+JSON.stringify(data)+'\n```'}}]});
 await test(31,'副 API 模型列表、旧配置迁移、密钥隔离、JSON 提取、兼容重试及上下文清洗',async()=>{
   const memory=new Map(),store={getItem:k=>memory.get(k) ?? null,setItem:(k,v)=>memory.set(k,v),removeItem:k=>memory.delete(k)};
@@ -957,30 +958,36 @@ await test(31,'副 API 模型列表、旧配置迁移、密钥隔离、JSON 提�
   const m=await mock();await m.ai(1,1);
   const read=await m.a.readRecentMessages(1);assert.equal(read.length,1);read[0].message='changed';assert.notEqual(m.messages[1].message,'changed');
   assert.deepEqual(await m.a.getLatestFloor(),{latestFloor:1,latestIsUser:false});
-  await m.a.commitPanelAction(async s=>{s.meta.subApiEnabled=true;return World.generateCrowReport(s,{subApiConfig:c,fetchImpl:async()=>completion({items:[{factionId:'sunstone',headline:'集市',brief:c.apiKey}]})});});
+  await m.a.commitPanelAction(async s=>{s.meta.subApiEnabled=true;return World.generateCrowReport(s,{subApiConfig:c,fetchImpl:async()=>completion({items:CROW})});});
   const stores=[JSON.stringify(m.vars),m.a.exportSave(),JSON.stringify(m.a.getSave().snapshots),m.vars.elo_status_text];
   for(const saved of stores) for(const secret of [c.baseUrl,c.model,c.apiKey,'apiKey','timeoutMs','subApiConfig','temperature','baseUrl']) assert.ok(!saved.includes(secret));
   assert.equal(m.a.getSave().livingWorld.crowReports.length,3);
   Api.clearSubApiConfig(store);assert.equal(memory.size,0);assert.equal(Api.loadSubApiConfig(store).apiKey,'');
   assert.equal(Object.keys(D.HERO_VOICES).length,28);assert.equal(D.INDEPENDENT_ORGS.length,4);assert.ok(Object.isFrozen(D.BLUEPRINT_RULES.allowedEffects.fortLevel));
 });
-await test(32,'离线五项玩法、黑市四槽与五类入库、外域风土志及铭文归档',async()=>{
+await test(32,'无独立 API 时五项玩法拒绝且不改档；黑市四槽与五类入库、外域风土志及铭文归档',async()=>{
   const s=campaign({starterId:'starter_lyra'});s.player.treasury=200000;
-  let calls=0;const opts={subApiConfig:subConfig,fetchImpl:async()=>{calls++;throw Error('不应联网');}};
-  const first=await World.generateCrowReport(s,opts);
-  assert.equal(first.mode,'offline');assert.equal(first.items.length,3);assert.equal(new Set(first.items.map(r=>r.headline)).size,3);
-  assert.ok(first.items.every(x=>x.factionId!=='player' && !x.borderShift));assert.equal(s.livingWorld.crowReports.length,3);
-  const h=s.heroes.starter_lyra,h0=h.affection;
+  let calls=0,answer;const off={subApiConfig:subConfig,fetchImpl:async()=>{calls++;throw Error('不应联网');}};
+  const h=s.heroes.starter_lyra,h0=h.affection,gold0=s.player.treasury,entry0=s.chronicle.at(-1);
+  for(const run of [()=>World.generateCrowReport(s,off),()=>World.sendSealedLetter(s,h.id,'守好城门。',off),()=>World.refreshTavernAndMarket(s,off),
+    ()=>World.engraveChronicleEntry(s,entry0.id,off),()=>World.exploreCountyLore(s,'obs_core_2',off),()=>World.appraiseCustomBlueprint(s,{name:'城堡药圃',desc:'为伤员栽种草药'},off)])
+    await assert.rejects(run(),/独立 API/);
+  assert.equal(calls,0);assert.equal(s.livingWorld.crowReports.length,0);assert.equal(h.affection,h0);assert.equal(s.player.treasury,gold0);
+  assert.ok(!entry0.epicLine);assert.ok(!s.territories.obs_core_2?.localLoreOverride);assert.equal(s.tech.customBlueprints.length,0);
+  assert.equal(D.OFFLINE_TEMPLATES,undefined);
+  s.meta.subApiEnabled=true;
+  const opts={subApiConfig:subConfig,fetchImpl:async()=>{calls++;return completion(answer);}};
+  answer={salutation:'领主',body:'守好城门。'.repeat(80),signoff:'教官',summaryForMain:'莉拉回信',affectionDelta:1};
   const letter=await World.sendSealedLetter(s,h.id,'守好城门。'.repeat(100),opts);
-  assert.equal(h.affection,h0+1);assert.equal(letter.reply.signoff,D.HERO_VOICES[h.id].signoff);assert.ok(s.livingWorld.letters[h.id][0].body.length<=300);
+  assert.equal(letter.mode,'subapi');assert.equal(h.affection,h0+1);assert.ok(s.livingWorld.letters[h.id][0].body.length<=300);
   assert.deepEqual(s.livingWorld.letters[h.id].map(m=>m.sender),['player','hero']);
-  s.diplomacy.relations.sunstone.stance='war';const hostile=await World.sendSealedLetter(s,'victoria','请议和。',opts);assert.equal(hostile.reply.affectionDelta,0);
   await assert.rejects(World.sendSealedLetter(s,'unknown','来信',opts));await assert.rejects(World.sendSealedLetter(s,h.id,' ',opts));
+  answer={rumors:[1,2,3].map(n=>({text:'流言'+n}))};
   const seen=new Set();let previous;
   for(let i=0;i<5;i++){
     const gold=s.player.treasury,r=await World.refreshTavernAndMarket(s,opts);
-    assert.equal(r.mode,'offline');assert.equal(s.player.treasury,gold-(i?300:0));assert.equal(r.listings.length,4);
-    assert.equal(r.rumors.length,3);assert.ok(r.rumors.every(x=>!x.text.includes('{')));assert.equal(r.listings.filter(l=>l.kind==='item').length,2);
+    assert.equal(r.mode,'subapi');assert.equal(s.player.treasury,gold-(i?300:0));assert.equal(r.listings.length,4);
+    assert.equal(r.rumors.length,3);assert.equal(r.listings.filter(l=>l.kind==='item').length,2);
     if(previous) assert.throws(()=>World.buyBlackMarketListing(s,previous));previous=r.listings[0].id;
     for(const l of r.listings) {
       const price=l.price,g=s.player.treasury,inv=s.inventory,army=s.armies[0],before=army.units.reduce((a,u)=>a+u.count,0);
@@ -997,21 +1004,23 @@ await test(32,'离线五项玩法、黑市四槽与五类入库、外域风土�
   }
   assert.equal(seen.size,5);assert.equal(s.livingWorld.tavernRumors.length,8);
   s.time.totalSeasons++;assert.equal((await World.refreshTavernAndMarket(s,opts)).fee,0);
-  const entry=s.chronicle.at(-1);entry.countyId='obs_core_2';
+  const entry=s.chronicle.at(-1);entry.countyId='obs_core_2';answer={epicLine:'千后之年，黑曜石上记下盟誓。'};
   const engraved=await World.engraveChronicleEntry(s,entry.id,opts);await World.engraveChronicleEntry(s,entry.id,opts);
   assert.equal(entry.epicLine,engraved.epicLine);assert.ok(entry.epicLine.length<=80);assert.deepEqual(s.territories[entry.countyId].localChronicle,[entry.epicLine]);
-  for(const c of D.COUNTIES_BY_ID.values()){
-    const prior=Context.ownerOf(s,c),controller=s.territories[c.id]?.controllerType || 'foreign';
-    const {localLore}=await World.exploreCountyLore(s,c.id,opts),land=s.territories[c.id];assert.equal(land.localLoreOverride,localLore);
-    assert.ok(localLore.length>=110 && localLore.length<=220,c.id);assert.equal(land.ownerFactionId,prior);assert.equal(land.controllerType,controller);
+  answer={localLore:'驿路旁的摊贩把特产写在木牌上，往来旅人常在此停步打听消息。'.repeat(4)};
+  for(const id of ['obs_core_2','sun_northshield_2']){
+    const c=D.COUNTIES_BY_ID.get(id),prior=Context.ownerOf(s,c),controller=s.territories[id]?.controllerType || 'foreign';
+    const {localLore}=await World.exploreCountyLore(s,id,opts),land=s.territories[id];assert.equal(land.localLoreOverride,localLore);
+    assert.ok(localLore.length<=220,id);assert.equal(land.ownerFactionId,prior);assert.equal(land.controllerType,controller);
   }
   assert.equal(migrateSave(s).territories.obs_core_2.localLoreOverride,s.territories.obs_core_2.localLoreOverride);
-  const bp=await World.appraiseCustomBlueprint(s,{name:'城堡药圃',desc:'为伤员栽种草药'},opts);assert.deepEqual(bp.blueprint.effects,{fortLevel:1,woundedRecoverPct:20});
   const legacy=structuredClone(s);legacy.tech.customBlueprints=[{id:'old_precinct',name:'旧市集',cost:5200,seasons:2,upkeep:20,effects:{publicOrder:8}}];
   const migrated=migrateSave(legacy);assert.deepEqual(migrated.tech.customBlueprints[0].costs,[5200]);assert.deepEqual(migrated.tech.customBlueprints[0].seasons,[2]);
-  const none=s.livingWorld.blackMarket; s.player.treasury=299;
+  const none=s.livingWorld.blackMarket,before=calls; s.player.treasury=299;
   await assert.rejects(World.refreshTavernAndMarket(s,opts),/打点费/);assert.equal(s.livingWorld.blackMarket,none);assert.equal(s.player.treasury,299);
-  assert.equal(calls,0);assert.deepEqual(s.livingWorld.advisorBriefs,[]);
+  answer={bogus:true};s.player.treasury=200000;const g=s.player.treasury;
+  await assert.rejects(World.refreshTavernAndMarket(s,opts),/独立 API/);assert.equal(s.player.treasury,g);assert.equal(s.livingWorld.blackMarket,none);
+  assert.ok(calls>before);assert.deepEqual(s.livingWorld.advisorBriefs,[]);
 });
 await test(33,'Mock 副 API 双向闭环、八国首都与玩家领土保护、蓝图核价至竣工',async()=>{
   const s=campaign({starterId:'starter_lyra'});s.meta.subApiEnabled=true;s.player.treasury=200000;
@@ -1020,7 +1029,7 @@ await test(33,'Mock 副 API 双向闭环、八国首都与玩家领土保护、�
     calls++;const body=JSON.parse(init.body);assert.ok(body.messages[0].content.startsWith(D.LIVING_WORLD_PROMPTS.systemPromptBase+'\n\n'));
     facts=JSON.parse(body.messages[1].content);return completion(typeof answer==='function'?answer(facts):answer);
   }};
-  const news=countyId=>({items:[{factionId:'player',headline:'无效',brief:'无效'},...D.OFFLINE_TEMPLATES.crowReports.slice(0,3)],borderShift:{countyId,newOwnerFactionId:'westmarch',reason:'边境条约'}});
+  const news=countyId=>({items:[{factionId:'player',headline:'无效',brief:'无效'},...CROW],borderShift:{countyId,newOwnerFactionId:'westmarch',reason:'边境条约'}});
   answer=news('sun_northshield_2');const report=await World.generateCrowReport(s,options);assert.equal(report.mode,'subapi');
   assert.equal(facts.realms.length,8);assert.equal(facts.organizations.length,4);assert.equal(facts.hotspots.length,4);assert.ok(report.items.every(x=>x.factionId!=='player'));
   World.applyBorderShift(s,report.borderShift);assert.equal(s.territories.sun_northshield_2.ownerFactionId,'westmarch');assert.ok(report.items.some(i=>i.applied));
@@ -1063,7 +1072,7 @@ await test(33,'Mock 副 API 双向闭环、八国首都与玩家领土保护、�
   assert.deepEqual(c.buildings[0],{buildingId:bp.id,lv:1,customEffects:bp.effects,customName:bp.name,customUpkeep:74});
   assert.equal(E.aggregateCountyEffects(c).flatMonthlyTax,420);assert.equal(E.recalculateFinance(s).buildingUpkeepMonthly-originalUpkeep,74);
   assert.ok(E.countyTax(home,c)>tax);assert.ok(buildStatusText(s).includes(bp.name));assert.throws(()=>E.queueBuilding(s,home,bp.id),/最高/);
-  answer={bogus:true};const fallback=await World.generateCrowReport(s,options);assert.equal(fallback.mode,'offline');assert.ok(fallback.warning);
+  answer={bogus:true};const n0=s.livingWorld.crowReports.length;await assert.rejects(World.generateCrowReport(s,options),/返回格式无效/);assert.equal(s.livingWorld.crowReports.length,n0);
   answer={approved:true,name:'公所',effects:{unknown:100}};const defaultPlan=(await World.appraiseCustomBlueprint(s,idea,options)).blueprint;
   assert.deepEqual(defaultPlan.effects,{publicOrder:6});
   while(s.tech.customBlueprints.length<12) await World.appraiseCustomBlueprint(s,idea,options);
@@ -1073,9 +1082,12 @@ await test(34,'≤450 字世界回流、≤1500 字完整快照与真实单轮�
   const m=await mock();await m.ai(1,0);
   const first=await m.a.commitPanelAction(async s=>{
     for(const c of [...D.COUNTIES_BY_ID.values()].slice(0,12)) grant(s,c.id);
-    for(let i=0;i<6;i++) await World.generateCrowReport(s);
-    for(let i=0;i<8;i++) await World.sendSealedLetter(s,'victoria','城防公文');
-    await World.refreshTavernAndMarket(s);
+    s.meta.subApiEnabled=true;
+    const any={items:CROW,salutation:'领主',body:'城防公文已阅，北线粮道暂安。'.repeat(6),signoff:'维多利亚',summaryForMain:'维多利亚回信：北线粮道暂安。',affectionDelta:0,rumors:[1,2,3].map(n=>({text:'港口流言'+n}))};
+    const o={subApiConfig:subConfig,fetchImpl:async()=>completion(any)};
+    for(let i=0;i<6;i++) await World.generateCrowReport(s,o);
+    for(let i=0;i<8;i++) await World.sendSealedLetter(s,'victoria','城防公文',o);
+    await World.refreshTavernAndMarket(s,o);
     const floor=await m.a.getLatestFloor();assert.deepEqual(floor,{latestFloor:1,latestIsUser:false});
     for(let i=0;i<5;i++) World.pinForMain(s,{source:'crow',title:'季报'+i,text:'长'.repeat(160)+'\n',...floor});
     const p=World.pinForMain(s,{source:'crow',title:'季报4',text:'替'.repeat(160),...floor});

@@ -1,5 +1,5 @@
 import { INDEPENDENT_ORGS, BLUEPRINT_RULES as rules, BLACK_MARKET_CATALOG as catalog,
-  OFFLINE_TEMPLATES as offline, CANONICAL_HEROES_BY_ID as canon, COUNTIES_BY_ID as counties, HERO_VOICES } from '../core/static_data.js';
+  CANONICAL_HEROES_BY_ID as canon, COUNTIES_BY_ID as counties, HERO_VOICES } from '../core/static_data.js';
 import { clamp, uid, makeCounty, chronicle, makeUnit, getArmy, addUnit, troopStats, requireRule } from '../core/model.js';
 import { displayTitle } from '../core/schema.js';
 import { callSubApiJson, configured } from './subapi_client.js';
@@ -14,21 +14,14 @@ const rotate=(rows,n)=>rows.slice(n%rows.length).concat(rows.slice(0,n%rows.leng
 const fillText=(template,fields)=>template.replace(/\{(\w+)\}/g,(_,k)=>fields[k] ?? '');
 const factionAliases=new Map([['shattertooth','shatterfang'],['skyreach','skyfree']]);
 const factionId=id=>factionAliases.get(id) || id;
-async function compose(save,task,args,opts,validate,fallback) {
-  let warning;
-  if(save.meta.subApiEnabled) {
-    const config=opts.subApiConfig;
-    if(configured(config)) {
-      const prompts=buildTaskContext(save,task,args,opts.recentMessages);
-      const res=await callSubApiJson({...prompts,config,fetchImpl:opts.fetchImpl});
-      if(res.ok) {
-        const value=validate(res.data);
-        if(value) return {mode:'subapi',...value};
-      }
-    }
-    warning='副 API 未配置、不可用或返回格式无效，已采用离线模板。';
-  }
-  return {mode:'offline',...(warning?{warning}:{}),...fallback()};
+// 活世界内容一律由独立 API 生成，不内置任何离线模板：未配置或返回无效时直接报错，存档不作改动。
+async function compose(save,task,args,opts,validate) {
+  requireRule(save.meta.subApiEnabled && configured(opts.subApiConfig),'该功能内容由独立 API 生成，请先在「设置」中启用并配置独立 API');
+  const prompts=buildTaskContext(save,task,args,opts.recentMessages);
+  const res=await callSubApiJson({...prompts,config:opts.subApiConfig,fetchImpl:opts.fetchImpl});
+  const value=res.ok?validate(res.data):null;
+  requireRule(value,'独立 API '+(res.ok?'返回格式无效':'调用失败'+(res.reason?'（'+res.reason+'）':''))+'，本次未作改动，请稍后重试');
+  return {mode:'subapi',...value};
 }
 export function validateBorderShift(save,shift) {
   const c=counties.get(shift?.countyId);
@@ -58,16 +51,13 @@ export async function generateCrowReport(save,opts={}) {
     const item={factionId:id,region:short(r.region,16),headline:short(r.headline,24),brief:short(r.brief,90),impactHint:short(r.impactHint,36)};
     return item.headline && item.brief?item:null;
   }
-  const pool=rotate(offline.crowReports,save.time.totalSeasons).map(news).filter(Boolean);
-  const fallback=()=>({items:pool.slice(0,3),borderShift:null,issueTitle:'暗鸦季报'});
   const result=await compose(save,'crowReport',{},opts,data=>{
     if(!Array.isArray(data.items)) return null;
     const items=data.items.map(news).filter(Boolean).slice(0,4);
     if(!items.length) return null;
-    for(const row of pool) if(items.length<3 && !items.some(i=>i.headline===row.headline)) items.push(row);
     const shift=data.borderShift && {countyId:data.borderShift.countyId,newOwnerFactionId:factionId(data.borderShift.newOwnerFactionId),reason:data.borderShift.reason};
     return {issueTitle:short(data.issueTitle,18) || '暗鸦季报',items,borderShift:validateBorderShift(save,shift)};
-  },fallback);
+  });
   result.items=result.items.map(r=>({...r,...yearSeason(save),id:uid(),applied:false,borderShift:null}));
   if(result.borderShift) {
     result.borderShift.id=uid();
@@ -92,14 +82,6 @@ export async function sendSealedLetter(save,heroId,message,opts={}) {
     if(!reply || !summary || !Number.isFinite(data.affectionDelta)) return null;
     return {reply:{salutation:short(data.salutation,24),body:reply,signoff:short(data.signoff,24),summaryForMain:summary,
       toneTag:short(data.toneTag,10),affectionDelta:clamp(Math.round(data.affectionDelta),-3,5)}};
-  },()=>{
-    const rel=save.diplomacy.relations[hero.factionId],hostile=['war','hostile'].includes(rel?.stance);
-    const tone=hero.status==='captured'?'captured':hostile?'hostile':
-      hero.factionId==='player' || ['ally','vassal'].includes(rel?.stance) || hero.affection>=60?'friendly':'neutral';
-    const reply=fillText(offline.offlineLetterBodies[tone],place(save));
-    return {reply:{salutation:'致'+save.player.name,body:reply,signoff:HERO_VOICES[hero.id]?.signoff || hero.name,
-      summaryForMain:short(hero.name+'回信：'+reply,55),toneTag:HERO_VOICES[hero.id]?.tone?.slice(0,10) || '谨慎',
-      affectionDelta:hostile?0:1}};
   });
   const incoming={...result.reply,...yearSeason(save),sentAt:Date.now(),id:uid(),sender:'hero'};
   const outgoing={...yearSeason(save),id:uid(),sender:'player',body};
@@ -123,8 +105,7 @@ export async function refreshTavernAndMarket(save,opts={}) {
   const w=save.livingWorld,market=w.blackMarket,season=save.time.totalSeasons;
   const fee=market.listings.length && market.refreshedSeason===season?300:0;
   requireRule(save.player.treasury>=fee,'辉银不足以支付打点费');
-  const listings=marketListings(save,market),fields={...place(save),playerName:save.player.name,title:displayTitle(save.player)};
-  const fallback=()=>({rumors:rotate(offline.tavernRumors,season).slice(0,3).map(r=>({...r,text:fillText(r.text,fields)}))});
+  const listings=marketListings(save,market);
   const result=await compose(save,'tavernAndMarket',{listings},opts,data=>{
     if(!Array.isArray(data.rumors)) return null;
     const rumors=data.rumors.map(r=>({speaker:short(r?.speaker,14),locale:short(r?.locale,14),text:short(r?.text,75)})).filter(r=>r.text).slice(0,4);
@@ -134,7 +115,7 @@ export async function refreshTavernAndMarket(save,opts={}) {
       if(row && flavor) row.flavor=flavor;
     }
     return {rumors};
-  },fallback);
+  });
   requireRule(w.blackMarket===market && save.time.totalSeasons===season && save.player.treasury>=fee,'货单或金库已变动，请重新刷新');
   result.rumors=result.rumors.map(r=>({...r,id:uid(),...yearSeason(save)}));
   w.tavernRumors=[...w.tavernRumors,...result.rumors].slice(-8);
@@ -162,8 +143,7 @@ export function buyBlackMarketListing(save,listingId,{armyId}={}) {
 export async function engraveChronicleEntry(save,id,opts={}) {
   const entry=save.chronicle.find(e=>e.id===id);
   requireRule(entry,'编年史条目不存在');
-  const result=await compose(save,'engraveChronicle',{entry},opts,d=>short(d.epicLine,80)?{epicLine:short(d.epicLine,80)}:null,
-    ()=>({epicLine:short('千后'+entry.year+'年，'+(entry.location || save.player.location.holdingName)+'的石上记下了「'+entry.title+'」。'+entry.summary,80)}));
+  const result=await compose(save,'engraveChronicle',{entry},opts,d=>short(d.epicLine,80)?{epicLine:short(d.epicLine,80)}:null);
   const c=counties.get(entry.countyId) || counties.get(save.player.location.countyId),t=save.territories[c.id] ??= makeCounty(c);
   entry.epicLine=result.epicLine;t.localChronicle=[...t.localChronicle.filter(e=>e!==entry.epicLine),entry.epicLine].slice(-12);
   return result;
@@ -172,20 +152,10 @@ export async function exploreCountyLore(save,countyId,opts={}) {
   const c=counties.get(countyId);requireRule(c,'郡不存在');
   const result=await compose(save,'expandCountyLore',{countyId},opts,d=>{
     const lore=short(d.localLore,220);return lore.length>=110?{localLore:lore}:null;
-  },()=>{
-    let lore=fillText(offline.offlineLoreTemplate,place(save,countyId));
-    if(lore.length<110) lore+='驿路旁的摊贩仍把'+c.specialty+'写在木牌上，往来旅人常在'+c.canonicalHolding+'停步打听消息。';
-    return {localLore:short(lore,220)};
   });
   const t=save.territories[c.id] ??= makeCounty(c);t.localLoreOverride=result.localLore;return result;
 }
 const forbidden=new RegExp(rules.anachronismPattern,'i');
-function inferEffects(text) {
-  const matches=[[/城|塔|堡|寨|墙/,'fortLevel',1],[/商|市|港|税|银|行会|驿/,'localTaxPct',10],
-    [/医|药|疗|泉|浴|院/,'woundedRecoverPct',20],[/训|演|校|营|马|武/,'moraleBonus',4],[/狱|俘|驯/,'captiveConvertPct',8]];
-  const pairs=matches.filter(([re])=>re.test(text)).slice(0,2).map(([,key,n])=>[key,n]);
-  return pairs.length?Object.fromEntries(pairs):{publicOrder:8,flatMonthlyTax:120};
-}
 function priceBlueprint(proposal) {
   const effects={};
   for(const [k,n] of Object.entries(proposal.effects || {})) {
@@ -206,7 +176,7 @@ export async function appraiseCustomBlueprint(save,{name,desc,description},opts=
   desc=desc ?? description;
   const idea=plainText(name)+' '+plainText(desc);
   const rejected=()=>({approved:false,architectNote:'此构想超出帝国工程院的工艺与时代范畴。'});
-  if(forbidden.test(idea)) return {mode:'offline',...rejected()};
+  if(forbidden.test(idea)) return {mode:'local',...rejected()};
   name=short(name,14);desc=short(desc,300);requireRule(name && desc,'请填写建筑名称与构想');
   const blueprints=save.tech.customBlueprints;
   requireRule(blueprints.length<rules.maxCustomBlueprints,'工程院十二份蓝图名额已满');
@@ -215,7 +185,7 @@ export async function appraiseCustomBlueprint(save,{name,desc,description},opts=
     if(!d.approved) return {approved:false,architectNote:short(d.architectNote,90) || '工程院驳回此案。'};
     if(forbidden.test(plainText(d.name)+' '+plainText(d.desc))) return rejected();
     return {approved:true,blueprint:priceBlueprint({...d,name:short(d.name,14) || name,desc:short(d.desc,60) || desc})};
-  },()=>({approved:true,blueprint:priceBlueprint({name,desc,category:'civic',minTier:'village',effects:inferEffects(idea),architectNote:'依本地工法核定工料。'})}));
+  });
   if(result.approved) {
     requireRule(blueprints.length<rules.maxCustomBlueprints,'工程院十二份蓝图名额已满');
     blueprints.push(result.blueprint);

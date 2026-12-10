@@ -12,17 +12,17 @@ import { showDiceModal } from './dice_modal.js';
 import { locateMap,mapPage } from '../map/map_view.js';
 import { locateTech,techPage } from '../tech/tech_view.js';
 import { battlePage,duelPage,enterEncounter } from '../battle/battle_view.js';
-import { livingWorldPage,subApiSettings } from '../subapi/living_world_view.js';
+import { subApiSettings,crowSection,chronicleSection,lettersSection,marketSection,engineeringPage,pinnedBox } from '../subapi/living_world_view.js';
 import { panelUpdateCard } from './panel_update_view.js';
 
 export const ticket2BTabs={captives:captivesPage,holyPact:holyPactPage,armory:armoryPage,diplomacy:diplomacyPage};
-const ALL_TABS=new Set(['home','cabinet','land','armies','heroes','settings','captives','holyPact','armory','diplomacy','map','tech','battle','duel','livingWorld']);
+const ALL_TABS=new Set(['home','cabinet','land','armies','heroes','settings','captives','holyPact','armory','diplomacy','map','tech','battle','duel','letters','market','works']);
 const DOCK_GROUPS=[
-  {id:'gov',label:'朝政',ic:'crown',tabs:[['home','总览'],['cabinet','内阁'],['land','领地'],['tech','科技']]},
-  {id:'mil',label:'军务',ic:'sword',tabs:[['armies','军团'],['captives','伤俘'],['armory','武器库'],['battle','会战'],['duel','斗将']]},
-  {id:'her',label:'群芳',ic:'heart',tabs:[['heroes','图鉴'],['holyPact','圣契']]},
+  {id:'gov',label:'朝政',ic:'crown',tabs:[['home','总览'],['cabinet','内阁'],['land','领地'],['tech','科技'],['works','工程院']]},
+  {id:'mil',label:'军务',ic:'sword',tabs:[['armies','军团'],['captives','伤俘'],['armory','武器库'],['market','黑市'],['battle','会战'],['duel','斗将']]},
+  {id:'her',label:'英雄',ic:'heart',tabs:[['heroes','图鉴'],['letters','密信'],['holyPact','圣契']]},
   {id:'map',label:'舆图',ic:'map',tabs:[['map','舆图']]},
-  {id:'wld',label:'天下',ic:'globe',tabs:[['livingWorld','活世界'],['diplomacy','外交商路']]}
+  {id:'wld',label:'天下',ic:'globe',tabs:[['diplomacy','外交商路']]}
 ];
 const GROUP_BY_TAB=Object.fromEntries(DOCK_GROUPS.flatMap(g=>g.tabs.map(([id])=>[id,g.id])));
 
@@ -53,8 +53,7 @@ function homePage(s,ctx,seasonFn) {
       el('span',{class:'banner-tag'},'AE '+s.tech.aeLevel.toFixed(1))),
     el('div',{class:'banner-ops'},
       btn([icon('pin'),'定位驻地'],()=>ctx.openTab('map',p.location.countyId)),
-      btn([icon('quill'),'暗鸦与密信'],()=>ctx.openTab('livingWorld','crow')),
-      btn([icon('scroll'),'编年史'],()=>ctx.openTab('livingWorld','chronicle'))));
+      btn([icon('quill'),'蜡封密信'],()=>ctx.openTab('letters'))));
 
   const kpis=el('div',{class:'kpi-grid'},
     btn([el('small',{},'国库辉银'),el('b',{},fmtGold(p.treasury)),el('span',{},'月净 '+(f.netMonthly>=0?'+':'')+fmtGold(f.netMonthly))],
@@ -67,7 +66,7 @@ function homePage(s,ctx,seasonFn) {
         ()=>ctx.openTab('map',p.location.countyId),{class:'kpi-card'}),
     btn([el('small',{},'麾下兵力'),el('b',{},totalTroops.toLocaleString()),el('span',{},totalTroops?armies.length+' 支现役军团':'孤身游历')],
       ()=>ctx.openTab('armies'),{class:'kpi-card'}),
-    btn([el('small',{},'麾下群芳'),el('b',{},activeHeroes+' / '+owned.length),el('span',{},woundedHeroes?woundedHeroes+' 人休养中':'二十正史图鉴')],
+    btn([el('small',{},'麾下英雄'),el('b',{},activeHeroes+' / '+owned.length),el('span',{},woundedHeroes?woundedHeroes+' 人休养中':'二十正史图鉴')],
       ()=>ctx.openTab('heroes'),{class:'kpi-card'}));
 
   const todos=[];
@@ -83,21 +82,11 @@ function homePage(s,ctx,seasonFn) {
   if (u.cabinet && emptySeats && owned.some(h=>h.status==='active' && !appointedIds.has(h.id))) {
     todos.push(['users','内阁尚有 '+emptySeats+' 席空缺，有闲置英雄可任命','任命大臣','cabinet',false]);
   }
-  if (s.livingWorld.pinnedForMain.length) {
-    todos.push(['flag','本轮已置顶 '+s.livingWorld.pinnedForMain.length+' / 3 条活世界动态将送入主线','管理置顶','livingWorld',false]);
-  }
   const todoBox=section('御前奏报',todos.length?el('div',{class:'todo-strip'},todos.slice(0,5).map(([ic,txt,actLabel,target,urgent])=>
     btn([el('span',{class:'todo-ico'},icon(ic)),el('span',{class:'todo-txt'},txt),el('small',{},actLabel+' ›')],()=>ctx.openTab(target),{class:'todo-item'+(urgent?' urgent':'')}))):
     el('p',{class:'todo-calm'},'四境安宁，暂无急务。'));
 
-  const recent=s.chronicle.slice(-3).reverse();
-  const chronicleSec=section('近期帝国纪事',
-    ...(recent.length?recent.map(e=>box(
-      rowB(el('h4',{},e.title),el('small',{},'千后 '+e.year+'年·'+'春夏秋冬'[e.season-1])),
-      note(e.location || ''),el('p',{},e.summary),e.epicLine?el('blockquote',{},e.epicLine):null)):[note('踏入艾洛希亚后的重要事件将铭刻于此。')]),
-    btn('前往编年史铭刻与活世界 ›',()=>ctx.openTab('livingWorld','chronicle'),{class:'sm'}));
-
-  return el('div',{class:'home'},banner,kpis,el('div',{class:'home-cols'},todoBox,chronicleSec));
+  return el('div',{class:'home'},banner,kpis,el('div',{class:'home-cols'},todoBox,crowSection(s,ctx)),pinnedBox(s,ctx),chronicleSection(s,ctx,3));
 }
 
 export function mountPanel(doc,adapter,hooks,sendOpening,sendReport,updater) {
@@ -114,7 +103,7 @@ export function mountPanel(doc,adapter,hooks,sendOpening,sendReport,updater) {
   shadow.append(style,ball,scrim,panel,toast);doc.body.append(host);
   let tab='home', lastTab='', opened=false, wizard=null, wasInitialized=null, current=null, dragged=false, scroll=0, toastTimer=null;
   const state={};
-  const lastGroupTab={gov:'home',mil:'armies',her:'heroes',map:'map',wld:'livingWorld'};
+  const lastGroupTab={gov:'home',mil:'armies',her:'heroes',map:'map',wld:'diplomacy'};
 
   hooks.openMap=target=>openTab('map',target);
   hooks.openTech=target=>openTab('tech',target);
@@ -148,15 +137,14 @@ export function mountPanel(doc,adapter,hooks,sendOpening,sendReport,updater) {
     render();
   }
   function openTab(id,target) {
+    // 旧「活世界」入口已拆分到各功能页，保留别名以兼容旧卡片与钩子。
+    if (id==='livingWorld') id={letters:'letters',market:'market',blueprints:'works'}[target] || 'home';
     if (!ALL_TABS.has(id)) return;
     tab=id;scroll=0;
     const grp=GROUP_BY_TAB[id];
     if (grp) lastGroupTab[grp]=id;
     if (id==='map') locateMap(state,target);
     if (id==='tech') locateTech(state,target);
-    if (id==='livingWorld' && ['crow','letters','market','blueprints','chronicle'].includes(target)) {
-      state.world ??= {busy:new Set()};state.world.tab=target;
-    }
     if (id==='heroes' && target) {state.hero=target;state.heroMode='all';state.heroFaction='';}
     if (id==='armory' && current?.heroes[target]) state.equipHero=target;
     if (id==='land' && target) state.land=target;
@@ -305,7 +293,7 @@ export function mountPanel(doc,adapter,hooks,sendOpening,sendReport,updater) {
 
     const activeGroup=GROUP_BY_TAB[tab];
     const groupObj=DOCK_GROUPS.find(g=>g.id===activeGroup);
-    const lockMap={cabinet:!u.cabinet,land:!u.land,tech:!u.tech,captives:!u.captives,holyPact:!u.holyPact,diplomacy:!u.diplomacyAct};
+    const lockMap={cabinet:!u.cabinet,land:!u.land,tech:!u.tech,captives:!u.captives,holyPact:!u.holyPact,diplomacy:!u.diplomacyAct,works:!u.blueprints};
     let subnav=null;
     if (groupObj && groupObj.tabs.length>1) {
       const visibleTabs=groupObj.tabs.filter(([id])=>{
@@ -320,7 +308,7 @@ export function mountPanel(doc,adapter,hooks,sendOpening,sendReport,updater) {
 
     const ctx=context();
     const pages={home:(sv,c)=>homePage(sv,c,season),cabinet:cabinetPage,land:landPage,armies:armiesPage,heroes:heroesPage,
-      map:mapPage,tech:techPage,battle:battlePage,duel:duelPage,livingWorld:livingWorldPage,...ticket2BTabs};
+      map:mapPage,tech:techPage,battle:battlePage,duel:duelPage,letters:lettersSection,market:marketSection,works:engineeringPage,...ticket2BTabs};
     let page;
     if (tab==='cabinet') page=cabinetPage(s,act);
     else if (pages[tab]) page=pages[tab](s,ctx);
@@ -340,7 +328,7 @@ export function mountPanel(doc,adapter,hooks,sendOpening,sendReport,updater) {
     const brand=el('div',{class:'dock-brand'},el('span',{class:'crest-dot'},flagSvg(s.player.bannerIcon,s.player.factionColor)),
       el('span',{},el('b',{},'艾洛希亚'),el('small',{},'御案 · 千后'+s.time.year+'年')));
     const dock=el('nav',{class:'dock','aria-label':'主导航'},brand,DOCK_GROUPS.map(g=>{
-      const badgeCount=g.id==='mil'?milDot:g.id==='wld'?wldDot:0;
+      const badgeCount=g.id==='mil'?milDot:g.id==='gov'?wldDot:0;
       const nextTab=(lastGroupTab[g.id]==='battle' && !state.battle) || (lastGroupTab[g.id]==='duel' && !state.duel)?'armies':lastGroupTab[g.id];
       return btn([icon(g.ic),el('span',{},g.label),badgeCount?el('span',{class:'dock-dot'},String(badgeCount)):null],
         ()=>openTab(activeGroup===g.id?g.tabs[0][0]:nextTab),{'aria-pressed':activeGroup===g.id});

@@ -165,8 +165,8 @@ export function armiesPage(s,ctx) {
   } else if (sub==='standard') {
     if (!cid) {
       page.append(section('常规兵营招募（F → B）',lockCard('常规兵营招募 · 未解锁',
-        '无直辖领地无法设立兵营征训常规部队。游历期可在「活世界 · 酒馆与黑市」雇佣佣兵或通过剧情招兵。',
-        '拥有至少 1 座整郡直辖领地',btn('前往酒馆与黑市',()=>ctx.openTab('livingWorld','market'),{class:'sm'}))));
+        '无直辖领地无法设立兵营征训常规部队。游历期可在「军务 · 黑市」雇佣佣兵或通过剧情招兵。',
+        '拥有至少 1 座整郡直辖领地',btn('前往黑市',()=>ctx.openTab('market'),{class:'sm'}))));
     } else {
       const used=s.time.seasonRecruitUsed['standard:'+cid] || 0, cap=E.recruitmentCap(s,cid);
       const available=[...troops.values()].filter(u=>E.standardAvailable(s,cid,u)), standard=select(available.map(u=>[u.id,u.tier+'级 · '+u.name]));
@@ -291,7 +291,7 @@ export function heroesPage(s,ctx) {
   });
 
   const factionChips=[['','全部势力'],...(mode==='canonical'?[]:[['player','麾下']]),...choices([...factions.values()])];
-  return section('群芳与英雄名册',
+  return section('英雄名册',
     pills([['roster','麾下',ownedCount],['canonical','正史二十芳',20],['all','全部',pool.size]],mode,id=>{state.heroMode=id;state.heroFaction='';update();}),
     pills(factionChips,filter,v=>{state.heroFaction=v;update();}),
     cards.length?el('div',{class:'hero-wall'},cards):none('暂无符合条件的英雄。'));
