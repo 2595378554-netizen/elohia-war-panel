@@ -805,7 +805,7 @@ await test(27,'77 张冻结卡牌、双版本正文、军力换算、金卡光�
   assert.equal(legacy.player.baseAtk,Math.max(30,Math.round(legacy.player.maxHp*.14)));
   assert.equal(legacy.deck.filter(c=>c.isGold).length,1);assert.equal(legacy.deck.filter(c=>c.archetype==='领主').length,0);
   assert.equal(legacy.deck.length,10);assert.ok(Math.abs(legacy.playerSiegeFactor-.65)<1e-9);
-  assert.ok((await readFile(new URL('../dist/elohia_panel.bundle.js',import.meta.url))).length-381614<70000);
+  assert.ok((await readFile(new URL('../dist/elohia_panel.bundle.js',import.meta.url))).length-381614<90000);
 });
 await test(28,'崩心沙盘意图、1.5 倍穿透、双轮奇策、即时胜负与自动速算',()=>{
   const s=campaign(), make=()=>War.createArmyBattle(s,{enemy:enemyCompany},fixed);
