@@ -303,3 +303,11 @@ button.choice .row{justify-content:space-between;flex-wrap:nowrap}
 @keyframes elohia-seal{0%{opacity:0;transform:scale(1.8) rotate(-18deg)}60%{opacity:1;transform:scale(.92) rotate(-4deg)}100%{transform:rotate(-6deg)}}
 .todo-item{transition:transform .18s var(--ea),box-shadow .18s}.todo-item:hover{transform:translateX(3px)}
 @media(prefers-reduced-motion:reduce){.page-enter *,.report-sheet *{animation:none!important}}
+/* 2.4 手机地志：整屏卷宗，不再半屏 */
+@media(max-width:600px){
+  .scroll-wrap{inset:0;width:100%;height:100%;max-height:none;z-index:6;display:flex}
+  .map-scroll{width:100%;height:100%;max-height:none;border-top:0;border-radius:0;padding:0 16px calc(18px + env(safe-area-inset-bottom));box-shadow:none;animation:elohia-sheet-up .26s var(--ea)}
+  .map-scroll>.row:first-child{position:sticky;top:0;z-index:2;margin:0 -16px 6px;padding:10px 12px 10px 16px;background:linear-gradient(180deg,#f3e4c0,#efdfb8);border-bottom:1px solid #c9b07c;box-shadow:0 4px 10px rgba(60,40,15,.1)}
+  .map-scroll>.row:first-child button{min-width:40px;min-height:36px;font-size:18px;border-radius:12px}
+}
+@keyframes elohia-sheet-up{from{transform:translateY(24px);opacity:.4}to{transform:none;opacity:1}}
